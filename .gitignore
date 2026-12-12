@@ -1,0 +1,33 @@
+# Signing keys & secrets
+*.keystore
+*.jks
+keystore.properties
+admob.properties
+*.pem
+*.p12
+.env
+.env.*
+
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.idsig
+*.dex
+*.class
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE, OS & logs
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+node_modules/
+output*.txt
+*.log

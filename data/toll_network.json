@@ -1,0 +1,722 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "lastUpdated": "2026-03-01",
+    "source": "BPJT Kementerian PU (bpjt.pu.go.id)"
+  },
+  "openSegments": [
+    {
+      "id": "jagorawi",
+      "region": "Jabodetabek",
+      "name": "Jakarta - Bogor - Ciawi (Jagorawi)",
+      "gates": [
+        "Cawang",
+        "Taman Mini",
+        "Cibubur",
+        "Cimanggis",
+        "Gunung Putri",
+        "Citeureup",
+        "Sentul Selatan",
+        "Bogor",
+        "Ciawi"
+      ],
+      "rates": { "gol1": 7500, "gol2": 12000, "gol3": 12000, "gol4": 17000, "gol5": 17000 }
+    },
+    {
+      "id": "dalam-kota-jakarta",
+      "region": "Jabodetabek",
+      "name": "Tol Dalam Kota Jakarta (CTC & Wiyoto Wiyono)",
+      "gates": [
+        "Cawang",
+        "Semanggi",
+        "Tomang",
+        "Pluit",
+        "Ancol Timur",
+        "Tanjung Priok",
+        "Kelapa Gading"
+      ],
+      "rates": { "gol1": 11000, "gol2": 16500, "gol3": 16500, "gol4": 19000, "gol5": 19000 }
+    },
+    {
+      "id": "soedijatmo",
+      "region": "Jabodetabek",
+      "name": "Prof. Dr. Ir. Soedijatmo (Bandara Soetta)",
+      "gates": [
+        "Pluit",
+        "JC Benda",
+        "Bandara Soekarno-Hatta"
+      ],
+      "allowSelfLoop": true,
+      "rates": { "gol1": 8500, "gol2": 11500, "gol3": 11500, "gol4": 12500, "gol5": 12500 }
+    },
+    {
+      "id": "jorr",
+      "region": "Jabodetabek",
+      "name": "JORR Terintegrasi (S & Non-S)",
+      "gates": [
+        "Ulujami",
+        "Pondok Pinang",
+        "Antasari",
+        "Taman Mini",
+        "Cikunir",
+        "Cakung",
+        "Rorotan"
+      ],
+      "rates": { "gol1": 17000, "gol2": 25000, "gol3": 25000, "gol4": 33500, "gol5": 33500 }
+    },
+    {
+      "id": "jakarta-tangerang",
+      "region": "Trans Jawa",
+      "name": "Jakarta - Tangerang",
+      "gates": [
+        "Tomang",
+        "Karang Tengah",
+        "Tangerang",
+        "Bitung",
+        "Cikupa"
+      ],
+      "rates": { "gol1": 8000, "gol2": 12000, "gol3": 12000, "gol4": 15500, "gol5": 15500 }
+    },
+    {
+      "id": "semarang-abc",
+      "region": "Trans Jawa",
+      "name": "Semarang Seksi A, B, C",
+      "gates": [
+        "Kalikangkung",
+        "Semarang Kota",
+        "Banyumanik",
+        "Sayung"
+      ],
+      "rates": { "gol1": 6000, "gol2": 9000, "gol3": 9000, "gol4": 12000, "gol5": 12000 }
+    },
+    {
+      "id": "bali-mandara",
+      "region": "Bali",
+      "name": "Bali Mandara (Nusa Dua - Ngurah Rai - Benoa)",
+      "gates": [
+        "Nusa Dua",
+        "Ngurah Rai",
+        "Benoa"
+      ],
+      "allowSelfLoop": true,
+      "rates": { "gol1": 14000, "gol2": 21000, "gol3": 21000, "gol4": 28000, "gol5": 28000 }
+    },
+    {
+      "id": "ujung-pandang-1-3",
+      "region": "Sulawesi",
+      "name": "Ujung Pandang Seksi 1, 2 dan 3",
+      "gates": [
+        "Ujung Pandang (Makassar Kota)",
+        "Jembatan Tallo"
+      ],
+      "allowSelfLoop": true,
+      "rates": { "gol1": 11000, "gol2": 16000, "gol3": 16000, "gol4": 21500, "gol5": 21500 }
+    }
+  ],
+  "closedCorridors": [
+    {
+      "id": "tangerang-merak",
+      "region": "Trans Jawa",
+      "name": "Tangerang - Merak",
+      "cumulativeStops": [
+        { "gate": "Cikupa", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Balaraja Timur", "rates": { "gol1": 3500, "gol2": 5500, "gol3": 5500, "gol4": 7000, "gol5": 7000 } },
+        { "gate": "Balaraja Barat", "rates": { "gol1": 6500, "gol2": 10000, "gol3": 10000, "gol4": 13000, "gol5": 13000 } },
+        { "gate": "Cikande", "rates": { "gol1": 18000, "gol2": 28000, "gol3": 28000, "gol4": 36500, "gol5": 36500 } },
+        { "gate": "Ciujung", "rates": { "gol1": 24500, "gol2": 38000, "gol3": 38000, "gol4": 49500, "gol5": 49500 } },
+        { "gate": "SS Walantaka", "rates": { "gol1": 28000, "gol2": 44000, "gol3": 44000, "gol4": 57000, "gol5": 57000 } },
+        { "gate": "Serang Timur", "rates": { "gol1": 35000, "gol2": 55000, "gol3": 55000, "gol4": 71000, "gol5": 71000 } },
+        { "gate": "Serang Barat", "rates": { "gol1": 39500, "gol2": 62000, "gol3": 62000, "gol4": 80500, "gol5": 80500 } },
+        { "gate": "Cilegon Timur", "rates": { "gol1": 48000, "gol2": 75500, "gol3": 75500, "gol4": 97500, "gol5": 97500 } },
+        { "gate": "Cilegon Barat", "rates": { "gol1": 55000, "gol2": 86500, "gol3": 86500, "gol4": 111500, "gol5": 111500 } },
+        { "gate": "Merak", "rates": { "gol1": 58000, "gol2": 91000, "gol3": 91000, "gol4": 117500, "gol5": 117500 } }
+      ]
+    },
+    {
+      "id": "jakarta-cikampek",
+      "region": "Trans Jawa",
+      "name": "Jakarta - Cikampek (Terintegrasi MBZ)",
+      "cumulativeStops": [
+        { "gate": "Jakarta IC", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Pondok Gede", "rates": { "gol1": 5500, "gol2": 8000, "gol3": 8000, "gol4": 11000, "gol5": 11000 } },
+        { "gate": "Cibitung", "rates": { "gol1": 9500, "gol2": 14000, "gol3": 14000, "gol4": 19000, "gol5": 19000 } },
+        { "gate": "Karawang Barat", "rates": { "gol1": 16500, "gol2": 24500, "gol3": 24500, "gol4": 32500, "gol5": 32500 } },
+        { "gate": "Cikampek", "rates": { "gol1": 27000, "gol2": 40500, "gol3": 40500, "gol4": 54000, "gol5": 54000 } }
+      ]
+    },
+    {
+      "id": "cipali",
+      "region": "Trans Jawa",
+      "name": "Cikampek - Palimanan (Cipali)",
+      "cumulativeStops": [
+        { "gate": "Cikampek Utama", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Kalijati", "rates": { "gol1": 31500, "gol2": 53000, "gol3": 53000, "gol4": 68000, "gol5": 68000 } },
+        { "gate": "Subang", "rates": { "gol1": 48500, "gol2": 81500, "gol3": 81500, "gol4": 105000, "gol5": 105000 } },
+        { "gate": "Cikedung", "rates": { "gol1": 76500, "gol2": 129000, "gol3": 129000, "gol4": 166500, "gol5": 166500 } },
+        { "gate": "Kertajati", "rates": { "gol1": 96500, "gol2": 162500, "gol3": 162500, "gol4": 210000, "gol5": 210000 } },
+        { "gate": "Sumberjaya", "rates": { "gol1": 116500, "gol2": 196500, "gol3": 196500, "gol4": 253500, "gol5": 253500 } },
+        { "gate": "Palimanan", "rates": { "gol1": 134000, "gol2": 226000, "gol3": 226000, "gol4": 291500, "gol5": 291500 } }
+      ]
+    },
+    {
+      "id": "pejagan-pemalang",
+      "region": "Trans Jawa",
+      "name": "Pejagan - Pemalang",
+      "cumulativeStops": [
+        { "gate": "Pejagan", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Brebes Barat", "rates": { "gol1": 16500, "gol2": 24500, "gol3": 24500, "gol4": 32500, "gol5": 32500 } },
+        { "gate": "Brebes Timur", "rates": { "gol1": 23000, "gol2": 35000, "gol3": 35000, "gol4": 46500, "gol5": 46500 } },
+        { "gate": "Tegal Timur", "rates": { "gol1": 35000, "gol2": 53000, "gol3": 53000, "gol4": 70500, "gol5": 70500 } },
+        { "gate": "Pemalang", "rates": { "gol1": 66000, "gol2": 99000, "gol3": 99000, "gol4": 132000, "gol5": 132000 } }
+      ]
+    },
+    {
+      "id": "pemalang-batang",
+      "region": "Trans Jawa",
+      "name": "Pemalang - Batang",
+      "cumulativeStops": [
+        { "gate": "Pemalang", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Pekalongan", "rates": { "gol1": 40000, "gol2": 60000, "gol3": 60000, "gol4": 80000, "gol5": 80000 } },
+        { "gate": "Batang/Pasekaran", "rates": { "gol1": 53000, "gol2": 79500, "gol3": 79500, "gol4": 106000, "gol5": 106000 } }
+      ]
+    },
+    {
+      "id": "batang-semarang",
+      "region": "Trans Jawa",
+      "name": "Batang - Semarang",
+      "cumulativeStops": [
+        { "gate": "Batang/Pasekaran", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Kendal", "rates": { "gol1": 75000, "gol2": 112500, "gol3": 112500, "gol4": 150000, "gol5": 150000 } },
+        { "gate": "Semarang/Kalikangkung", "rates": { "gol1": 111500, "gol2": 167500, "gol3": 167500, "gol4": 223000, "gol5": 223000 } }
+      ]
+    },
+    {
+      "id": "semarang-solo",
+      "region": "Trans Jawa",
+      "name": "Semarang - Solo",
+      "cumulativeStops": [
+        { "gate": "Banyumanik", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Ungaran", "rates": { "gol1": 10500, "gol2": 15500, "gol3": 15500, "gol4": 21000, "gol5": 21000 } },
+        { "gate": "Bawen", "rates": { "gol1": 22000, "gol2": 33000, "gol3": 33000, "gol4": 43500, "gol5": 43500 } },
+        { "gate": "Salatiga", "rates": { "gol1": 47000, "gol2": 70000, "gol3": 70000, "gol4": 93500, "gol5": 93500 } },
+        { "gate": "Boyolali", "rates": { "gol1": 80000, "gol2": 120500, "gol3": 120500, "gol4": 160500, "gol5": 160500 } },
+        { "gate": "Kartasura", "rates": { "gol1": 92000, "gol2": 138500, "gol3": 138500, "gol4": 184500, "gol5": 184500 } }
+      ]
+    },
+    {
+      "id": "solo-ngawi",
+      "region": "Trans Jawa",
+      "name": "Solo - Ngawi",
+      "cumulativeStops": [
+        { "gate": "Kartasura", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Sragen", "rates": { "gol1": 54000, "gol2": 81000, "gol3": 81000, "gol4": 108000, "gol5": 108000 } },
+        { "gate": "Ngawi (Klitik)", "rates": { "gol1": 131500, "gol2": 197000, "gol3": 197000, "gol4": 263000, "gol5": 263000 } }
+      ]
+    },
+    {
+      "id": "ngawi-kertosono",
+      "region": "Trans Jawa",
+      "name": "Ngawi - Kertosono",
+      "cumulativeStops": [
+        { "gate": "Ngawi", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "IC Madiun", "rates": { "gol1": 22500, "gol2": 33500, "gol3": 33500, "gol4": 44500, "gol5": 44500 } },
+        { "gate": "IC Caruban", "rates": { "gol1": 31500, "gol2": 47500, "gol3": 47500, "gol4": 63500, "gol5": 63500 } },
+        { "gate": "IC Nganjuk", "rates": { "gol1": 71000, "gol2": 106500, "gol3": 106500, "gol4": 141500, "gol5": 141500 } },
+        { "gate": "Kertosono", "rates": { "gol1": 98000, "gol2": 147000, "gol3": 147000, "gol4": 196000, "gol5": 196000 } }
+      ]
+    },
+    {
+      "id": "kertosono-mojokerto",
+      "region": "Trans Jawa",
+      "name": "Kertosono - Mojokerto",
+      "cumulativeStops": [
+        { "gate": "Bandar", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Jombang", "rates": { "gol1": 21500, "gol2": 35500, "gol3": 35500, "gol4": 42500, "gol5": 42500 } },
+        { "gate": "Mojokerto Barat", "rates": { "gol1": 50000, "gol2": 83500, "gol3": 83500, "gol4": 100000, "gol5": 100000 } },
+        { "gate": "Mojokerto", "rates": { "gol1": 57500, "gol2": 95500, "gol3": 95500, "gol4": 115000, "gol5": 115000 } }
+      ]
+    },
+    {
+      "id": "surabaya-mojokerto",
+      "region": "Trans Jawa",
+      "name": "Surabaya - Mojokerto",
+      "cumulativeStops": [
+        { "gate": "Warugunung", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Driyorejo", "rates": { "gol1": 8000, "gol2": 13000, "gol3": 13000, "gol4": 20000, "gol5": 20000 } },
+        { "gate": "Krian", "rates": { "gol1": 17500, "gol2": 29000, "gol3": 29000, "gol4": 44000, "gol5": 44000 } },
+        { "gate": "Mojokerto", "rates": { "gol1": 43500, "gol2": 72000, "gol3": 72000, "gol4": 109000, "gol5": 109000 } }
+      ]
+    },
+    {
+      "id": "surabaya-gempol",
+      "region": "Trans Jawa",
+      "name": "Surabaya - Gempol",
+      "cumulativeStops": [
+        { "gate": "Dupak", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Waru", "rates": { "gol1": 6000, "gol2": 9000, "gol3": 9000, "gol4": 12000, "gol5": 12000 } },
+        { "gate": "Sidoarjo", "rates": { "gol1": 12500, "gol2": 19500, "gol3": 19500, "gol4": 25500, "gol5": 25500 } },
+        { "gate": "Porong", "rates": { "gol1": 16000, "gol2": 24000, "gol3": 24000, "gol4": 32000, "gol5": 32000 } },
+        { "gate": "Kejapanan", "rates": { "gol1": 22000, "gol2": 33000, "gol3": 33000, "gol4": 44000, "gol5": 44000 } },
+        { "gate": "Gempol", "rates": { "gol1": 25500, "gol2": 39000, "gol3": 39000, "gol4": 51500, "gol5": 51500 } }
+      ]
+    },
+    {
+      "id": "gempol-pasuruan",
+      "region": "Trans Jawa",
+      "name": "Gempol - Pasuruan",
+      "cumulativeStops": [
+        { "gate": "Gempol", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Bangil", "rates": { "gol1": 9500, "gol2": 14000, "gol3": 14000, "gol4": 18500, "gol5": 18500 } },
+        { "gate": "Pasuruan", "rates": { "gol1": 28000, "gol2": 42000, "gol3": 42000, "gol4": 56000, "gol5": 56000 } },
+        { "gate": "Grati", "rates": { "gol1": 46500, "gol2": 78000, "gol3": 78000, "gol4": 109500, "gol5": 109500 } }
+      ]
+    },
+    {
+      "id": "pasuruan-probolinggo",
+      "region": "Trans Jawa",
+      "name": "Pasuruan - Probolinggo",
+      "cumulativeStops": [
+        { "gate": "Grati", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Tongas", "rates": { "gol1": 17000, "gol2": 25500, "gol3": 25500, "gol4": 34000, "gol5": 34000 } },
+        { "gate": "Probolinggo Timur", "rates": { "gol1": 30000, "gol2": 45000, "gol3": 45000, "gol4": 60000, "gol5": 60000 } },
+        { "gate": "Gending", "rates": { "gol1": 35500, "gol2": 53500, "gol3": 53500, "gol4": 71000, "gol5": 71000 } }
+      ]
+    },
+    {
+      "id": "cipularang",
+      "region": "Jawa Barat",
+      "name": "Cikampek - Purwakarta - Padalarang (Cipularang)",
+      "cumulativeStops": [
+        { "gate": "SS Dawuan", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Sadang", "rates": { "gol1": 8000, "gol2": 13500, "gol3": 13500, "gol4": 19500, "gol5": 19500 } },
+        { "gate": "Jatiluhur", "rates": { "gol1": 14500, "gol2": 24500, "gol3": 24500, "gol4": 35500, "gol5": 35500 } },
+        { "gate": "SS Padalarang", "rates": { "gol1": 45000, "gol2": 76000, "gol3": 76000, "gol4": 110000, "gol5": 110000 } }
+      ]
+    },
+    {
+      "id": "padaleunyi",
+      "region": "Jawa Barat",
+      "name": "Padalarang - Cileunyi (Padaleunyi)",
+      "cumulativeStops": [
+        { "gate": "SS Padalarang", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Padalarang", "rates": { "gol1": 500, "gol2": 1000, "gol3": 1000, "gol4": 1500, "gol5": 1500 } },
+        { "gate": "Baros", "rates": { "gol1": 2500, "gol2": 4500, "gol3": 4500, "gol4": 6000, "gol5": 6000 } },
+        { "gate": "Pasteur", "rates": { "gol1": 3500, "gol2": 6000, "gol3": 6000, "gol4": 8500, "gol5": 8500 } },
+        { "gate": "Pasir Koja", "rates": { "gol1": 5000, "gol2": 8500, "gol3": 8500, "gol4": 11500, "gol5": 11500 } },
+        { "gate": "Kopo", "rates": { "gol1": 5500, "gol2": 9500, "gol3": 9500, "gol4": 13000, "gol5": 13000 } },
+        { "gate": "Buah Batu", "rates": { "gol1": 6500, "gol2": 11500, "gol3": 11500, "gol4": 15500, "gol5": 15500 } },
+        { "gate": "Cileunyi", "rates": { "gol1": 10500, "gol2": 18500, "gol3": 18500, "gol4": 25000, "gol5": 25000 } }
+      ]
+    },
+    {
+      "id": "pandaan-malang",
+      "region": "Jawa Timur",
+      "name": "Pandaan - Malang",
+      "cumulativeStops": [
+        { "gate": "Pandaan", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Purwodadi", "rates": { "gol1": 15500, "gol2": 23000, "gol3": 23000, "gol4": 31000, "gol5": 31000 } },
+        { "gate": "Lawang", "rates": { "gol1": 23500, "gol2": 35000, "gol3": 35000, "gol4": 46500, "gol5": 46500 } },
+        { "gate": "Singosari", "rates": { "gol1": 30500, "gol2": 45500, "gol3": 45500, "gol4": 61000, "gol5": 61000 } },
+        { "gate": "Pakis", "rates": { "gol1": 35000, "gol2": 52500, "gol3": 52500, "gol4": 70500, "gol5": 70500 } },
+        { "gate": "Malang", "rates": { "gol1": 38500, "gol2": 57500, "gol3": 57500, "gol4": 76500, "gol5": 76500 } }
+      ]
+    },
+    {
+      "id": "cisumdawu",
+      "region": "Jawa Barat",
+      "name": "Cileunyi - Sumedang - Dawuan (Cisumdawu)",
+      "cumulativeStops": [
+        { "gate": "Cileunyi", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Jatinangor", "rates": { "gol1": 7500, "gol2": 11500, "gol3": 11500, "gol4": 15500, "gol5": 15500 } },
+        { "gate": "Paseh", "rates": { "gol1": 52000, "gol2": 78000, "gol3": 78000, "gol4": 104000, "gol5": 104000 } }
+      ]
+    },
+    {
+      "id": "serang-panimbang",
+      "region": "Banten",
+      "name": "Serang - Panimbang Seksi 1",
+      "cumulativeStops": [
+        { "gate": "Junction Walantaka", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "SS Cikeusal", "rates": { "gol1": 13000, "gol2": 19000, "gol3": 19000, "gol4": 25500, "gol5": 25500 } },
+        { "gate": "SS Tanjung Teja", "rates": { "gol1": 25000, "gol2": 37500, "gol3": 37500, "gol4": 50000, "gol5": 50000 } },
+        { "gate": "SS Rangkasbitung", "rates": { "gol1": 38000, "gol2": 56500, "gol3": 56500, "gol4": 75500, "gol5": 75500 } }
+      ]
+    },
+    {
+      "id": "solo-yogyakarta",
+      "region": "Jawa Tengah / DIY",
+      "name": "Solo - Yogyakarta - NYIA Kulon Progo",
+      "cumulativeStops": [
+        { "gate": "Kartasura", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Banyudono", "rates": { "gol1": 3500, "gol2": 5500, "gol3": 5500, "gol4": 7500, "gol5": 7500 } },
+        { "gate": "Prambanan", "rates": { "gol1": 57000, "gol2": 85500, "gol3": 85500, "gol4": 114500, "gol5": 114500 } }
+      ]
+    },
+    {
+      "id": "cibitung-cilincing",
+      "region": "Jabodetabek",
+      "name": "Cibitung - Cilincing",
+      "cumulativeStops": [
+        { "gate": "Cibitung", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Telaga Asih", "rates": { "gol1": 6500, "gol2": 9500, "gol3": 9500, "gol4": 13000, "gol5": 13000 } },
+        { "gate": "Gabus", "rates": { "gol1": 25500, "gol2": 38000, "gol3": 38000, "gol4": 50500, "gol5": 50500 } },
+        { "gate": "Tarumajaya", "rates": { "gol1": 48000, "gol2": 72000, "gol3": 72000, "gol4": 96000, "gol5": 96000 } },
+        { "gate": "Cilincing", "rates": { "gol1": 68500, "gol2": 102500, "gol3": 102500, "gol4": 136500, "gol5": 136500 } }
+      ]
+    },
+    {
+      "id": "belmera",
+      "region": "Trans Sumatera",
+      "name": "Belawan - Medan - Tanjung Morawa (Belmera)",
+      "cumulativeStops": [
+        { "gate": "Belawan", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Mabar", "rates": { "gol1": 4500, "gol2": 8000, "gol3": 8000, "gol4": 11500, "gol5": 11500 } },
+        { "gate": "Tanjung Morawa", "rates": { "gol1": 9000, "gol2": 16000, "gol3": 16000, "gol4": 23500, "gol5": 23500 } }
+      ]
+    },
+    {
+      "id": "medan-binjai",
+      "region": "Trans Sumatera",
+      "name": "Medan - Binjai",
+      "cumulativeStops": [
+        { "gate": "Tanjung Mulia", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Helvetia", "rates": { "gol1": 11000, "gol2": 16500, "gol3": 16500, "gol4": 22000, "gol5": 22000 } },
+        { "gate": "Binjai", "rates": { "gol1": 26500, "gol2": 39500, "gol3": 39500, "gol4": 53000, "gol5": 53000 } }
+      ]
+    },
+    {
+      "id": "palindra",
+      "region": "Trans Sumatera",
+      "name": "Palembang - Indralaya (Palindra)",
+      "cumulativeStops": [
+        { "gate": "Palembang", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Pamulutan", "rates": { "gol1": 9500, "gol2": 14500, "gol3": 14500, "gol4": 19000, "gol5": 19000 } },
+        { "gate": "Indralaya", "rates": { "gol1": 27000, "gol2": 40500, "gol3": 40500, "gol4": 53500, "gol5": 53500 } }
+      ]
+    },
+    {
+      "id": "indrapura-kisaran",
+      "region": "Trans Sumatera",
+      "name": "Indrapura - Kisaran",
+      "cumulativeStops": [
+        { "gate": "Indrapura", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
+        { "gate": "Lima Puluh", "rates": { "gol1": 20500, "gol2": 30500, "gol3": 30500, "gol4": 40500, "gol5": 40500 } },
+        { "gate": "Kisaran", "rates": { "gol1": 64000, "gol2": 96000, "gol3": 96000, "gol4": 128000, "gol5": 128000 } }
+      ]
+    }
+  ],
+  "pointToPointSegments": [
+    {
+      "id": "palikanci",
+      "region": "Trans Jawa",
+      "name": "Palimanan - Kanci (Palikanci)",
+      "from": "Palimanan",
+      "to": "Kanci",
+      "rates": { "gol1": 13500, "gol2": 22500, "gol3": 22500, "gol4": 32000, "gol5": 32000 }
+    },
+    {
+      "id": "kanci-pejagan",
+      "region": "Trans Jawa",
+      "name": "Kanci - Pejagan",
+      "from": "Kanci",
+      "to": "Pejagan",
+      "rates": { "gol1": 31500, "gol2": 47500, "gol3": 47500, "gol4": 63500, "gol5": 63500 }
+    },
+    {
+      "id": "gempol-pandaan",
+      "region": "Trans Jawa",
+      "name": "Gempol - Pandaan",
+      "from": "Gempol",
+      "to": "Pandaan",
+      "rates": { "gol1": 14500, "gol2": 23500, "gol3": 23500, "gol4": 29500, "gol5": 29500 }
+    },
+    {
+      "id": "atp",
+      "region": "Jabodetabek",
+      "name": "Akses JORR Tanjung Priok (ATP)",
+      "from": "Kebon Bawang",
+      "to": "Rorotan",
+      "rates": { "gol1": 16000, "gol2": 23500, "gol3": 23500, "gol4": 31500, "gol5": 31500 }
+    },
+    {
+      "id": "pondok-aren-serpong",
+      "region": "Jabodetabek",
+      "name": "Pondok Aren - Serpong",
+      "from": "Pondok Aren",
+      "to": "Serpong",
+      "rates": { "gol1": 9500, "gol2": 16000, "gol3": 16000, "gol4": 22000, "gol5": 22000 }
+    },
+    {
+      "id": "borr",
+      "region": "Jabodetabek",
+      "name": "Bogor Ring Road (BORR)",
+      "from": "Sentul Selatan",
+      "to": "Simpang Semplak",
+      "rates": { "gol1": 15000, "gol2": 22500, "gol3": 22500, "gol4": 30000, "gol5": 30000 }
+    },
+    {
+      "id": "borr-sentul-barat",
+      "region": "Jabodetabek",
+      "name": "Sentul Selatan - Sentul Barat",
+      "from": "Sentul Selatan",
+      "to": "Sentul Barat",
+      "rates": { "gol1": 7000, "gol2": 10500, "gol3": 10500, "gol4": 14000, "gol5": 14000 }
+    },
+    {
+      "id": "cijago",
+      "region": "Jabodetabek",
+      "name": "Cinere - Jagorawi (Cijago)",
+      "from": "Cisalak",
+      "to": "Limo",
+      "rates": { "gol1": 15000, "gol2": 23000, "gol3": 23000, "gol4": 30500, "gol5": 30500 }
+    },
+    {
+      "id": "desari",
+      "region": "Jabodetabek",
+      "name": "Depok - Antasari (Desari)",
+      "from": "Antasari",
+      "to": "Sawangan",
+      "rates": { "gol1": 13500, "gol2": 20000, "gol3": 20000, "gol4": 27000, "gol5": 27000 }
+    },
+    {
+      "id": "becakayu",
+      "region": "Jabodetabek",
+      "name": "Bekasi - Cawang - Kampung Melayu (Becakayu)",
+      "from": "Casablanca",
+      "to": "Jaka Sampurna",
+      "rates": { "gol1": 16000, "gol2": 24000, "gol3": 24000, "gol4": 32000, "gol5": 32000 }
+    },
+    {
+      "id": "cimanggis-cibitung-1",
+      "region": "Jabodetabek",
+      "name": "Cimanggis - Cibitung Seksi 1 & 2A",
+      "from": "Cimanggis",
+      "to": "Nagrak",
+      "rates": { "gol1": 13500, "gol2": 20000, "gol3": 20000, "gol4": 27000, "gol5": 27000 }
+    },
+    {
+      "id": "cimanggis-cibitung-2b",
+      "region": "Jabodetabek",
+      "name": "Cimanggis - Cibitung Seksi 2B",
+      "from": "Jatikarya",
+      "to": "SS Cikeas",
+      "rates": { "gol1": 8000, "gol2": 11500, "gol3": 11500, "gol4": 15500, "gol5": 15500 }
+    },
+    {
+      "id": "serpong-balaraja-1a",
+      "region": "Jabodetabek",
+      "name": "Serpong - Balaraja Seksi 1A",
+      "from": "Serpong",
+      "to": "CBD BSD",
+      "rates": { "gol1": 5500, "gol2": 8500, "gol3": 8500, "gol4": 11000, "gol5": 11000 }
+    },
+    {
+      "id": "serpong-cinere",
+      "region": "Jabodetabek",
+      "name": "Serpong - Cinere",
+      "from": "Serpong",
+      "to": "Cinere",
+      "rates": { "gol1": 11000, "gol2": 16500, "gol3": 16500, "gol4": 22000, "gol5": 22000 }
+    },
+    {
+      "id": "cengkareng-kunciran",
+      "region": "Jabodetabek",
+      "name": "Cengkareng - Batu Ceper - Kunciran",
+      "from": "JC Benda",
+      "to": "Tanah Tinggi",
+      "rates": { "gol1": 15500, "gol2": 23000, "gol3": 23000, "gol4": 30500, "gol5": 30500 }
+    },
+    {
+      "id": "kelapa-gading-pulogebang",
+      "region": "Jabodetabek",
+      "name": "6 Ruas Dalam Kota (Kelapa Gading - Pulo Gebang)",
+      "from": "Kelapa Gading",
+      "to": "Pulogebang",
+      "rates": { "gol1": 22000, "gol2": 33000, "gol3": 33000, "gol4": 44000, "gol5": 44000 }
+    },
+    {
+      "id": "surabaya-gresik",
+      "region": "Jawa Timur",
+      "name": "Surabaya - Gresik",
+      "from": "Dupak",
+      "to": "Tandes",
+      "rates": { "gol1": 4500, "gol2": 7000, "gol3": 7000, "gol4": 9000, "gol5": 9000 }
+    },
+    {
+      "id": "waru-juanda",
+      "region": "Jawa Timur",
+      "name": "Simpang Susun Waru - Bandara Juanda",
+      "from": "SS Waru",
+      "to": "Bandara Juanda",
+      "rates": { "gol1": 9500, "gol2": 14000, "gol3": 14000, "gol4": 19000, "gol5": 19000 }
+    },
+    {
+      "id": "soroja",
+      "region": "Jawa Barat",
+      "name": "Soreang - Pasir Koja (Soroja)",
+      "from": "Pasir Koja",
+      "to": "Soreang",
+      "rates": { "gol1": 8500, "gol2": 13500, "gol3": 13500, "gol4": 17000, "gol5": 17000 }
+    },
+    {
+      "id": "bocimi",
+      "region": "Jawa Barat",
+      "name": "Ciawi - Sukabumi (Bocimi)",
+      "from": "Ciawi",
+      "to": "SS Ciawi",
+      "rates": { "gol1": 2500, "gol2": 3500, "gol3": 3500, "gol4": 4500, "gol5": 4500 }
+    },
+    {
+      "id": "klbm",
+      "region": "Jawa Timur",
+      "name": "Krian - Legundi - Bunder - Manyar (KLBM)",
+      "from": "Lebani Gresik",
+      "to": "SS Wringinanom",
+      "rates": { "gol1": 5500, "gol2": 8500, "gol3": 8500, "gol4": 11500, "gol5": 11500 }
+    },
+    {
+      "id": "semarang-demak",
+      "region": "Jawa Tengah",
+      "name": "Semarang - Demak Seksi 2",
+      "from": "Sayung",
+      "to": "Demak",
+      "rates": { "gol1": 19000, "gol2": 28500, "gol3": 28500, "gol4": 38500, "gol5": 38500 }
+    },
+    {
+      "id": "bakauheni-terbanggi",
+      "region": "Trans Sumatera",
+      "name": "Bakauheni - Terbanggi Besar",
+      "from": "Bakauheni Selatan",
+      "to": "Terbanggi Besar",
+      "rates": { "gol1": 189500, "gol2": 284500, "gol3": 284500, "gol4": 379000, "gol5": 379000 }
+    },
+    {
+      "id": "terpeka",
+      "region": "Trans Sumatera",
+      "name": "Terbanggi Besar - Pematang Panggang - Kayu Agung",
+      "from": "Terbanggi Besar",
+      "to": "Kayu Agung",
+      "rates": { "gol1": 170500, "gol2": 255500, "gol3": 255500, "gol4": 341000, "gol5": 341000 }
+    },
+    {
+      "id": "kapalbetung",
+      "region": "Trans Sumatera",
+      "name": "Kayu Agung - Palembang - Betung",
+      "from": "Kayu Agung",
+      "to": "Kramasan",
+      "rates": { "gol1": 50000, "gol2": 75000, "gol3": 75000, "gol4": 100000, "gol5": 100000 }
+    },
+    {
+      "id": "mktt",
+      "region": "Trans Sumatera",
+      "name": "Medan - Kualanamu - Tebing Tinggi",
+      "from": "Tanjung Morawa",
+      "to": "Tebing Tinggi",
+      "rates": { "gol1": 60000, "gol2": 89500, "gol3": 89500, "gol4": 119500, "gol5": 119500 }
+    },
+    {
+      "id": "kutepat-1",
+      "region": "Trans Sumatera",
+      "name": "Kuala Tanjung - Tebing Tinggi - Parapat Seksi 1 & 2",
+      "from": "Tebing Tinggi",
+      "to": "IC Tebing Tinggi",
+      "rates": { "gol1": 2000, "gol2": 3500, "gol3": 3500, "gol4": 4500, "gol5": 4500 }
+    },
+    {
+      "id": "kutepat-2",
+      "region": "Trans Sumatera",
+      "name": "Kuala Tanjung - Tebing Tinggi - Parapat Seksi 2",
+      "from": "Kuala Tanjung",
+      "to": "IC Indrapura",
+      "rates": { "gol1": 11000, "gol2": 16500, "gol3": 16500, "gol4": 22000, "gol5": 22000 }
+    },
+    {
+      "id": "kutepat-3",
+      "region": "Trans Sumatera",
+      "name": "Kuala Tanjung - Tebing Tinggi - Parapat Seksi 3 & 4",
+      "from": "IC Indrapura",
+      "to": "Junction Indrapura",
+      "rates": { "gol1": 6000, "gol2": 9000, "gol3": 9000, "gol4": 12000, "gol5": 12000 }
+    },
+    {
+      "id": "binjai-langsa-1",
+      "region": "Trans Sumatera",
+      "name": "Binjai - Langsa Seksi 1",
+      "from": "Binjai",
+      "to": "Stabat",
+      "rates": { "gol1": 15000, "gol2": 22500, "gol3": 22500, "gol4": 30000, "gol5": 30000 }
+    },
+    {
+      "id": "pekanbaru-dumai",
+      "region": "Trans Sumatera",
+      "name": "Pekanbaru - Dumai",
+      "from": "Pekanbaru",
+      "to": "Dumai",
+      "rates": { "gol1": 171500, "gol2": 257500, "gol3": 257500, "gol4": 343000, "gol5": 343000 }
+    },
+    {
+      "id": "pekanbaru-bangkinang",
+      "region": "Trans Sumatera",
+      "name": "Pekanbaru - Bangkinang",
+      "from": "Pekanbaru",
+      "to": "Bangkinang",
+      "rates": { "gol1": 33500, "gol2": 50500, "gol3": 50500, "gol4": 67000, "gol5": 67000 }
+    },
+    {
+      "id": "bengkulu-taba-penanjung",
+      "region": "Trans Sumatera",
+      "name": "Bengkulu - Taba Penanjung",
+      "from": "Bengkulu",
+      "to": "Taba Penanjung",
+      "rates": { "gol1": 22000, "gol2": 33000, "gol3": 33000, "gol4": 44000, "gol5": 44000 }
+    },
+    {
+      "id": "sigli-banda-aceh",
+      "region": "Trans Sumatera",
+      "name": "Sigli - Banda Aceh (Seulimeum - Blang Bintang)",
+      "from": "Seulimeum",
+      "to": "Blang Bintang",
+      "rates": { "gol1": 42500, "gol2": 64000, "gol3": 64000, "gol4": 85500, "gol5": 85500 }
+    },
+    {
+      "id": "makassar-4",
+      "region": "Sulawesi",
+      "name": "Makassar Seksi IV",
+      "from": "Jembatan Tallo",
+      "to": "Mandai",
+      "rates": { "gol1": 11000, "gol2": 18500, "gol3": 18500, "gol4": 27500, "gol5": 27500 }
+    },
+    {
+      "id": "manado-bitung",
+      "region": "Sulawesi",
+      "name": "Manado - Bitung",
+      "from": "Manado",
+      "to": "Bitung",
+      "rates": { "gol1": 49000, "gol2": 74000, "gol3": 74000, "gol4": 98500, "gol5": 98500 }
+    },
+    {
+      "id": "balikpapan-samarinda",
+      "region": "Kalimantan",
+      "name": "Balikpapan - Samarinda (Balsam)",
+      "from": "Manggar",
+      "to": "Simpang Jembatan Mahkota 2",
+      "rates": { "gol1": 146500, "gol2": 219500, "gol3": 219500, "gol4": 293500, "gol5": 293500 }
+    }
+  ],
+  "junctions": [
+    ["Cawang", "Jakarta IC"],
+    ["Cikampek", "Cikampek Utama"],
+    ["Cikampek", "SS Dawuan"],
+    ["Semarang/Kalikangkung", "Kalikangkung"],
+    ["Ngawi (Klitik)", "Ngawi"],
+    ["Kertosono", "Bandar"],
+    ["Warugunung", "Waru"],
+    ["Waru", "SS Waru"],
+    ["SS Walantaka", "Junction Walantaka"],
+    ["Ulujami", "Pondok Aren"],
+    ["Rorotan", "Cilincing"],
+    ["Cimanggis", "Cisalak"],
+    ["Kramasan", "Palembang"],
+    ["Indrapura", "IC Indrapura"]
+  ]
+}
