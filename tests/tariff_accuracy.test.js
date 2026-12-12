@@ -320,5 +320,53 @@ test('Browser script load order (data/tariff_data.js -> toll_graph.js -> app.js)
     assert.ok(!mockEls['route-breakdown'].classList.contains('hidden'));
 });
 
+// --- 6. GEO COORDINATES & KM DISTANCE INTEGRITY ---
+function haversineKm(a, b) {
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(b.lat - a.lat);
+    const dLng = toRad(b.lng - a.lng);
+    const sLat = Math.sin(dLat / 2);
+    const sLng = Math.sin(dLng / 2);
+    const h = sLat * sLat + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sLng * sLng;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+test('Every public gate has valid Indonesian gateCoords { lat, lng }', () => {
+    const gates = graph.getPublicGates();
+    assert.ok(network.gateCoords && typeof network.gateCoords === 'object', 'Missing gateCoords map');
+    for (const g of gates) {
+        const coord = network.gateCoords[g.name];
+        assert.ok(coord && typeof coord === 'object', `Missing gateCoords for "${g.name}"`);
+        assert.ok(Number.isFinite(coord.lat) && coord.lat >= -11 && coord.lat <= 6, `Invalid lat for "${g.name}": ${coord.lat}`);
+        assert.ok(Number.isFinite(coord.lng) && coord.lng >= 95 && coord.lng <= 141, `Invalid lng for "${g.name}": ${coord.lng}`);
+    }
+});
+
+test('All declared junctions connect gates within 15 km physical proximity', () => {
+    for (const [a, b] of network.junctions || []) {
+        const ca = network.gateCoords[a];
+        const cb = network.gateCoords[b];
+        const dist = haversineKm(ca, cb);
+        assert.ok(dist <= 15, `Junction ${a} <-> ${b} too far (${dist.toFixed(1)} km)`);
+    }
+});
+
+test('All closedCorridors have monotonically increasing km distances and pointToPointSegments have km > 0', () => {
+    for (const cor of network.closedCorridors || []) {
+        const stops = cor.cumulativeStops || [];
+        assert.strictEqual(stops[0].km, 0, `Corridor ${cor.id} first stop km must be 0`);
+        let prev = 0;
+        for (let i = 1; i < stops.length; i++) {
+            const k = stops[i].km;
+            assert.ok(typeof k === 'number' && Number.isFinite(k) && k > prev, `Non-increasing km in ${cor.id} at ${stops[i].gate}`);
+            prev = k;
+        }
+    }
+    for (const seg of network.pointToPointSegments || []) {
+        assert.ok(typeof seg.km === 'number' && Number.isFinite(seg.km) && seg.km > 0, `Invalid km on P2P segment ${seg.id}`);
+    }
+});
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

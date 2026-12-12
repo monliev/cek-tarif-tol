@@ -34,6 +34,15 @@ function main() {
 
     fs.writeFileSync(GENERATED_JS_PATH, banner, 'utf8');
 
+    const mobileDir = path.join(ROOT, 'mobile');
+    let mobileSynced = false;
+    if (fs.existsSync(mobileDir)) {
+        const mobileNetworkDest = path.join(mobileDir, 'assets', 'data', 'toll_network.json');
+        fs.mkdirSync(path.dirname(mobileNetworkDest), { recursive: true });
+        fs.copyFileSync(NETWORK_PATH, mobileNetworkDest);
+        mobileSynced = true;
+    }
+
     for (const relPath of FILES_TO_SYNC) {
         const src = path.join(ROOT, relPath);
         const dest = path.join(ANDROID_ASSETS_DIR, relPath);
@@ -52,7 +61,7 @@ function main() {
     console.log(`  Junctions    : ${(network.junctions || []).length}`);
     console.log(`  Public gates : ${publicGates.length}`);
     console.log(`  Clusters     : ${clusters.length}`);
-    console.log(`  Synced files : ${FILES_TO_SYNC.length} -> app/src/main/assets/`);
+    console.log(`  Synced files : ${FILES_TO_SYNC.length} -> app/src/main/assets/${mobileSynced ? ' + mobile/assets/data/toll_network.json' : ''}`);
 }
 
 main();

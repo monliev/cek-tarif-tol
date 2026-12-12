@@ -31,3 +31,14 @@ Thumbs.db
 node_modules/
 output*.txt
 *.log
+
+# Flutter mobile app artifacts (mobile/)
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/local.properties
+mobile/android/.gradle/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/ephemeral/

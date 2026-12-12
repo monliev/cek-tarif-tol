@@ -43,6 +43,752 @@ window.tollNetwork = {
     "Jatiluhur": "Purwakarta",
     "SS Dawuan": "Cikampek / Karawang"
   },
+  "gateCoords": {
+    "Ancol Timur": {
+      "lat": -6.1228,
+      "lng": 106.8505
+    },
+    "Antasari": {
+      "lat": -6.2981,
+      "lng": 106.8037
+    },
+    "Bakauheni Selatan": {
+      "lat": -5.8555,
+      "lng": 105.7519
+    },
+    "Balaraja Barat": {
+      "lat": -6.1972,
+      "lng": 106.4258
+    },
+    "Balaraja Timur": {
+      "lat": -6.2022,
+      "lng": 106.4694
+    },
+    "Bandar": {
+      "lat": -7.5714,
+      "lng": 112.1422
+    },
+    "Bandara Juanda": {
+      "lat": -7.3766,
+      "lng": 112.7834
+    },
+    "Bandara Soekarno-Hatta": {
+      "lat": -6.1157,
+      "lng": 106.6894
+    },
+    "Bangil": {
+      "lat": -7.6168,
+      "lng": 112.7709
+    },
+    "Bangkinang": {
+      "lat": 0.3396,
+      "lng": 101.0247
+    },
+    "Banyudono": {
+      "lat": -7.5462,
+      "lng": 110.7088
+    },
+    "Banyumanik": {
+      "lat": -7.0607,
+      "lng": 110.4189
+    },
+    "Baros": {
+      "lat": -6.8906,
+      "lng": 107.5396
+    },
+    "Batang/Pasekaran": {
+      "lat": -6.9255,
+      "lng": 109.7574
+    },
+    "Bawen": {
+      "lat": -7.2384,
+      "lng": 110.4549
+    },
+    "Belawan": {
+      "lat": 3.7704,
+      "lng": 98.6849
+    },
+    "Bengkulu": {
+      "lat": -3.8752,
+      "lng": 102.3193
+    },
+    "Benoa": {
+      "lat": -8.7469,
+      "lng": 115.2094
+    },
+    "Binjai": {
+      "lat": 3.6064,
+      "lng": 98.49
+    },
+    "Bitung": {
+      "lat": -6.2248,
+      "lng": 106.5653
+    },
+    "Blang Bintang": {
+      "lat": 5.5177,
+      "lng": 95.4177
+    },
+    "Bogor": {
+      "lat": -6.5976,
+      "lng": 106.8091
+    },
+    "Boyolali": {
+      "lat": -7.5249,
+      "lng": 110.6393
+    },
+    "Brebes Barat": {
+      "lat": -6.8926,
+      "lng": 109.0082
+    },
+    "Brebes Timur": {
+      "lat": -6.8972,
+      "lng": 109.0598
+    },
+    "Buah Batu": {
+      "lat": -6.9669,
+      "lng": 107.6382
+    },
+    "Cakung": {
+      "lat": -6.2191,
+      "lng": 106.9525
+    },
+    "Casablanca": {
+      "lat": -6.2242,
+      "lng": 106.8446
+    },
+    "Cawang": {
+      "lat": -6.2452,
+      "lng": 106.8732
+    },
+    "CBD BSD": {
+      "lat": -6.3064,
+      "lng": 106.6391
+    },
+    "Ciawi": {
+      "lat": -6.6531,
+      "lng": 106.8462
+    },
+    "Cibitung": {
+      "lat": -6.2719,
+      "lng": 107.0906
+    },
+    "Cibubur": {
+      "lat": -6.3552,
+      "lng": 106.8808
+    },
+    "Cikampek": {
+      "lat": -6.4184,
+      "lng": 107.4483
+    },
+    "Cikampek Utama": {
+      "lat": -6.4193,
+      "lng": 107.4601
+    },
+    "Cikande": {
+      "lat": -6.1782,
+      "lng": 106.3514
+    },
+    "Cikedung": {
+      "lat": -6.612,
+      "lng": 108.0242
+    },
+    "Cikunir": {
+      "lat": -6.2588,
+      "lng": 106.9574
+    },
+    "Cikupa": {
+      "lat": -6.2121,
+      "lng": 106.5194
+    },
+    "Cilegon Barat": {
+      "lat": -5.9985,
+      "lng": 106.0172
+    },
+    "Cilegon Timur": {
+      "lat": -6.0268,
+      "lng": 106.0772
+    },
+    "Cileunyi": {
+      "lat": -6.9412,
+      "lng": 107.7435
+    },
+    "Cilincing": {
+      "lat": -6.1182,
+      "lng": 106.9421
+    },
+    "Cimanggis": {
+      "lat": -6.4163,
+      "lng": 106.8977
+    },
+    "Cinere": {
+      "lat": -6.312,
+      "lng": 106.7839
+    },
+    "Cisalak": {
+      "lat": -6.3849,
+      "lng": 106.8657
+    },
+    "Citeureup": {
+      "lat": -6.4774,
+      "lng": 106.8768
+    },
+    "Ciujung": {
+      "lat": -6.1432,
+      "lng": 106.283
+    },
+    "Demak": {
+      "lat": -6.9231,
+      "lng": 110.6277
+    },
+    "Driyorejo": {
+      "lat": -7.3518,
+      "lng": 112.6375
+    },
+    "Dumai": {
+      "lat": 1.687,
+      "lng": 101.4589
+    },
+    "Dupak": {
+      "lat": -7.2439,
+      "lng": 112.7115
+    },
+    "Gabus": {
+      "lat": -6.1984,
+      "lng": 107.0581
+    },
+    "Gempol": {
+      "lat": -7.5542,
+      "lng": 112.6952
+    },
+    "Gending": {
+      "lat": -7.7918,
+      "lng": 113.3108
+    },
+    "Grati": {
+      "lat": -7.7219,
+      "lng": 113.0258
+    },
+    "Gunung Putri": {
+      "lat": -6.4595,
+      "lng": 106.8856
+    },
+    "Helvetia": {
+      "lat": 3.6191,
+      "lng": 98.6475
+    },
+    "IC Caruban": {
+      "lat": -7.5472,
+      "lng": 111.6531
+    },
+    "IC Indrapura": {
+      "lat": 3.2856,
+      "lng": 99.3738
+    },
+    "IC Madiun": {
+      "lat": -7.5818,
+      "lng": 111.5318
+    },
+    "IC Nganjuk": {
+      "lat": -7.5806,
+      "lng": 111.9082
+    },
+    "IC Tebing Tinggi": {
+      "lat": 3.3189,
+      "lng": 99.1394
+    },
+    "Indralaya": {
+      "lat": -3.1933,
+      "lng": 104.6946
+    },
+    "Indrapura": {
+      "lat": 3.2856,
+      "lng": 99.3738
+    },
+    "Jaka Sampurna": {
+      "lat": -6.2484,
+      "lng": 106.9686
+    },
+    "Jakarta IC": {
+      "lat": -6.2471,
+      "lng": 106.8794
+    },
+    "Jatikarya": {
+      "lat": -6.3845,
+      "lng": 106.9164
+    },
+    "Jatiluhur": {
+      "lat": -6.5299,
+      "lng": 107.4242
+    },
+    "Jatinangor": {
+      "lat": -6.9343,
+      "lng": 107.7723
+    },
+    "JC Benda": {
+      "lat": -6.1128,
+      "lng": 106.6889
+    },
+    "Jembatan Tallo": {
+      "lat": -5.1184,
+      "lng": 119.4494
+    },
+    "Jombang": {
+      "lat": -7.5615,
+      "lng": 112.2413
+    },
+    "Junction Indrapura": {
+      "lat": 3.2896,
+      "lng": 99.3782
+    },
+    "Junction Walantaka": {
+      "lat": -6.1536,
+      "lng": 106.2116
+    },
+    "Kalijati": {
+      "lat": -6.5259,
+      "lng": 107.6756
+    },
+    "Kalikangkung": {
+      "lat": -6.9936,
+      "lng": 110.3156
+    },
+    "Kanci": {
+      "lat": -6.7745,
+      "lng": 108.6094
+    },
+    "Karang Tengah": {
+      "lat": -6.2007,
+      "lng": 106.7166
+    },
+    "Karawang Barat": {
+      "lat": -6.2723,
+      "lng": 107.2971
+    },
+    "Kartasura": {
+      "lat": -7.5413,
+      "lng": 110.7289
+    },
+    "Kayu Agung": {
+      "lat": -3.3778,
+      "lng": 104.8358
+    },
+    "Kebon Bawang": {
+      "lat": -6.1169,
+      "lng": 106.8891
+    },
+    "Kejapanan": {
+      "lat": -7.5515,
+      "lng": 112.6951
+    },
+    "Kelapa Gading": {
+      "lat": -6.1654,
+      "lng": 106.8981
+    },
+    "Kendal": {
+      "lat": -6.9901,
+      "lng": 110.1667
+    },
+    "Kertajati": {
+      "lat": -6.6681,
+      "lng": 108.1921
+    },
+    "Kertosono": {
+      "lat": -7.5718,
+      "lng": 112.1195
+    },
+    "Kisaran": {
+      "lat": 2.9864,
+      "lng": 99.6199
+    },
+    "Kopo": {
+      "lat": -6.9598,
+      "lng": 107.5844
+    },
+    "Kramasan": {
+      "lat": -3.0389,
+      "lng": 104.7397
+    },
+    "Krian": {
+      "lat": -7.361,
+      "lng": 112.5798
+    },
+    "Kuala Tanjung": {
+      "lat": 3.3596,
+      "lng": 99.4499
+    },
+    "Lawang": {
+      "lat": -7.8366,
+      "lng": 112.6978
+    },
+    "Lebani Gresik": {
+      "lat": -7.3679,
+      "lng": 112.5673
+    },
+    "Lima Puluh": {
+      "lat": 3.1698,
+      "lng": 99.4184
+    },
+    "Limo": {
+      "lat": -6.3738,
+      "lng": 106.7745
+    },
+    "Mabar": {
+      "lat": 3.6569,
+      "lng": 98.6758
+    },
+    "Malang": {
+      "lat": -7.9771,
+      "lng": 112.634
+    },
+    "Manado": {
+      "lat": 1.4961,
+      "lng": 124.8386
+    },
+    "Mandai": {
+      "lat": -5.0725,
+      "lng": 119.5382
+    },
+    "Manggar": {
+      "lat": -1.2131,
+      "lng": 116.9591
+    },
+    "Merak": {
+      "lat": -5.9325,
+      "lng": 106.0005
+    },
+    "Mojokerto": {
+      "lat": -7.4348,
+      "lng": 112.4375
+    },
+    "Mojokerto Barat": {
+      "lat": -7.4397,
+      "lng": 112.3935
+    },
+    "Nagrak": {
+      "lat": -6.3752,
+      "lng": 106.9531
+    },
+    "Ngawi": {
+      "lat": -7.4281,
+      "lng": 111.4314
+    },
+    "Ngawi (Klitik)": {
+      "lat": -7.4292,
+      "lng": 111.4322
+    },
+    "Ngurah Rai": {
+      "lat": -8.7458,
+      "lng": 115.1828
+    },
+    "Nusa Dua": {
+      "lat": -8.7916,
+      "lng": 115.2072
+    },
+    "Padalarang": {
+      "lat": -6.8473,
+      "lng": 107.4735
+    },
+    "Pakis": {
+      "lat": -7.9571,
+      "lng": 112.6974
+    },
+    "Palembang": {
+      "lat": -3.0332,
+      "lng": 104.7454
+    },
+    "Palimanan": {
+      "lat": -6.6976,
+      "lng": 108.4311
+    },
+    "Pamulutan": {
+      "lat": -3.1333,
+      "lng": 104.7376
+    },
+    "Pandaan": {
+      "lat": -7.6532,
+      "lng": 112.6873
+    },
+    "Paseh": {
+      "lat": -6.8001,
+      "lng": 107.9978
+    },
+    "Pasir Koja": {
+      "lat": -6.9504,
+      "lng": 107.5681
+    },
+    "Pasteur": {
+      "lat": -6.8902,
+      "lng": 107.5809
+    },
+    "Pasuruan": {
+      "lat": -7.6694,
+      "lng": 112.9059
+    },
+    "Pejagan": {
+      "lat": -6.8988,
+      "lng": 108.8816
+    },
+    "Pekalongan": {
+      "lat": -6.8905,
+      "lng": 109.6761
+    },
+    "Pekanbaru": {
+      "lat": 0.5855,
+      "lng": 101.4112
+    },
+    "Pemalang": {
+      "lat": -7.0111,
+      "lng": 109.3914
+    },
+    "Pluit": {
+      "lat": -6.1266,
+      "lng": 106.7915
+    },
+    "Pondok Aren": {
+      "lat": -6.2719,
+      "lng": 106.7279
+    },
+    "Pondok Gede": {
+      "lat": -6.2591,
+      "lng": 106.9255
+    },
+    "Pondok Pinang": {
+      "lat": -6.2848,
+      "lng": 106.7745
+    },
+    "Porong": {
+      "lat": -7.5236,
+      "lng": 112.6976
+    },
+    "Prambanan": {
+      "lat": -7.7525,
+      "lng": 110.5061
+    },
+    "Probolinggo Timur": {
+      "lat": -7.8261,
+      "lng": 113.2261
+    },
+    "Pulogebang": {
+      "lat": -6.2089,
+      "lng": 106.9519
+    },
+    "Purwodadi": {
+      "lat": -7.7989,
+      "lng": 112.7429
+    },
+    "Rorotan": {
+      "lat": -6.1394,
+      "lng": 106.9542
+    },
+    "Sadang": {
+      "lat": -6.4959,
+      "lng": 107.4694
+    },
+    "Salatiga": {
+      "lat": -7.3303,
+      "lng": 110.4995
+    },
+    "Sawangan": {
+      "lat": -6.3976,
+      "lng": 106.7834
+    },
+    "Sayung": {
+      "lat": -6.9372,
+      "lng": 110.5116
+    },
+    "Semanggi": {
+      "lat": -6.2202,
+      "lng": 106.8142
+    },
+    "Semarang Kota": {
+      "lat": -6.9935,
+      "lng": 110.4222
+    },
+    "Semarang/Kalikangkung": {
+      "lat": -6.9934,
+      "lng": 110.3168
+    },
+    "Sentul Barat": {
+      "lat": -6.5494,
+      "lng": 106.8359
+    },
+    "Sentul Selatan": {
+      "lat": -6.5646,
+      "lng": 106.8458
+    },
+    "Serang Barat": {
+      "lat": -6.0919,
+      "lng": 106.1408
+    },
+    "Serang Timur": {
+      "lat": -6.1167,
+      "lng": 106.1835
+    },
+    "Serpong": {
+      "lat": -6.3069,
+      "lng": 106.6789
+    },
+    "Seulimeum": {
+      "lat": 5.355,
+      "lng": 95.6411
+    },
+    "Sidoarjo": {
+      "lat": -7.454,
+      "lng": 112.6594
+    },
+    "Simpang Jembatan Mahkota 2": {
+      "lat": -0.5471,
+      "lng": 117.1636
+    },
+    "Simpang Semplak": {
+      "lat": -6.5476,
+      "lng": 106.7629
+    },
+    "Singosari": {
+      "lat": -7.9056,
+      "lng": 112.6812
+    },
+    "Soreang": {
+      "lat": -7.0305,
+      "lng": 107.5202
+    },
+    "Sragen": {
+      "lat": -7.3925,
+      "lng": 110.953
+    },
+    "SS Ciawi": {
+      "lat": -6.6584,
+      "lng": 106.8456
+    },
+    "SS Cikeas": {
+      "lat": -6.3821,
+      "lng": 106.9585
+    },
+    "SS Cikeusal": {
+      "lat": -6.2356,
+      "lng": 106.2156
+    },
+    "SS Dawuan": {
+      "lat": -6.4218,
+      "lng": 107.4561
+    },
+    "SS Padalarang": {
+      "lat": -6.8427,
+      "lng": 107.4796
+    },
+    "SS Rangkasbitung": {
+      "lat": -6.3452,
+      "lng": 106.2371
+    },
+    "SS Tanjung Teja": {
+      "lat": -6.2981,
+      "lng": 106.2211
+    },
+    "SS Walantaka": {
+      "lat": -6.1536,
+      "lng": 106.2116
+    },
+    "SS Waru": {
+      "lat": -7.3504,
+      "lng": 112.7279
+    },
+    "SS Wringinanom": {
+      "lat": -7.3765,
+      "lng": 112.5492
+    },
+    "Stabat": {
+      "lat": 3.7546,
+      "lng": 98.4581
+    },
+    "Subang": {
+      "lat": -6.569,
+      "lng": 107.7587
+    },
+    "Sumberjaya": {
+      "lat": -6.6955,
+      "lng": 108.3039
+    },
+    "Taba Penanjung": {
+      "lat": -3.7478,
+      "lng": 102.4527
+    },
+    "Taman Mini": {
+      "lat": -6.2948,
+      "lng": 106.8809
+    },
+    "Tanah Tinggi": {
+      "lat": -6.1687,
+      "lng": 106.6479
+    },
+    "Tandes": {
+      "lat": -7.2551,
+      "lng": 112.674
+    },
+    "Tangerang": {
+      "lat": -6.2208,
+      "lng": 106.6311
+    },
+    "Tanjung Morawa": {
+      "lat": 3.5275,
+      "lng": 98.7951
+    },
+    "Tanjung Mulia": {
+      "lat": 3.6352,
+      "lng": 98.6689
+    },
+    "Tanjung Priok": {
+      "lat": -6.1204,
+      "lng": 106.8789
+    },
+    "Tarumajaya": {
+      "lat": -6.1116,
+      "lng": 106.9904
+    },
+    "Tebing Tinggi": {
+      "lat": 3.3799,
+      "lng": 99.1767
+    },
+    "Tegal Timur": {
+      "lat": -6.9061,
+      "lng": 109.1678
+    },
+    "Telaga Asih": {
+      "lat": -6.2654,
+      "lng": 107.0938
+    },
+    "Terbanggi Besar": {
+      "lat": -4.8726,
+      "lng": 105.2229
+    },
+    "Tomang": {
+      "lat": -6.1823,
+      "lng": 106.7942
+    },
+    "Tongas": {
+      "lat": -7.7378,
+      "lng": 113.1169
+    },
+    "Ujung Pandang (Makassar Kota)": {
+      "lat": -5.1268,
+      "lng": 119.4196
+    },
+    "Ulujami": {
+      "lat": -6.2591,
+      "lng": 106.7621
+    },
+    "Ungaran": {
+      "lat": -7.1446,
+      "lng": 110.4255
+    },
+    "Waru": {
+      "lat": -7.3497,
+      "lng": 112.7289
+    },
+    "Warugunung": {
+      "lat": -7.3352,
+      "lng": 112.6626
+    }
+  },
   "seasonalBanner": {
     "enabled": true,
     "id": "nataru-2026",
@@ -226,7 +972,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Balaraja Timur",
@@ -236,7 +983,8 @@ window.tollNetwork = {
             "gol3": 5500,
             "gol4": 7000,
             "gol5": 7000
-          }
+          },
+          "km": 8
         },
         {
           "gate": "Balaraja Barat",
@@ -246,7 +994,8 @@ window.tollNetwork = {
             "gol3": 10000,
             "gol4": 13000,
             "gol5": 13000
-          }
+          },
+          "km": 15.1
         },
         {
           "gate": "Cikande",
@@ -256,7 +1005,8 @@ window.tollNetwork = {
             "gol3": 28000,
             "gol4": 36500,
             "gol5": 36500
-          }
+          },
+          "km": 33
         },
         {
           "gate": "Ciujung",
@@ -266,7 +1016,8 @@ window.tollNetwork = {
             "gol3": 38000,
             "gol4": 49500,
             "gol5": 49500
-          }
+          },
+          "km": 67
         },
         {
           "gate": "SS Walantaka",
@@ -276,7 +1027,8 @@ window.tollNetwork = {
             "gol3": 44000,
             "gol4": 57000,
             "gol5": 57000
-          }
+          },
+          "km": 79.6
         },
         {
           "gate": "Serang Timur",
@@ -286,7 +1038,8 @@ window.tollNetwork = {
             "gol3": 55000,
             "gol4": 71000,
             "gol5": 71000
-          }
+          },
+          "km": 90.4
         },
         {
           "gate": "Serang Barat",
@@ -296,7 +1049,8 @@ window.tollNetwork = {
             "gol3": 62000,
             "gol4": 80500,
             "gol5": 80500
-          }
+          },
+          "km": 103.5
         },
         {
           "gate": "Cilegon Timur",
@@ -306,7 +1060,8 @@ window.tollNetwork = {
             "gol3": 75500,
             "gol4": 97500,
             "gol5": 97500
-          }
+          },
+          "km": 116.1
         },
         {
           "gate": "Cilegon Barat",
@@ -316,7 +1071,8 @@ window.tollNetwork = {
             "gol3": 86500,
             "gol4": 111500,
             "gol5": 111500
-          }
+          },
+          "km": 127
         },
         {
           "gate": "Merak",
@@ -326,7 +1082,8 @@ window.tollNetwork = {
             "gol3": 91000,
             "gol4": 117500,
             "gol5": 117500
-          }
+          },
+          "km": 138.3
         }
       ]
     },
@@ -343,7 +1100,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Pondok Gede",
@@ -353,7 +1111,8 @@ window.tollNetwork = {
             "gol3": 8000,
             "gol4": 11000,
             "gol5": 11000
-          }
+          },
+          "km": 6.5
         },
         {
           "gate": "Cibitung",
@@ -363,7 +1122,8 @@ window.tollNetwork = {
             "gol3": 14000,
             "gol4": 19000,
             "gol5": 19000
-          }
+          },
+          "km": 30.6
         },
         {
           "gate": "Karawang Barat",
@@ -373,7 +1133,8 @@ window.tollNetwork = {
             "gol3": 24500,
             "gol4": 32500,
             "gol5": 32500
-          }
+          },
+          "km": 56.9
         },
         {
           "gate": "Cikampek",
@@ -383,7 +1144,8 @@ window.tollNetwork = {
             "gol3": 40500,
             "gol4": 54000,
             "gol5": 54000
-          }
+          },
+          "km": 84.1
         }
       ]
     },
@@ -400,7 +1162,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Kalijati",
@@ -410,7 +1173,8 @@ window.tollNetwork = {
             "gol3": 51000,
             "gol4": 64000,
             "gol5": 64000
-          }
+          },
+          "km": 33.6
         },
         {
           "gate": "Subang",
@@ -420,7 +1184,8 @@ window.tollNetwork = {
             "gol3": 79000,
             "gol4": 99000,
             "gol5": 99000
-          }
+          },
+          "km": 48.4
         },
         {
           "gate": "Cikedung",
@@ -430,7 +1195,8 @@ window.tollNetwork = {
             "gol3": 124500,
             "gol4": 156000,
             "gol5": 156000
-          }
+          },
+          "km": 120.9
         },
         {
           "gate": "Kertajati",
@@ -440,7 +1206,8 @@ window.tollNetwork = {
             "gol3": 156500,
             "gol4": 196500,
             "gol5": 196500
-          }
+          },
+          "km": 152
         },
         {
           "gate": "Sumberjaya",
@@ -450,7 +1217,8 @@ window.tollNetwork = {
             "gol3": 189500,
             "gol4": 238000,
             "gol5": 238000
-          }
+          },
+          "km": 173.1
         },
         {
           "gate": "Palimanan",
@@ -460,7 +1228,8 @@ window.tollNetwork = {
             "gol3": 217500,
             "gol4": 273000,
             "gol5": 273000
-          }
+          },
+          "km": 190.1
         }
       ]
     },
@@ -477,7 +1246,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Brebes Barat",
@@ -487,7 +1257,8 @@ window.tollNetwork = {
             "gol3": 24500,
             "gol4": 32500,
             "gol5": 32500
-          }
+          },
+          "km": 52.6
         },
         {
           "gate": "Brebes Timur",
@@ -497,7 +1268,8 @@ window.tollNetwork = {
             "gol3": 35000,
             "gol4": 46500,
             "gol5": 46500
-          }
+          },
+          "km": 59
         },
         {
           "gate": "Tegal Timur",
@@ -507,7 +1279,8 @@ window.tollNetwork = {
             "gol3": 53000,
             "gol4": 70500,
             "gol5": 70500
-          }
+          },
+          "km": 78.1
         },
         {
           "gate": "Pemalang",
@@ -517,7 +1290,8 @@ window.tollNetwork = {
             "gol3": 99000,
             "gol4": 132000,
             "gol5": 132000
-          }
+          },
+          "km": 123.5
         }
       ]
     },
@@ -534,7 +1308,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Pekalongan",
@@ -544,7 +1319,8 @@ window.tollNetwork = {
             "gol3": 60000,
             "gol4": 80000,
             "gol5": 80000
-          }
+          },
+          "km": 49.5
         },
         {
           "gate": "Batang/Pasekaran",
@@ -554,7 +1330,8 @@ window.tollNetwork = {
             "gol3": 79500,
             "gol4": 106000,
             "gol5": 106000
-          }
+          },
+          "km": 61.2
         }
       ]
     },
@@ -571,7 +1348,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Kendal",
@@ -581,7 +1359,8 @@ window.tollNetwork = {
             "gol3": 145500,
             "gol4": 194000,
             "gol5": 194000
-          }
+          },
+          "km": 77.9
         },
         {
           "gate": "Semarang/Kalikangkung",
@@ -591,7 +1370,8 @@ window.tollNetwork = {
             "gol3": 216500,
             "gol4": 289000,
             "gol5": 289000
-          }
+          },
+          "km": 105.6
         }
       ]
     },
@@ -608,7 +1388,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Ungaran",
@@ -618,7 +1399,8 @@ window.tollNetwork = {
             "gol3": 15500,
             "gol4": 21000,
             "gol5": 21000
-          }
+          },
+          "km": 19.1
         },
         {
           "gate": "Bawen",
@@ -628,7 +1410,8 @@ window.tollNetwork = {
             "gol3": 33000,
             "gol4": 43500,
             "gol5": 43500
-          }
+          },
+          "km": 74.3
         },
         {
           "gate": "Salatiga",
@@ -638,7 +1421,8 @@ window.tollNetwork = {
             "gol3": 70000,
             "gol4": 93500,
             "gol5": 93500
-          }
+          },
+          "km": 89.9
         },
         {
           "gate": "Boyolali",
@@ -648,7 +1432,8 @@ window.tollNetwork = {
             "gol3": 120500,
             "gol4": 160500,
             "gol5": 160500
-          }
+          },
+          "km": 141.6
         },
         {
           "gate": "Kartasura",
@@ -658,7 +1443,8 @@ window.tollNetwork = {
             "gol3": 138500,
             "gol4": 184500,
             "gol5": 184500
-          }
+          },
+          "km": 155.4
         }
       ]
     },
@@ -675,7 +1461,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Sragen",
@@ -685,7 +1472,8 @@ window.tollNetwork = {
             "gol3": 100500,
             "gol4": 134000,
             "gol5": 134000
-          }
+          },
+          "km": 44.2
         },
         {
           "gate": "Ngawi (Klitik)",
@@ -695,7 +1483,8 @@ window.tollNetwork = {
             "gol3": 245500,
             "gol4": 327000,
             "gol5": 327000
-          }
+          },
+          "km": 109.2
         }
       ]
     },
@@ -712,7 +1501,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "IC Madiun",
@@ -722,7 +1512,8 @@ window.tollNetwork = {
             "gol3": 35000,
             "gol4": 46500,
             "gol5": 46500
-          }
+          },
+          "km": 25.9
         },
         {
           "gate": "IC Caruban",
@@ -732,7 +1523,8 @@ window.tollNetwork = {
             "gol3": 49500,
             "gol4": 66000,
             "gol5": 66000
-          }
+          },
+          "km": 46.4
         },
         {
           "gate": "IC Nganjuk",
@@ -742,7 +1534,8 @@ window.tollNetwork = {
             "gol3": 111000,
             "gol4": 148000,
             "gol5": 148000
-          }
+          },
+          "km": 77.5
         },
         {
           "gate": "Kertosono",
@@ -752,7 +1545,8 @@ window.tollNetwork = {
             "gol3": 153000,
             "gol4": 204000,
             "gol5": 204000
-          }
+          },
+          "km": 106.6
         }
       ]
     },
@@ -769,7 +1563,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Jombang",
@@ -779,7 +1574,8 @@ window.tollNetwork = {
             "gol3": 33500,
             "gol4": 40000,
             "gol5": 40000
-          }
+          },
+          "km": 14.7
         },
         {
           "gate": "Mojokerto Barat",
@@ -789,7 +1585,8 @@ window.tollNetwork = {
             "gol3": 79000,
             "gol4": 94000,
             "gol5": 94000
-          }
+          },
+          "km": 50.8
         },
         {
           "gate": "Mojokerto",
@@ -799,7 +1596,8 @@ window.tollNetwork = {
             "gol3": 92500,
             "gol4": 110000,
             "gol5": 110000
-          }
+          },
+          "km": 59.4
         }
       ]
     },
@@ -816,7 +1614,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Driyorejo",
@@ -826,7 +1625,8 @@ window.tollNetwork = {
             "gol3": 24500,
             "gol4": 37000,
             "gol5": 37000
-          }
+          },
+          "km": 11.8
         },
         {
           "gate": "Krian",
@@ -836,7 +1636,8 @@ window.tollNetwork = {
             "gol3": 37500,
             "gol4": 56500,
             "gol5": 56500
-          }
+          },
+          "km": 18.3
         },
         {
           "gate": "Mojokerto",
@@ -846,7 +1647,8 @@ window.tollNetwork = {
             "gol3": 71000,
             "gol4": 107500,
             "gol5": 107500
-          }
+          },
+          "km": 49
         }
       ]
     },
@@ -863,7 +1665,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Waru",
@@ -873,7 +1676,8 @@ window.tollNetwork = {
             "gol3": 9000,
             "gol4": 12000,
             "gol5": 12000
-          }
+          },
+          "km": 15.6
         },
         {
           "gate": "Sidoarjo",
@@ -883,7 +1687,8 @@ window.tollNetwork = {
             "gol3": 19500,
             "gol4": 25500,
             "gol5": 25500
-          }
+          },
+          "km": 37.4
         },
         {
           "gate": "Porong",
@@ -893,7 +1698,8 @@ window.tollNetwork = {
             "gol3": 24000,
             "gol4": 32000,
             "gol5": 32000
-          }
+          },
+          "km": 54.1
         },
         {
           "gate": "Kejapanan",
@@ -903,7 +1709,8 @@ window.tollNetwork = {
             "gol3": 33000,
             "gol4": 44000,
             "gol5": 44000
-          }
+          },
+          "km": 59.7
         },
         {
           "gate": "Gempol",
@@ -913,7 +1720,8 @@ window.tollNetwork = {
             "gol3": 39000,
             "gol4": 51500,
             "gol5": 51500
-          }
+          },
+          "km": 61
         }
       ]
     },
@@ -930,7 +1738,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Bangil",
@@ -940,7 +1749,8 @@ window.tollNetwork = {
             "gol3": 15000,
             "gol4": 20000,
             "gol5": 20000
-          }
+          },
+          "km": 31.5
         },
         {
           "gate": "Pasuruan",
@@ -950,7 +1760,8 @@ window.tollNetwork = {
             "gol3": 43500,
             "gol4": 58000,
             "gol5": 58000
-          }
+          },
+          "km": 51.8
         },
         {
           "gate": "Grati",
@@ -960,7 +1771,8 @@ window.tollNetwork = {
             "gol3": 73000,
             "gol4": 97000,
             "gol5": 97000
-          }
+          },
+          "km": 68.6
         }
       ]
     },
@@ -977,7 +1789,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Tongas",
@@ -987,7 +1800,8 @@ window.tollNetwork = {
             "gol3": 25500,
             "gol4": 34000,
             "gol5": 34000
-          }
+          },
+          "km": 12.1
         },
         {
           "gate": "Probolinggo Timur",
@@ -997,7 +1811,8 @@ window.tollNetwork = {
             "gol3": 60000,
             "gol4": 80000,
             "gol5": 80000
-          }
+          },
+          "km": 31.8
         },
         {
           "gate": "Gending",
@@ -1007,7 +1822,8 @@ window.tollNetwork = {
             "gol3": 78000,
             "gol4": 104000,
             "gol5": 104000
-          }
+          },
+          "km": 49.7
         }
       ]
     },
@@ -1024,7 +1840,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Sadang",
@@ -1034,7 +1851,8 @@ window.tollNetwork = {
             "gol3": 13500,
             "gol4": 19500,
             "gol5": 19500
-          }
+          },
+          "km": 10.9
         },
         {
           "gate": "Jatiluhur",
@@ -1044,7 +1862,8 @@ window.tollNetwork = {
             "gol3": 24500,
             "gol4": 35500,
             "gol5": 35500
-          }
+          },
+          "km": 20.9
         },
         {
           "gate": "SS Padalarang",
@@ -1054,7 +1873,8 @@ window.tollNetwork = {
             "gol3": 76000,
             "gol4": 110000,
             "gol5": 110000
-          }
+          },
+          "km": 74.1
         }
       ]
     },
@@ -1071,7 +1891,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Padalarang",
@@ -1081,7 +1902,8 @@ window.tollNetwork = {
             "gol3": 1000,
             "gol4": 1500,
             "gol5": 1500
-          }
+          },
+          "km": 1.5
         },
         {
           "gate": "Baros",
@@ -1091,7 +1913,8 @@ window.tollNetwork = {
             "gol3": 4500,
             "gol4": 6000,
             "gol5": 6000
-          }
+          },
+          "km": 14.6
         },
         {
           "gate": "Pasteur",
@@ -1101,7 +1924,8 @@ window.tollNetwork = {
             "gol3": 6000,
             "gol4": 8500,
             "gol5": 8500
-          }
+          },
+          "km": 21.4
         },
         {
           "gate": "Pasir Koja",
@@ -1111,7 +1935,8 @@ window.tollNetwork = {
             "gol3": 8500,
             "gol4": 11500,
             "gol5": 11500
-          }
+          },
+          "km": 35.5
         },
         {
           "gate": "Kopo",
@@ -1121,7 +1946,8 @@ window.tollNetwork = {
             "gol3": 9500,
             "gol4": 13000,
             "gol5": 13000
-          }
+          },
+          "km": 39
         },
         {
           "gate": "Buah Batu",
@@ -1131,7 +1957,8 @@ window.tollNetwork = {
             "gol3": 11500,
             "gol4": 15500,
             "gol5": 15500
-          }
+          },
+          "km": 48.7
         },
         {
           "gate": "Cileunyi",
@@ -1141,7 +1968,8 @@ window.tollNetwork = {
             "gol3": 18500,
             "gol4": 25000,
             "gol5": 25000
-          }
+          },
+          "km": 65.3
         }
       ]
     },
@@ -1158,7 +1986,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Purwodadi",
@@ -1168,7 +1997,8 @@ window.tollNetwork = {
             "gol3": 23000,
             "gol4": 31000,
             "gol5": 31000
-          }
+          },
+          "km": 18.8
         },
         {
           "gate": "Lawang",
@@ -1178,7 +2008,8 @@ window.tollNetwork = {
             "gol3": 35000,
             "gol4": 46500,
             "gol5": 46500
-          }
+          },
+          "km": 26.4
         },
         {
           "gate": "Singosari",
@@ -1188,7 +2019,8 @@ window.tollNetwork = {
             "gol3": 45500,
             "gol4": 61000,
             "gol5": 61000
-          }
+          },
+          "km": 37.2
         },
         {
           "gate": "Pakis",
@@ -1198,7 +2030,8 @@ window.tollNetwork = {
             "gol3": 52500,
             "gol4": 70500,
             "gol5": 70500
-          }
+          },
+          "km": 45.8
         },
         {
           "gate": "Malang",
@@ -1208,7 +2041,8 @@ window.tollNetwork = {
             "gol3": 57500,
             "gol4": 76500,
             "gol5": 76500
-          }
+          },
+          "km": 55.6
         }
       ]
     },
@@ -1225,7 +2059,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Jatinangor",
@@ -1235,7 +2070,8 @@ window.tollNetwork = {
             "gol3": 11500,
             "gol4": 15500,
             "gol5": 15500
-          }
+          },
+          "km": 4.8
         },
         {
           "gate": "Paseh",
@@ -1245,7 +2081,8 @@ window.tollNetwork = {
             "gol3": 78000,
             "gol4": 104000,
             "gol5": 104000
-          }
+          },
+          "km": 41.4
         }
       ]
     },
@@ -1262,7 +2099,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "SS Cikeusal",
@@ -1272,7 +2110,8 @@ window.tollNetwork = {
             "gol3": 19000,
             "gol4": 25500,
             "gol5": 25500
-          }
+          },
+          "km": 11.3
         },
         {
           "gate": "SS Tanjung Teja",
@@ -1282,7 +2121,8 @@ window.tollNetwork = {
             "gol3": 37500,
             "gol4": 50000,
             "gol5": 50000
-          }
+          },
+          "km": 20.7
         },
         {
           "gate": "SS Rangkasbitung",
@@ -1292,7 +2132,8 @@ window.tollNetwork = {
             "gol3": 56500,
             "gol4": 75500,
             "gol5": 75500
-          }
+          },
+          "km": 28.1
         }
       ]
     },
@@ -1309,7 +2150,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Banyudono",
@@ -1319,7 +2161,8 @@ window.tollNetwork = {
             "gol3": 5500,
             "gol4": 7500,
             "gol5": 7500
-          }
+          },
+          "km": 15
         },
         {
           "gate": "Prambanan",
@@ -1329,7 +2172,8 @@ window.tollNetwork = {
             "gol3": 85500,
             "gol4": 114500,
             "gol5": 114500
-          }
+          },
+          "km": 51.9
         }
       ]
     },
@@ -1346,7 +2190,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Telaga Asih",
@@ -1356,7 +2201,8 @@ window.tollNetwork = {
             "gol3": 9500,
             "gol4": 13000,
             "gol5": 13000
-          }
+          },
+          "km": 4.2
         },
         {
           "gate": "Gabus",
@@ -1366,7 +2212,8 @@ window.tollNetwork = {
             "gol3": 38000,
             "gol4": 50500,
             "gol5": 50500
-          }
+          },
+          "km": 20.4
         },
         {
           "gate": "Tarumajaya",
@@ -1376,7 +2223,8 @@ window.tollNetwork = {
             "gol3": 72000,
             "gol4": 96000,
             "gol5": 96000
-          }
+          },
+          "km": 54.9
         },
         {
           "gate": "Cilincing",
@@ -1386,7 +2234,8 @@ window.tollNetwork = {
             "gol3": 102500,
             "gol4": 136500,
             "gol5": 136500
-          }
+          },
+          "km": 62.5
         }
       ]
     },
@@ -1403,7 +2252,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Mabar",
@@ -1413,7 +2263,8 @@ window.tollNetwork = {
             "gol3": 8000,
             "gol4": 11500,
             "gol5": 11500
-          }
+          },
+          "km": 15.3
         },
         {
           "gate": "Tanjung Morawa",
@@ -1423,7 +2274,8 @@ window.tollNetwork = {
             "gol3": 16000,
             "gol4": 23500,
             "gol5": 23500
-          }
+          },
+          "km": 44.4
         }
       ]
     },
@@ -1440,7 +2292,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Helvetia",
@@ -1450,7 +2303,8 @@ window.tollNetwork = {
             "gol3": 16500,
             "gol4": 22000,
             "gol5": 22000
-          }
+          },
+          "km": 4.1
         },
         {
           "gate": "Binjai",
@@ -1460,7 +2314,8 @@ window.tollNetwork = {
             "gol3": 39500,
             "gol4": 53000,
             "gol5": 53000
-          }
+          },
+          "km": 25.2
         }
       ]
     },
@@ -1477,7 +2332,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Pamulutan",
@@ -1487,7 +2343,8 @@ window.tollNetwork = {
             "gol3": 14500,
             "gol4": 19000,
             "gol5": 19000
-          }
+          },
+          "km": 18.2
         },
         {
           "gate": "Indralaya",
@@ -1497,7 +2354,8 @@ window.tollNetwork = {
             "gol3": 40500,
             "gol4": 53500,
             "gol5": 53500
-          }
+          },
+          "km": 34.3
         }
       ]
     },
@@ -1514,7 +2372,8 @@ window.tollNetwork = {
             "gol3": 0,
             "gol4": 0,
             "gol5": 0
-          }
+          },
+          "km": 0
         },
         {
           "gate": "Lima Puluh",
@@ -1524,7 +2383,8 @@ window.tollNetwork = {
             "gol3": 30500,
             "gol4": 40500,
             "gol5": 40500
-          }
+          },
+          "km": 17.4
         },
         {
           "gate": "Kisaran",
@@ -1534,7 +2394,8 @@ window.tollNetwork = {
             "gol3": 96000,
             "gol4": 128000,
             "gol5": 128000
-          }
+          },
+          "km": 54.9
         }
       ]
     }
@@ -1552,7 +2413,8 @@ window.tollNetwork = {
         "gol3": 22500,
         "gol4": 32000,
         "gol5": 32000
-      }
+      },
+      "km": 26
     },
     {
       "id": "kanci-pejagan",
@@ -1566,7 +2428,8 @@ window.tollNetwork = {
         "gol3": 47500,
         "gol4": 63500,
         "gol5": 63500
-      }
+      },
+      "km": 65.7
     },
     {
       "id": "gempol-pandaan",
@@ -1580,7 +2443,8 @@ window.tollNetwork = {
         "gol3": 23500,
         "gol4": 29500,
         "gol5": 29500
-      }
+      },
+      "km": 11.5
     },
     {
       "id": "atp",
@@ -1594,7 +2458,8 @@ window.tollNetwork = {
         "gol3": 23500,
         "gol4": 31500,
         "gol5": 31500
-      }
+      },
+      "km": 12
     },
     {
       "id": "pondok-aren-serpong",
@@ -1608,7 +2473,8 @@ window.tollNetwork = {
         "gol3": 16000,
         "gol4": 22000,
         "gol5": 22000
-      }
+      },
+      "km": 10.4
     },
     {
       "id": "borr",
@@ -1622,7 +2488,8 @@ window.tollNetwork = {
         "gol3": 22500,
         "gol4": 30000,
         "gol5": 30000
-      }
+      },
+      "km": 13.4
     },
     {
       "id": "borr-sentul-barat",
@@ -1636,7 +2503,8 @@ window.tollNetwork = {
         "gol3": 10500,
         "gol4": 14000,
         "gol5": 14000
-      }
+      },
+      "km": 8.3
     },
     {
       "id": "cijago",
@@ -1650,7 +2518,8 @@ window.tollNetwork = {
         "gol3": 23000,
         "gol4": 30500,
         "gol5": 30500
-      }
+      },
+      "km": 13.2
     },
     {
       "id": "desari",
@@ -1664,7 +2533,8 @@ window.tollNetwork = {
         "gol3": 20000,
         "gol4": 27000,
         "gol5": 27000
-      }
+      },
+      "km": 16.1
     },
     {
       "id": "becakayu",
@@ -1678,7 +2548,8 @@ window.tollNetwork = {
         "gol3": 24000,
         "gol4": 32000,
         "gol5": 32000
-      }
+      },
+      "km": 15.9
     },
     {
       "id": "cimanggis-cibitung-1",
@@ -1692,7 +2563,8 @@ window.tollNetwork = {
         "gol3": 20000,
         "gol4": 27000,
         "gol5": 27000
-      }
+      },
+      "km": 13
     },
     {
       "id": "cimanggis-cibitung-2b",
@@ -1706,7 +2578,8 @@ window.tollNetwork = {
         "gol3": 11500,
         "gol4": 15500,
         "gol5": 15500
-      }
+      },
+      "km": 6.7
     },
     {
       "id": "serpong-balaraja-1a",
@@ -1720,7 +2593,8 @@ window.tollNetwork = {
         "gol3": 8500,
         "gol4": 11000,
         "gol5": 11000
-      }
+      },
+      "km": 7.9
     },
     {
       "id": "serpong-cinere",
@@ -1734,7 +2608,8 @@ window.tollNetwork = {
         "gol3": 16500,
         "gol4": 22000,
         "gol5": 22000
-      }
+      },
+      "km": 20.5
     },
     {
       "id": "cengkareng-kunciran",
@@ -1748,7 +2623,8 @@ window.tollNetwork = {
         "gol3": 23000,
         "gol4": 30500,
         "gol5": 30500
-      }
+      },
+      "km": 12.3
     },
     {
       "id": "kelapa-gading-pulogebang",
@@ -1762,7 +2638,8 @@ window.tollNetwork = {
         "gol3": 33000,
         "gol4": 44000,
         "gol5": 44000
-      }
+      },
+      "km": 11.2
     },
     {
       "id": "surabaya-gresik",
@@ -1776,7 +2653,8 @@ window.tollNetwork = {
         "gol3": 7000,
         "gol4": 9000,
         "gol5": 9000
-      }
+      },
+      "km": 8.1
     },
     {
       "id": "waru-juanda",
@@ -1790,7 +2668,8 @@ window.tollNetwork = {
         "gol3": 14000,
         "gol4": 19000,
         "gol5": 19000
-      }
+      },
+      "km": 12.6
     },
     {
       "id": "soroja",
@@ -1804,7 +2683,8 @@ window.tollNetwork = {
         "gol3": 13500,
         "gol4": 17000,
         "gol5": 17000
-      }
+      },
+      "km": 12.7
     },
     {
       "id": "bocimi",
@@ -1818,7 +2698,8 @@ window.tollNetwork = {
         "gol3": 3500,
         "gol4": 4500,
         "gol5": 4500
-      }
+      },
+      "km": 1.2
     },
     {
       "id": "klbm",
@@ -1832,7 +2713,8 @@ window.tollNetwork = {
         "gol3": 8500,
         "gol4": 11500,
         "gol5": 11500
-      }
+      },
+      "km": 5.2
     },
     {
       "id": "semarang-demak",
@@ -1846,7 +2728,8 @@ window.tollNetwork = {
         "gol3": 28500,
         "gol4": 38500,
         "gol5": 38500
-      }
+      },
+      "km": 17.3
     },
     {
       "id": "bakauheni-terbanggi",
@@ -1860,7 +2743,8 @@ window.tollNetwork = {
         "gol3": 284500,
         "gol4": 379000,
         "gol5": 379000
-      }
+      },
+      "km": 147.2
     },
     {
       "id": "terpeka",
@@ -1874,7 +2758,8 @@ window.tollNetwork = {
         "gol3": 383500,
         "gol4": 511500,
         "gol5": 511500
-      }
+      },
+      "km": 197.9
     },
     {
       "id": "kapalbetung",
@@ -1888,7 +2773,8 @@ window.tollNetwork = {
         "gol3": 75000,
         "gol4": 100000,
         "gol5": 100000
-      }
+      },
+      "km": 54
     },
     {
       "id": "mktt",
@@ -1902,7 +2788,8 @@ window.tollNetwork = {
         "gol3": 89500,
         "gol4": 119500,
         "gol5": 119500
-      }
+      },
+      "km": 55
     },
     {
       "id": "kutepat-1",
@@ -1916,7 +2803,8 @@ window.tollNetwork = {
         "gol3": 3500,
         "gol4": 4500,
         "gol5": 4500
-      }
+      },
+      "km": 14.5
     },
     {
       "id": "kutepat-2",
@@ -1930,7 +2818,8 @@ window.tollNetwork = {
         "gol3": 16500,
         "gol4": 22000,
         "gol5": 22000
-      }
+      },
+      "km": 19.9
     },
     {
       "id": "kutepat-3",
@@ -1944,7 +2833,8 @@ window.tollNetwork = {
         "gol3": 9000,
         "gol4": 12000,
         "gol5": 12000
-      }
+      },
+      "km": 0.7
     },
     {
       "id": "binjai-langsa-1",
@@ -1958,7 +2848,8 @@ window.tollNetwork = {
         "gol3": 22500,
         "gol4": 30000,
         "gol5": 30000
-      }
+      },
+      "km": 21.3
     },
     {
       "id": "pekanbaru-dumai",
@@ -1972,7 +2863,8 @@ window.tollNetwork = {
         "gol3": 257500,
         "gol4": 343000,
         "gol5": 343000
-      }
+      },
+      "km": 151.4
     },
     {
       "id": "pekanbaru-bangkinang",
@@ -1986,7 +2878,8 @@ window.tollNetwork = {
         "gol3": 50500,
         "gol4": 67000,
         "gol5": 67000
-      }
+      },
+      "km": 66.6
     },
     {
       "id": "bengkulu-taba-penanjung",
@@ -2000,7 +2893,8 @@ window.tollNetwork = {
         "gol3": 33000,
         "gol4": 44000,
         "gol5": 44000
-      }
+      },
+      "km": 30.6
     },
     {
       "id": "sigli-banda-aceh",
@@ -2014,7 +2908,8 @@ window.tollNetwork = {
         "gol3": 64000,
         "gol4": 85500,
         "gol5": 85500
-      }
+      },
+      "km": 42.7
     },
     {
       "id": "makassar-4",
@@ -2028,7 +2923,8 @@ window.tollNetwork = {
         "gol3": 18500,
         "gol4": 27500,
         "gol5": 27500
-      }
+      },
+      "km": 19.2
     },
     {
       "id": "manado-bitung",
@@ -2042,7 +2938,8 @@ window.tollNetwork = {
         "gol3": 74000,
         "gol4": 98500,
         "gol5": 98500
-      }
+      },
+      "km": 45.7
     },
     {
       "id": "balikpapan-samarinda",
@@ -2056,7 +2953,8 @@ window.tollNetwork = {
         "gol3": 219500,
         "gol4": 293500,
         "gol5": 293500
-      }
+      },
+      "km": 98.5
     }
   ],
   "junctions": [

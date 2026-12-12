@@ -5,6 +5,7 @@
   "description": "TarifTol.id - Kalkulator tarif tol Indonesia (Web PWA + Android WebView)",
   "scripts": {
     "sync": "node scripts/sync-assets.js",
+    "enrich:geo": "node scripts/enrich-geo.js",
     "build:seo": "node scripts/generate-seo-pages.js",
     "test:accuracy": "node tests/tariff_accuracy.test.js",
     "test:security": "node tests/security_hygiene.test.js",
