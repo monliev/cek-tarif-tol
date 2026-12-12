@@ -253,6 +253,29 @@ test('SEO generator outputs >= 35 route pages, rute/index.html, sitemap.xml, rob
     const jktSby = fs.readFileSync(path.join(ruteDir, 'jakarta-surabaya.html'), 'utf8');
     assert.ok(jktSby.includes('Rp 929.500'), 'jakarta-surabaya.html must include Rp 929.500');
 
+    const pkd = fs.readFileSync(path.join(ruteDir, 'pekanbaru-dumai.html'), 'utf8');
+    assert.ok(pkd.includes('Rp 171.500'), 'pekanbaru-dumai.html must include Rp 171.500');
+
+    const countVisibleWords = (html) => html
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&[a-z0-9#]+;/gi, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
+
+    for (const [slug, content] of [['jakarta-surabaya.html', jktSby], ['pekanbaru-dumai.html', pkd]]) {
+        const words = countVisibleWords(content);
+        assert.ok(words >= 400, `${slug} expected >= 400 visible words, got ${words}`);
+        assert.ok(content.includes('<svg'), `${slug} missing inline SVG schematic`);
+        assert.ok(content.includes('Skema Jalur Tol'), `${slug} missing Skema Jalur Tol`);
+        assert.ok(content.includes('Simulasi Ongkos Jalan'), `${slug} missing Simulasi Ongkos Jalan`);
+        assert.ok(content.includes('Pertanyaan yang Sering Diajukan'), `${slug} missing visible FAQ section`);
+        assert.ok(!content.includes('—'), `${slug} contains forbidden em dash`);
+    }
+
     const sumatera = fs.readFileSync(path.join(ruteDir, 'bakauheni-palembang.html'), 'utf8');
     assert.ok(sumatera.includes('Rp 495.000'), 'bakauheni-palembang.html must include Rp 495.000');
 
