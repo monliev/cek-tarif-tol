@@ -14,28 +14,29 @@
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #000000; }
-        .seo-card { background: #F2F2F7; border-radius: 28px; padding: 22px 18px; color: #000000; }
-        .seo-breadcrumb { font-size: 12px; color: #5A5A60; margin-bottom: 12px; font-weight: 600; }
-        .seo-breadcrumb a { color: #B8420E; text-decoration: none; font-weight: 800; }
-        .seo-title { font-size: 22px; font-weight: 900; color: #000000; margin-bottom: 8px; line-height: 1.25; letter-spacing: -0.02em; }
-        .seo-lead { font-size: 14px; color: #111111; line-height: 1.55; margin-bottom: 16px; font-weight: 600; }
-        .seo-table-wrap { background: #FFFFFF; border-radius: 20px; padding: 8px 14px; margin: 14px 0 18px; overflow-x: auto; }
+        body { padding-bottom: 36px; }
+        .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; }
+        .seo-card { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 24px; padding: 20px 18px; color: #0F172A; }
+        .seo-breadcrumb { font-size: 12px; color: #475569; margin-bottom: 12px; font-weight: 600; }
+        .seo-breadcrumb a { color: #0B57D0; text-decoration: none; font-weight: 800; }
+        .seo-title { font-size: 21px; font-weight: 800; color: #0F172A; margin-bottom: 8px; line-height: 1.25; letter-spacing: -0.02em; }
+        .seo-lead { font-size: 14px; color: #0F172A; line-height: 1.55; margin-bottom: 16px; font-weight: 600; }
+        .seo-table-wrap { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 8px 14px; margin: 14px 0 18px; overflow-x: auto; }
         .seo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .seo-table th, .seo-table td { border-bottom: 1px solid #E5E5EA; padding: 10px 6px; text-align: left; }
+        .seo-table th, .seo-table td { border-bottom: 1px solid #E2E8F0; padding: 10px 6px; text-align: left; }
         .seo-table tr:last-child td { border-bottom: none; }
-        .seo-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #5A5A60; font-weight: 800; }
-        .seo-table td.num { text-align: right; font-weight: 900; color: #000000; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #C84B14; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 15px; padding: 12px 18px; border-radius: 9999px; margin: 16px 0 10px; box-shadow: 0 12px 24px -8px rgba(243, 127, 70, 0.28); }
-        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #111111; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 9999px; margin-bottom: 14px; }
-        .seo-section-title { font-size: 16px; font-weight: 900; color: #000000; margin: 20px 0 10px; letter-spacing: -0.01em; }
+        .seo-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; font-weight: 800; }
+        .seo-table td.num { text-align: right; font-weight: 800; color: #0F172A; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #0B57D0; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 15px; padding: 12px 18px; border-radius: 9999px; margin: 16px 0 10px; box-shadow: 0 10px 22px -6px rgba(11, 87, 208, 0.25); }
+        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #0F172A; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 9999px; margin-bottom: 14px; }
+        .seo-section-title { font-size: 16px; font-weight: 800; color: #0F172A; margin: 20px 0 10px; letter-spacing: -0.01em; }
         .seo-related { display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 10px 14px; background: #FFFFFF; border-radius: 16px; text-decoration: none; color: #000000; font-size: 13px; font-weight: 700; }
-        .seo-related a:hover { background: #FFF3EC; }
-        .seo-related span.price { color: #B8420E; font-weight: 900; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
-        .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #FFFFFF; color: #B8420E; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
+        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; text-decoration: none; color: #0F172A; font-size: 13px; font-weight: 700; }
+        .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
+        .seo-related span.price { color: #0842A0; font-weight: 800; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
+        .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa tarif tol Jakarta IC ke Tegal Timur untuk Golongan I?","acceptedAnswer":{"@type":"Answer","text":"Total tarif tol dari Jakarta IC menuju Tegal Timur untuk kendaraan Golongan I (sedan, jip, pikap, minibus) adalah Rp 241.000 sekali jalan, atau Rp 482.000 pulang-pergi (PP)."}},{"@type":"Question","name":"Berapa ruas tol yang dilewati dari Jakarta IC ke Tegal Timur?","acceptedAnswer":{"@type":"Answer","text":"Perjalanan ini melintasi 5 ruas tol: Jakarta - Cikampek (Terintegrasi MBZ) (Rp 27.000), Cikampek - Palimanan (Cipali) (Rp 134.000), Palimanan - Kanci (Palikanci) (Rp 13.500), Kanci - Pejagan (Rp 31.500), Pejagan - Pemalang (Rp 35.000)."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://monliev.github.io/cek-tarif-tol/"},{"@type":"ListItem","position":2,"name":"Rute Populer","item":"https://monliev.github.io/cek-tarif-tol/rute/"},{"@type":"ListItem","position":3,"name":"Jakarta ke Tegal","item":"https://monliev.github.io/cek-tarif-tol/rute/jakarta-tegal.html"}]}</script>

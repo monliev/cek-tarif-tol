@@ -1,8 +1,10 @@
 # Salin file ini menjadi admob.properties (sudah di-gitignore, JANGAN commit ke Git).
-# Atau set environment variables: ADMOB_APP_ID, ADMOB_BANNER_ID, ADMOB_INTERSTITIAL_ID.
+# Atau set environment variables: ADMOB_APP_ID, ADMOB_BANNER_ID, ADMOB_INTERSTITIAL_ID, ADMOB_APP_OPEN_ID, ADMOB_REWARDED_ID.
 # Build debug otomatis memakai Google AdMob Test IDs.
 # Build release WAJIB mengisi ID produksi dari Google AdMob Console.
 
 admobAppId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
 admobBannerId=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
 admobInterstitialId=ca-app-pub-XXXXXXXXXXXXXXXX/WWWWWWWWWW
+admobAppOpenId=ca-app-pub-XXXXXXXXXXXXXXXX/AAAAAAAAAA
+admobRewardedId=ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB

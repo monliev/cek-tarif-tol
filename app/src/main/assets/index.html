@@ -10,11 +10,11 @@
     <meta name="description" content="Cek total tarif tol Trans Jawa, Jabodetabek, Sumatera, Bali, Kalimantan, dan Sulawesi antar gerbang manapun.">
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#C84B14">
+    <meta name="theme-color" content="#0B57D0">
     <link rel="icon" type="image/png" href="assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         rel="stylesheet">
 </head>
 
@@ -23,7 +23,7 @@
     <div id="splash-screen" class="splash-screen" aria-hidden="true">
         <div class="splash-inner">
             <div class="splash-mark">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M7 20L9.5 4M17 20L14.5 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
                 </svg>
             </div>
@@ -35,7 +35,7 @@
         </div>
     </div>
 
-    <!-- First-Run 2-Step Onboarding Overlay (Skippable, skipped automatically for returning users) -->
+    <!-- Compact First-Run 2-Step Onboarding Overlay (Skippable, skipped automatically for returning users) -->
     <div id="onboarding-modal" class="onboarding-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-heading">
         <div class="onboarding-card">
             <div class="onboarding-top">
@@ -46,15 +46,15 @@
                 <button type="button" id="onboarding-skip-btn" class="onboard-skip-btn" onclick="skipOnboarding()">Lewati</button>
             </div>
 
-            <!-- Step 1: Value & Key Workflow -->
+            <!-- Step 1: Compact Value Intro -->
             <div id="onboarding-step-1" class="onboarding-step">
                 <div class="onboard-hero-card">
                     <div class="onboard-hero-bg-icon" aria-hidden="true">
-                        <svg width="96" height="96" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg width="88" height="88" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M5 18L8 4M19 18L16 4M12 5V8M12 11V14M12 17V19" stroke="white" stroke-width="2.2" stroke-linecap="round" />
                         </svg>
                     </div>
-                    <span class="onboard-kicker">KALKULATOR TARIF TOL</span>
+                    <span class="onboard-kicker">KALKULATOR TARIF TOL INDONESIA</span>
                     <div class="onboard-route-demo">
                         <span>Jakarta IC</span>
                         <span class="onboard-arrow" aria-hidden="true">&rarr;</span>
@@ -67,7 +67,7 @@
                 </div>
 
                 <h2 id="onboarding-heading" class="onboard-title">Hitung total tol lintas ruas tanpa bingung gerbang.</h2>
-                <p class="onboard-lead">Ketik nama kota seperti Bandung, Jogja, atau Surabaya, lalu lihat total biaya per golongan kendaraan.</p>
+                <p class="onboard-lead">Cari pakai nama kota seperti Bandung, Jogja, atau Surabaya dan lihat rincian biaya tiap operator.</p>
 
                 <div class="onboard-feature-list">
                     <div class="onboard-feature-row">
@@ -76,9 +76,9 @@
                                 <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
                             </svg>
                         </span>
-                        <div>
-                            <strong>Otomatis sambung antar ruas</strong>
-                            <span>Menghitung akumulasi gerbang masuk hingga keluar beserta rincian tiap operator.</span>
+                        <div class="onboard-feature-copy">
+                            <strong class="onboard-feature-title">Otomatis sambung antar ruas</strong>
+                            <span class="onboard-feature-desc">Menghitung total gerbang masuk hingga keluar beserta rincian tiap operator.</span>
                         </div>
                     </div>
                     <div class="onboard-feature-row">
@@ -87,9 +87,9 @@
                                 <path d="M4 12V20C4 20.53 4.21 21.04 4.59 21.41C4.96 21.79 5.47 22 6 22H18C18.53 22 19.04 21.79 19.41 21.41C19.79 21.04 20 20.53 20 20V12M16 6L12 2M12 2L8 6M12 2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </span>
-                        <div>
-                            <strong>Siap pakai saat di perjalanan</strong>
-                            <span>Tersedia mode Sekali Jalan (1&times;) atau Pulang-Pergi (2&times;) dan bagikan kartu tarif.</span>
+                        <div class="onboard-feature-copy">
+                            <strong class="onboard-feature-title">Siap pakai saat di perjalanan</strong>
+                            <span class="onboard-feature-desc">Pilih mode 1&times; atau 2&times; PP dan bagikan kartu ringkasan tarif.</span>
                         </div>
                     </div>
                 </div>
@@ -99,11 +99,11 @@
                 </div>
             </div>
 
-            <!-- Step 2: Practical Vehicle & Trip Setup -->
+            <!-- Step 2: Compact Vehicle & Trip Setup -->
             <div id="onboarding-step-2" class="onboarding-step hidden">
-                <span class="onboard-section-kicker">PREFERENSI UTAMA</span>
-                <h2 class="onboard-title">Pilih kendaraan dan mode perjalanan default.</h2>
-                <p class="onboard-lead">Tarif golongan pilihan Anda akan tampil paling atas setiap membuka aplikasi. Bisa diubah kapan saja.</p>
+                <span class="onboard-section-kicker">PREFERENSI KENDARAAN</span>
+                <h2 class="onboard-title">Pilih golongan &amp; mode perjalanan utama.</h2>
+                <p class="onboard-lead">Tarif pilihan Anda tampil paling atas dan dapat diubah kapan saja di tab Hitung atau Info.</p>
 
                 <div class="onboard-field-label">Golongan Kendaraan</div>
                 <div class="onboard-class-list" role="group" aria-label="Pilih golongan kendaraan default">
@@ -113,19 +113,19 @@
                     </button>
                     <button type="button" id="onboard-class-2" class="onboard-choice-card" onclick="selectOnboardingClass('Gol II')">
                         <span class="onboard-choice-badge">Gol II</span>
-                        <span class="onboard-choice-desc">Truk dengan 2 gandar</span>
+                        <span class="onboard-choice-desc">Truk 2 gandar</span>
                     </button>
                     <button type="button" id="onboard-class-3" class="onboard-choice-card" onclick="selectOnboardingClass('Gol III')">
                         <span class="onboard-choice-badge">Gol III</span>
-                        <span class="onboard-choice-desc">Truk dengan 3 gandar</span>
+                        <span class="onboard-choice-desc">Truk 3 gandar</span>
                     </button>
                     <button type="button" id="onboard-class-4" class="onboard-choice-card" onclick="selectOnboardingClass('Gol IV')">
                         <span class="onboard-choice-badge">Gol IV</span>
-                        <span class="onboard-choice-desc">Truk dengan 4 gandar</span>
+                        <span class="onboard-choice-desc">Truk 4 gandar</span>
                     </button>
                     <button type="button" id="onboard-class-5" class="onboard-choice-card" onclick="selectOnboardingClass('Gol V')">
                         <span class="onboard-choice-badge">Gol V</span>
-                        <span class="onboard-choice-desc">Truk dengan 5 gandar atau lebih</span>
+                        <span class="onboard-choice-desc">Truk 5 gandar atau lebih</span>
                     </button>
                 </div>
 
@@ -158,152 +158,254 @@
             </div>
             <div class="header-actions">
                 <button type="button" id="header-class-btn" class="header-class-pill" onclick="cycleVehicleClass()" aria-label="Ganti golongan kendaraan utama">Gol I</button>
-                <button type="button" id="onboarding-open-btn" class="icon-circle-btn" onclick="reopenOnboarding()" aria-label="Panduan dan preferensi kendaraan" title="Panduan dan preferensi">?</button>
+                <button type="button" id="onboarding-open-btn" class="icon-circle-btn" onclick="reopenOnboarding()" aria-label="Panduan awal aplikasi" title="Panduan awal">?</button>
             </div>
         </header>
 
-        <div id="seasonal-banner" class="seasonal-banner hidden" role="status"></div>
-
-        <!--
-            [SLOT IKLAN 1 - Header/Top]
-            Tempel kode Google AdSense/AdMob for Web Anda di sini.
-        -->
-
         <main class="main-stack">
-            <section class="composer-card" aria-label="Pilih gerbang asal dan tujuan">
-                <div class="composer-grid">
-                    <div class="route-rail" aria-hidden="true">
-                        <span class="rail-dot rail-origin"></span>
-                        <span class="rail-line"></span>
-                        <span class="rail-dot rail-dest"></span>
-                    </div>
+            <!-- TAB 1: HITUNG -->
+            <section id="tab-panel-calc" class="tab-panel" aria-label="Kalkulator tarif tol">
+                <div id="seasonal-banner" class="seasonal-banner hidden" role="status"></div>
 
-                    <div class="composer-fields">
-                        <div class="input-group">
-                            <span class="field-kicker">Gerbang Asal</span>
-                            <button type="button" class="custom-select-trigger" id="gerbang-asal-trigger" onclick="openSearchModal('origin')" aria-label="Pilih gerbang asal">
-                                <span id="label-asal" class="trigger-text">Pilih Gerbang Asal...</span>
-                                <span class="chevron" aria-hidden="true">&#9662;</span>
-                            </button>
+                <section class="composer-card" aria-label="Pilih gerbang asal dan tujuan">
+                    <div class="composer-grid">
+                        <div class="route-rail" aria-hidden="true">
+                            <span class="rail-dot rail-origin"></span>
+                            <span class="rail-line"></span>
+                            <span class="rail-dot rail-dest"></span>
                         </div>
 
-                        <div class="input-group">
-                            <span class="field-kicker">Gerbang Tujuan</span>
-                            <button type="button" class="custom-select-trigger" id="gerbang-tujuan-trigger" onclick="openSearchModal('destination')" aria-label="Pilih gerbang tujuan">
-                                <span id="label-tujuan" class="trigger-text">Pilih Gerbang Tujuan...</span>
-                                <span class="chevron" aria-hidden="true">&#9662;</span>
+                        <div class="composer-fields">
+                            <div class="input-group">
+                                <span class="field-kicker">Gerbang Asal</span>
+                                <button type="button" class="custom-select-trigger" id="gerbang-asal-trigger" onclick="openSearchModal('origin')" aria-label="Pilih gerbang asal">
+                                    <span id="label-asal" class="trigger-text">Pilih gerbang asal</span>
+                                    <span class="chevron" aria-hidden="true">&#9662;</span>
+                                </button>
+                            </div>
+
+                            <div class="input-group">
+                                <span class="field-kicker">Gerbang Tujuan</span>
+                                <button type="button" class="custom-select-trigger" id="gerbang-tujuan-trigger" onclick="openSearchModal('destination')" aria-label="Pilih gerbang tujuan">
+                                    <span id="label-tujuan" class="trigger-text">Pilih gerbang tujuan</span>
+                                    <span class="chevron" aria-hidden="true">&#9662;</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" id="swap-btn" class="swap-btn" onclick="swapGates()" aria-label="Tukar gerbang asal dan tujuan" title="Tukar asal dan tujuan">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M7 4V20M7 4L3 8M7 4L11 8M17 20V4M17 20L13 16M17 20L21 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+
+                <div id="result-area" class="result-area hidden" aria-live="polite">
+                    <div class="section-bar">
+                        <h2>Total Tarif Perjalanan</h2>
+                        <div class="trip-mode-toggle" role="group" aria-label="Mode perjalanan">
+                            <button type="button" id="trip-oneway-btn" class="trip-mode-btn active" onclick="setTripMode('oneway')">Sekali Jalan (1&times;)</button>
+                            <button type="button" id="trip-roundtrip-btn" class="trip-mode-btn" onclick="setTripMode('roundtrip')">Pulang-Pergi (2&times;)</button>
+                        </div>
+                    </div>
+
+                    <div id="discount-estimate" class="discount-estimate hidden"></div>
+
+                    <div class="price-cards">
+                        <div class="price-card primary">
+                            <div class="hero-watermark" aria-hidden="true">
+                                <svg width="96" height="96" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 11L6.5 6.5C6.85 5.6 7.7 5 8.65 5H15.35C16.3 5 17.15 5.6 17.5 6.5L19 11M5 11H19M5 11C3.9 11 3 11.9 3 13V16.5C3 17.05 3.45 17.5 4 17.5H5C5.55 17.5 6 17.05 6 16.5V16H18V16.5C18 17.05 18.45 17.5 19 17.5H20C20.55 17.5 21 17.05 21 16.5V13C21 11.9 20.1 11 19 11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+
+                            <div class="hero-top-row">
+                                <span id="result-route-pill" class="result-route-pill"></span>
+                                <span id="hero-golongan-badge" class="golongan-badge">Golongan I</span>
+                            </div>
+
+                            <div class="price" id="hero-price-display">
+                                <span class="currency">Rp</span>
+                                <span id="price-gol-1">-</span>
+                                <span id="hero-price-alt" class="hidden">-</span>
+                            </div>
+
+                            <div id="hero-vehicle-desc" class="desc">Sedan, Jip, Pick Up, Minibus, Bus</div>
+                        </div>
+
+                        <div class="other-classes-grid" aria-label="Tarif golongan kendaraan lainnya">
+                            <button type="button" id="tile-btn-gol-1" class="mini-card hidden" onclick="setSelectedVehicleClass('Gol I', true)">
+                                <span class="mini-label">Gol I</span>
+                                <strong id="tile-price-gol-1">-</strong>
+                            </button>
+                            <button type="button" id="tile-btn-gol-2" class="mini-card" onclick="setSelectedVehicleClass('Gol II', true)">
+                                <span class="mini-label">Gol II</span>
+                                <strong id="price-gol-2">-</strong>
+                            </button>
+                            <button type="button" id="tile-btn-gol-3" class="mini-card" onclick="setSelectedVehicleClass('Gol III', true)">
+                                <span class="mini-label">Gol III</span>
+                                <strong id="price-gol-3">-</strong>
+                            </button>
+                            <button type="button" id="tile-btn-gol-4" class="mini-card" onclick="setSelectedVehicleClass('Gol IV', true)">
+                                <span class="mini-label">Gol IV</span>
+                                <strong id="price-gol-4">-</strong>
+                            </button>
+                            <button type="button" id="tile-btn-gol-5" class="mini-card" onclick="setSelectedVehicleClass('Gol V', true)">
+                                <span class="mini-label">Gol V</span>
+                                <strong id="price-gol-5">-</strong>
                             </button>
                         </div>
                     </div>
 
-                    <button type="button" id="swap-btn" class="swap-btn" onclick="swapGates()" aria-label="Tukar gerbang asal dan tujuan" title="Tukar asal dan tujuan">
+                    <div id="route-breakdown" class="route-breakdown hidden"></div>
+
+                    <button type="button" onclick="triggerShare()" class="share-btn">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M7 4V20M7 4L3 8M7 4L11 8M17 20V4M17 20L13 16M17 20L21 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M4 12V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V12M16 6L12 2M12 2L8 6M12 2V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
+                        <span>Bagikan Kartu Tarif</span>
                     </button>
+
+                    <div class="data-version-bar">
+                        <span id="data-version-note" class="data-version-note"></span>
+                        <button type="button" id="ota-refresh-btn" class="ota-refresh-btn" onclick="checkRemoteUpdate(true)">Cek Update</button>
+                    </div>
                 </div>
+
+                <div id="empty-state" class="empty-state">
+                    <p class="empty-prompt">Pilih gerbang asal dan tujuan di atas, atau coba rute cepat berikut:</p>
+                    <div id="quick-routes-list" class="quick-routes-list"></div>
+                    <button type="button" class="link-pill-btn" onclick="switchTab('routes')">Lihat semua rute populer &rarr;</button>
+                </div>
+
+                <div id="recent-routes" class="recent-routes hidden"></div>
             </section>
 
-            <div id="result-area" class="result-area hidden" aria-live="polite">
-                <div class="section-bar">
-                    <h2>Total Tarif Perjalanan</h2>
-                    <div class="trip-mode-toggle" role="group" aria-label="Mode perjalanan">
-                        <button type="button" id="trip-oneway-btn" class="trip-mode-btn active" onclick="setTripMode('oneway')">Sekali Jalan (1&times;)</button>
-                        <button type="button" id="trip-roundtrip-btn" class="trip-mode-btn" onclick="setTripMode('roundtrip')">Pulang-Pergi (2&times;)</button>
+            <!-- TAB 2: RUTE POPULER & RIWAYAT -->
+            <section id="tab-panel-routes" class="tab-panel hidden" aria-label="Direktori rute tol populer">
+                <div class="tab-section-head">
+                    <h2>Direktori Rute Populer</h2>
+                    <p>Pilih rute untuk melihat rincian biaya per ruas secara langsung di tab Hitung.</p>
+                </div>
+
+                <div class="region-chips" role="group" aria-label="Filter wilayah direktori rute">
+                    <button type="button" id="dir-chip-all" class="region-chip active" onclick="setDirectoryRegionFilter('ALL')">Semua</button>
+                    <button type="button" id="dir-chip-trans-jawa" class="region-chip" onclick="setDirectoryRegionFilter('Trans Jawa')">Trans Jawa</button>
+                    <button type="button" id="dir-chip-jabodetabek" class="region-chip" onclick="setDirectoryRegionFilter('Jabodetabek')">Jabodetabek</button>
+                    <button type="button" id="dir-chip-sumatera" class="region-chip" onclick="setDirectoryRegionFilter('Sumatera')">Sumatera</button>
+                    <button type="button" id="dir-chip-lainnya" class="region-chip" onclick="setDirectoryRegionFilter('Lainnya')">Bali &amp; Lainnya</button>
+                </div>
+
+                <div id="routes-directory-list" class="routes-directory-list"></div>
+                <div id="routes-recent-wrap" class="recent-routes hidden"></div>
+            </section>
+
+            <!-- TAB 3: INFO, PREFERENSI & BEBAS IKLAN -->
+            <section id="tab-panel-info" class="tab-panel hidden" aria-label="Informasi kendaraan, preferensi, dan data">
+                <div class="tab-section-head">
+                    <h2>Info &amp; Preferensi</h2>
+                    <p>Atur golongan kendaraan default, pelajari pembagian golongan BPJT, dan kelola data tarif.</p>
+                </div>
+
+                <!-- Rewarded AdMob Feature Card -->
+                <div id="adfree-card" class="adfree-card">
+                    <div class="adfree-top">
+                        <span id="adfree-status-badge" class="adfree-badge">Bebas Iklan 24 Jam</span>
+                    </div>
+                    <h3 class="adfree-title">Tonton 1 video untuk matikan iklan sementara</h3>
+                    <p id="adfree-desc" class="adfree-desc">Nikmati banner dan interstitial nonaktif penuh selama 24 jam penuh saat perjalanan Anda.</p>
+                    <button type="button" id="rewarded-adfree-btn" class="primary-pill-btn" onclick="requestRewardedAdFree()">Tonton Video &amp; Aktifkan 24 Jam</button>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">Preferensi Kendaraan Default</div>
+                    <div class="info-class-grid" role="group" aria-label="Pilih golongan default">
+                        <button type="button" id="info-class-1" class="info-class-chip active" onclick="setSelectedVehicleClass('Gol I', true)">Gol I</button>
+                        <button type="button" id="info-class-2" class="info-class-chip" onclick="setSelectedVehicleClass('Gol II', true)">Gol II</button>
+                        <button type="button" id="info-class-3" class="info-class-chip" onclick="setSelectedVehicleClass('Gol III', true)">Gol III</button>
+                        <button type="button" id="info-class-4" class="info-class-chip" onclick="setSelectedVehicleClass('Gol IV', true)">Gol IV</button>
+                        <button type="button" id="info-class-5" class="info-class-chip" onclick="setSelectedVehicleClass('Gol V', true)">Gol V</button>
+                    </div>
+                    <div class="trip-mode-toggle" role="group" aria-label="Pilih mode perjalanan default">
+                        <button type="button" id="info-trip-oneway" class="trip-mode-btn active" onclick="setTripMode('oneway', true)">Sekali Jalan (1&times;)</button>
+                        <button type="button" id="info-trip-roundtrip" class="trip-mode-btn" onclick="setTripMode('roundtrip', true)">Pulang-Pergi (2&times;)</button>
                     </div>
                 </div>
 
-                <div id="discount-estimate" class="discount-estimate hidden"></div>
-
-                <div class="price-cards">
-                    <div class="price-card primary">
-                        <div class="hero-watermark" aria-hidden="true">
-                            <svg width="96" height="96" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5 11L6.5 6.5C6.85 5.6 7.7 5 8.65 5H15.35C16.3 5 17.15 5.6 17.5 6.5L19 11M5 11H19M5 11C3.9 11 3 11.9 3 13V16.5C3 17.05 3.45 17.5 4 17.5H5C5.55 17.5 6 17.05 6 16.5V16H18V16.5C18 17.05 18.45 17.5 19 17.5H20C20.55 17.5 21 17.05 21 16.5V13C21 11.9 20.1 11 19 11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
+                <div class="info-card">
+                    <div class="info-card-title">Panduan Golongan Kendaraan BPJT</div>
+                    <div class="gol-guide-list">
+                        <div class="gol-guide-row">
+                            <span class="gol-guide-badge">Gol I</span>
+                            <span class="gol-guide-text">Sedan, Jip, Pick Up / Truk Kecil, dan Bus</span>
                         </div>
-
-                        <div class="hero-top-row">
-                            <span id="result-route-pill" class="result-route-pill"></span>
-                            <span id="hero-golongan-badge" class="golongan-badge">Golongan I</span>
+                        <div class="gol-guide-row">
+                            <span class="gol-guide-badge">Gol II</span>
+                            <span class="gol-guide-text">Truk dengan 2 (dua) gandar</span>
                         </div>
-
-                        <div class="price" id="hero-price-display">
-                            <span class="currency">Rp</span>
-                            <span id="price-gol-1">-</span>
-                            <span id="hero-price-alt" class="hidden">-</span>
+                        <div class="gol-guide-row">
+                            <span class="gol-guide-badge">Gol III</span>
+                            <span class="gol-guide-text">Truk dengan 3 (tiga) gandar</span>
                         </div>
-
-                        <div id="hero-vehicle-desc" class="desc">Sedan, Jip, Pick Up, Minibus, Bus</div>
-                    </div>
-
-                    <div class="other-classes-grid" aria-label="Tarif golongan kendaraan lainnya">
-                        <button type="button" id="tile-btn-gol-1" class="mini-card hidden" onclick="setSelectedVehicleClass('Gol I', true)">
-                            <span class="mini-label">Gol I</span>
-                            <strong id="tile-price-gol-1">-</strong>
-                        </button>
-                        <button type="button" id="tile-btn-gol-2" class="mini-card" onclick="setSelectedVehicleClass('Gol II', true)">
-                            <span class="mini-label">Gol II</span>
-                            <strong id="price-gol-2">-</strong>
-                        </button>
-                        <button type="button" id="tile-btn-gol-3" class="mini-card" onclick="setSelectedVehicleClass('Gol III', true)">
-                            <span class="mini-label">Gol III</span>
-                            <strong id="price-gol-3">-</strong>
-                        </button>
-                        <button type="button" id="tile-btn-gol-4" class="mini-card" onclick="setSelectedVehicleClass('Gol IV', true)">
-                            <span class="mini-label">Gol IV</span>
-                            <strong id="price-gol-4">-</strong>
-                        </button>
-                        <button type="button" id="tile-btn-gol-5" class="mini-card" onclick="setSelectedVehicleClass('Gol V', true)">
-                            <span class="mini-label">Gol V</span>
-                            <strong id="price-gol-5">-</strong>
-                        </button>
+                        <div class="gol-guide-row">
+                            <span class="gol-guide-badge">Gol IV</span>
+                            <span class="gol-guide-text">Truk dengan 4 (empat) gandar</span>
+                        </div>
+                        <div class="gol-guide-row">
+                            <span class="gol-guide-badge">Gol V</span>
+                            <span class="gol-guide-text">Truk dengan 5 (lima) gandar atau lebih</span>
+                        </div>
                     </div>
                 </div>
 
-                <div id="route-breakdown" class="route-breakdown hidden"></div>
-
-                <button type="button" onclick="triggerShare()" class="share-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M4 12V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V12M16 6L12 2M12 2L8 6M12 2V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span>Bagikan Kartu Tarif</span>
-                </button>
-
-                <div class="data-version-bar">
-                    <span id="data-version-note" class="data-version-note"></span>
-                    <button type="button" id="ota-refresh-btn" class="ota-refresh-btn" onclick="checkRemoteUpdate(true)">Cek Update</button>
+                <div class="info-card">
+                    <div class="info-card-title">Data &amp; Tautan Resmi</div>
+                    <p id="info-version-note" class="info-version-text">Data tarif offline siap digunakan.</p>
+                    <div class="info-actions-grid">
+                        <button type="button" class="secondary-pill-btn" onclick="checkRemoteUpdate(true)">Cek Update Data</button>
+                        <button type="button" class="secondary-pill-btn" onclick="reopenOnboarding()">Ulangi Panduan</button>
+                    </div>
+                    <p class="disclaimer info-disclaimer">
+                        Sumber tarif resmi: <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer">bpjt.pu.go.id</a>.<br>
+                        Aplikasi independen, bukan aplikasi resmi BPJT atau operator tol.
+                    </p>
+                    <div class="legal-links">
+                        <a href="mailto:monliev@icloud.com">Kontak</a> &bull;
+                        <a href="privacy.html">Kebijakan Privasi</a> &bull;
+                        <a href="https://monliev.github.io/cek-tarif-tol/rute/" target="_blank" rel="noopener noreferrer">Direktori Web</a> &bull;
+                        <a href="https://github.com/monliev/cek-tarif-tol" target="_blank" rel="noopener noreferrer">Source Code</a>
+                    </div>
                 </div>
-            </div>
-
-            <div id="empty-state" class="empty-state">
-                <p class="empty-prompt">Pilih gerbang asal dan tujuan di atas, atau coba rute populer berikut:</p>
-                <div id="quick-routes-list" class="quick-routes-list"></div>
-            </div>
-
-            <div id="recent-routes" class="recent-routes hidden"></div>
+            </section>
         </main>
-
-        <!--
-            [SLOT IKLAN 2 - Bottom/Footer]
-            Tempel kode Google AdSense/AdMob for Web Anda di sini.
-        -->
-
-        <footer class="app-footer">
-            <div class="footer-content">
-                <p class="disclaimer">
-                    Data dari <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer">bpjt.pu.go.id</a>.<br>
-                    Aplikasi independen, bukan resmi BPJT atau operator tol.
-                </p>
-                <div class="legal-links">
-                    <a href="mailto:monliev@icloud.com">Kontak</a> &bull;
-                    <a href="privacy.html">Kebijakan Privasi</a> &bull;
-                    <a href="https://monliev.github.io/cek-tarif-tol/rute/" target="_blank" rel="noopener noreferrer">Rute Populer</a> &bull;
-                    <a href="https://github.com/monliev/cek-tarif-tol" target="_blank" rel="noopener noreferrer">Source Code</a>
-                </div>
-            </div>
-        </footer>
     </div>
+
+    <!-- Docked 3-Tab Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi utama">
+        <button type="button" id="tab-btn-calc" class="bottom-nav-btn active" onclick="switchTab('calc')" aria-current="page">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="4" y="2.5" width="16" height="19" rx="3" stroke="currentColor" stroke-width="2" />
+                <path d="M8 7H16M8 12H10M14 12H16M8 16H10M14 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>Hitung</span>
+        </button>
+        <button type="button" id="tab-btn-routes" class="bottom-nav-btn" onclick="switchTab('routes')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 20C7.65685 20 9 18.6569 9 17C9 15.3431 7.65685 14 6 14C4.34315 14 3 15.3431 3 17C3 18.6569 4.34315 20 6 20Z" stroke="currentColor" stroke-width="2" />
+                <path d="M18 10C19.6569 10 21 8.65685 21 7C21 5.34315 19.6569 4 18 4C16.3431 4 15 5.34315 15 7C15 8.65685 16.3431 10 18 10Z" stroke="currentColor" stroke-width="2" />
+                <path d="M9 17H13C15.2091 17 17 15.2091 17 13V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>Rute</span>
+        </button>
+        <button type="button" id="tab-btn-info" class="bottom-nav-btn" onclick="switchTab('info')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                <path d="M12 10.5V16.5M12 7.5H12.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span>Info</span>
+        </button>
+    </nav>
 
     <!-- Bottom Sheet Search Modal -->
     <div id="search-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -315,7 +417,7 @@
             </div>
             <div class="search-box">
                 <label for="gate-search-input" class="sr-only">Cari nama gerbang atau kota</label>
-                <input type="text" id="gate-search-input" placeholder="Cari gerbang, kota (Bandung, Jogja), atau ruas..." oninput="filterGates()" onkeyup="filterGates()">
+                <input type="text" id="gate-search-input" placeholder="Cari gerbang atau kota..." oninput="filterGates()" onkeyup="filterGates()">
                 <button type="button" id="gate-search-clear" class="search-clear-btn hidden" onclick="clearGateSearch()" aria-label="Hapus kata pencarian">&#10005;</button>
             </div>
             <div class="region-chips" role="group" aria-label="Filter wilayah tol">

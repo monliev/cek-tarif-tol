@@ -1,28 +1,26 @@
 :root {
-    --primary-color: #C84B14;
-    --primary-dark: #B8420E;
-    --ember-glow: rgba(243, 127, 70, 0.22);
-    --ember-soft: #FFF3EC;
+    --primary-color: #0B57D0;
+    --primary-dark: #0842A0;
+    --primary-soft: #E8F0FE;
+    --blue-glow: rgba(11, 87, 208, 0.22);
     --surface: #FFFFFF;
-    --surface-alt: #F2F2F7;
-    --surface-subtle: #E5E5EA;
-    --text-main: #000000;
-    --text-ink: #111111;
-    --text-secondary: #5A5A60;
-    --text-on-white-muted: #636369;
-    --border-hairline: #E5E5EA;
+    --surface-alt: #F4F6F8;
+    --surface-subtle: #E2E8F0;
+    --text-main: #0F172A;
+    --text-secondary: #475569;
+    --border-hairline: #E2E8F0;
     --success-bg: #ECFDF5;
     --success-border: #A7F3D0;
     --success-text: #14532D;
-    --seasonal-bg: #FFF7ED;
-    --seasonal-border: #FED7AA;
-    --seasonal-badge: #C2410C;
-    --seasonal-title: #7C2D12;
-    --seasonal-text: #9A3412;
-    --radius-hero: 28px;
-    --radius-card: 24px;
-    --radius-control: 16px;
-    --radius-sm: 12px;
+    --seasonal-bg: #FFFBEB;
+    --seasonal-border: #FDE68A;
+    --seasonal-badge: #B45309;
+    --seasonal-title: #78350F;
+    --seasonal-text: #92400E;
+    --radius-hero: 24px;
+    --radius-card: 20px;
+    --radius-control: 14px;
+    --radius-sm: 10px;
     --radius-full: 9999px;
 }
 
@@ -30,7 +28,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 html,
@@ -43,7 +41,7 @@ body {
 }
 
 body {
-    padding: 12px 16px 24px;
+    padding: 10px 16px 88px;
 }
 
 button:not(:disabled),
@@ -110,23 +108,23 @@ select:focus-visible {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .splash-mark {
-    width: 68px;
-    height: 68px;
-    border-radius: 22px;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
     background: var(--primary-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 12px 28px -6px var(--ember-glow);
+    box-shadow: 0 12px 28px -6px var(--blue-glow);
 }
 
 .splash-brand {
-    font-size: 26px;
-    font-weight: 900;
+    font-size: 24px;
+    font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text-main);
     margin-top: 4px;
@@ -135,7 +133,7 @@ select:focus-visible {
 .splash-tagline {
     font-size: 13px;
     font-weight: 600;
-    color: var(--text-on-white-muted);
+    color: var(--text-secondary);
 }
 
 .splash-track {
@@ -152,7 +150,7 @@ select:focus-visible {
     height: 100%;
     border-radius: var(--radius-full);
     background: var(--primary-color);
-    animation: splashProgress 0.45s ease forwards;
+    animation: splashProgress 0.42s ease forwards;
 }
 
 @keyframes splashProgress {
@@ -164,14 +162,14 @@ select:focus-visible {
     }
 }
 
-/* --- First-Run Onboarding Overlay --- */
+/* --- Compact First-Run Onboarding Overlay (fits 360x740 without scroll) --- */
 .onboarding-overlay {
     position: fixed;
     inset: 0;
     z-index: 10500;
     background: var(--surface);
     overflow-y: auto;
-    padding: 16px;
+    padding: 12px 16px 16px;
     display: flex;
     justify-content: center;
 }
@@ -182,14 +180,14 @@ select:focus-visible {
     min-height: 100%;
     display: flex;
     flex-direction: column;
-    padding: 4px 0 20px;
 }
 
 .onboarding-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
 .onboarding-dots {
@@ -217,7 +215,7 @@ select:focus-visible {
     border: none;
     border-radius: var(--radius-full);
     background: var(--surface-alt);
-    color: var(--text-ink);
+    color: var(--text-main);
     font-size: 13px;
     font-weight: 700;
 }
@@ -236,11 +234,11 @@ select:focus-visible {
     background: var(--primary-color);
     color: #FFFFFF;
     border-radius: var(--radius-hero);
-    padding: 20px;
+    padding: 16px;
     position: relative;
     overflow: hidden;
-    margin-bottom: 20px;
-    box-shadow: 0 12px 28px -6px var(--ember-glow);
+    margin-bottom: 14px;
+    box-shadow: 0 10px 24px -6px var(--blue-glow);
 }
 
 .onboard-hero-bg-icon {
@@ -258,7 +256,7 @@ select:focus-visible {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.92;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .onboard-route-demo {
@@ -266,22 +264,22 @@ select:focus-visible {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 24px;
-    font-weight: 900;
+    font-size: 21px;
+    font-weight: 800;
     letter-spacing: -0.02em;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     position: relative;
     z-index: 1;
 }
 
 .onboard-arrow {
-    opacity: 0.85;
+    opacity: 0.9;
 }
 
 .onboard-pill-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     position: relative;
     z-index: 1;
 }
@@ -289,9 +287,9 @@ select:focus-visible {
 .onboard-hero-pill {
     background: rgba(255, 255, 255, 0.2);
     color: #FFFFFF;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: var(--radius-full);
 }
 
@@ -300,40 +298,40 @@ select:focus-visible {
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--primary-dark);
-    margin-bottom: 6px;
+    color: var(--primary-color);
+    margin-bottom: 4px;
 }
 
 .onboard-title {
-    font-size: 24px;
+    font-size: 20px;
     line-height: 1.2;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text-main);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .onboard-lead {
-    font-size: 14px;
-    line-height: 1.5;
-    font-weight: 600;
-    color: var(--text-on-white-muted);
-    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
 }
 
 .onboard-feature-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .onboard-feature-row {
     background: var(--surface-alt);
     border-radius: var(--radius-card);
-    padding: 14px 16px;
+    padding: 12px 14px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
 }
 
@@ -342,57 +340,63 @@ select:focus-visible {
     height: 40px;
     border-radius: var(--radius-full);
     background: var(--surface);
-    color: var(--primary-dark);
+    color: var(--primary-color);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
-.onboard-feature-row strong {
+.onboard-feature-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.onboard-feature-title {
     display: block;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     color: var(--text-main);
     margin-bottom: 2px;
 }
 
-.onboard-feature-row span {
+.onboard-feature-desc {
     display: block;
-    font-size: 12.5px;
-    line-height: 1.4;
+    font-size: 12px;
+    line-height: 1.35;
     font-weight: 500;
     color: var(--text-secondary);
 }
 
 .onboard-field-label {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-on-white-muted);
-    margin-bottom: 8px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
 }
 
 .onboard-class-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 6px;
+    margin-bottom: 12px;
 }
 
 .onboard-choice-card {
     width: 100%;
-    min-height: 48px;
+    min-height: 44px;
     background: var(--surface-alt);
-    border: 2px solid transparent;
+    border: 1.5px solid transparent;
     border-radius: var(--radius-control);
-    padding: 10px 14px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     text-align: left;
+    flex-shrink: 0;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -401,13 +405,13 @@ select:focus-visible {
 }
 
 .onboard-choice-card.active {
-    background: var(--ember-soft);
+    background: var(--primary-soft);
     border-color: var(--primary-color);
 }
 
 .onboard-choice-badge {
-    font-size: 13px;
-    font-weight: 900;
+    font-size: 12.5px;
+    font-weight: 800;
     color: var(--text-main);
     background: var(--surface);
     padding: 4px 10px;
@@ -422,7 +426,7 @@ select:focus-visible {
 
 .onboard-choice-desc {
     flex: 1;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--text-secondary);
     text-align: right;
@@ -430,7 +434,8 @@ select:focus-visible {
 
 .onboard-actions {
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 8px;
+    flex-shrink: 0;
 }
 
 .onboard-actions-row {
@@ -440,8 +445,8 @@ select:focus-visible {
 
 .onboard-actions-row .secondary-pill-btn {
     flex: 0 0 auto;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 18px;
+    padding-right: 18px;
 }
 
 .onboard-actions-row .primary-pill-btn {
@@ -450,15 +455,15 @@ select:focus-visible {
 
 .primary-pill-btn {
     width: 100%;
-    min-height: 50px;
-    padding: 13px 22px;
+    min-height: 48px;
+    padding: 12px 20px;
     border: none;
     border-radius: var(--radius-full);
     background: var(--primary-color);
     color: #FFFFFF;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
-    box-shadow: 0 12px 24px -8px var(--ember-glow);
+    box-shadow: 0 10px 22px -6px var(--blue-glow);
     transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
@@ -471,14 +476,14 @@ select:focus-visible {
 }
 
 .secondary-pill-btn {
-    min-height: 50px;
-    padding: 13px 18px;
-    border: none;
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-full);
     background: var(--surface-alt);
     color: var(--text-main);
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 13.5px;
+    font-weight: 700;
     transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
@@ -497,7 +502,7 @@ select:focus-visible {
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .app-header {
@@ -518,7 +523,7 @@ select:focus-visible {
 .brand-mark {
     width: 40px;
     height: 40px;
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--primary-color);
     display: flex;
     align-items: center;
@@ -526,10 +531,12 @@ select:focus-visible {
     flex-shrink: 0;
 }
 
-.brand-text h1 {
-    font-size: 20px;
+.brand-text h1,
+.brand-text strong {
+    display: block;
+    font-size: 19px;
     line-height: 1.1;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text-main);
 }
@@ -541,7 +548,7 @@ select:focus-visible {
 .subtitle {
     font-size: 12px;
     font-weight: 600;
-    color: var(--text-on-white-muted);
+    color: var(--text-secondary);
     margin-top: 2px;
 }
 
@@ -555,9 +562,9 @@ select:focus-visible {
 .header-class-pill {
     min-height: 44px;
     padding: 8px 14px;
-    border: none;
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-full);
-    background: var(--surface-alt);
+    background: var(--primary-soft);
     color: var(--primary-dark);
     font-size: 13px;
     font-weight: 800;
@@ -565,13 +572,13 @@ select:focus-visible {
 }
 
 .header-class-pill:hover {
-    background: var(--surface-subtle);
+    background: #DCE8FD;
 }
 
 .icon-circle-btn {
     width: 44px;
     height: 44px;
-    border: none;
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-full);
     background: var(--surface-alt);
     color: var(--text-main);
@@ -587,7 +594,7 @@ select:focus-visible {
     background: var(--surface-subtle);
 }
 
-/* --- Seasonal Holiday Banner --- */
+/* --- Seasonal Holiday Banner (Amber Highway Sign Accent) --- */
 .seasonal-banner {
     background: var(--seasonal-bg);
     border: 1px solid var(--seasonal-border);
@@ -632,18 +639,18 @@ select:focus-visible {
 }
 
 .seasonal-close-btn:hover {
-    background: rgba(194, 65, 12, 0.1);
+    background: rgba(180, 83, 9, 0.1);
 }
 
 .seasonal-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     color: var(--seasonal-title);
     margin-bottom: 2px;
 }
 
 .seasonal-msg {
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.4;
     font-weight: 600;
     color: var(--seasonal-text);
@@ -653,23 +660,45 @@ select:focus-visible {
     display: inline-flex;
     align-items: center;
     min-height: 36px;
-    margin-top: 4px;
+    margin-top: 2px;
     font-size: 12px;
     font-weight: 800;
     color: var(--seasonal-badge);
     text-decoration: underline;
 }
 
-/* --- Main Flow Stack --- */
+/* --- Main Flow Stack & Tab Panels --- */
 .main-stack {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
-/* Unified Pearl Route Composer */
+.tab-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tab-section-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.tab-section-head p {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* Unified Highway Concrete Route Composer */
 .composer-card {
     background: var(--surface-alt);
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-hero);
     padding: 14px;
 }
@@ -740,7 +769,7 @@ select:focus-visible {
     width: 100%;
     min-height: 46px;
     background: var(--surface);
-    border: 1.5px solid transparent;
+    border: 1.5px solid var(--border-hairline);
     padding: 10px 14px;
     border-radius: var(--radius-control);
     font-size: 15px;
@@ -755,12 +784,11 @@ select:focus-visible {
 }
 
 .custom-select-trigger:hover {
-    border-color: var(--surface-subtle);
+    border-color: var(--primary-color);
 }
 
 .custom-select-trigger:active {
     transform: scale(0.99);
-    border-color: var(--primary-color);
 }
 
 .trigger-text {
@@ -772,7 +800,7 @@ select:focus-visible {
 }
 
 .custom-select-trigger .chevron {
-    color: var(--primary-dark);
+    color: var(--primary-color);
     font-size: 12px;
     flex-shrink: 0;
 }
@@ -782,8 +810,8 @@ select:focus-visible {
     height: 44px;
     border-radius: var(--radius-full);
     background: var(--surface);
-    border: none;
-    color: var(--primary-dark);
+    border: 1px solid var(--border-hairline);
+    color: var(--primary-color);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -791,7 +819,7 @@ select:focus-visible {
 }
 
 .swap-btn:hover {
-    background: var(--ember-soft);
+    background: var(--primary-soft);
 }
 
 .swap-btn:active {
@@ -818,12 +846,12 @@ select:focus-visible {
     color: var(--text-main);
 }
 
-/* Segmented Control */
 .trip-mode-toggle {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 4px;
     background: var(--surface-alt);
+    border: 1px solid var(--border-hairline);
     padding: 4px;
     border-radius: var(--radius-control);
 }
@@ -842,8 +870,8 @@ select:focus-visible {
 
 .trip-mode-btn.active {
     background: var(--surface);
-    color: var(--text-main);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    color: var(--primary-dark);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .discount-estimate {
@@ -857,7 +885,7 @@ select:focus-visible {
     text-align: center;
 }
 
-/* Signature Ember Hero Card */
+/* Highway Blue Hero Card */
 .price-cards {
     display: flex;
     flex-direction: column;
@@ -875,7 +903,7 @@ select:focus-visible {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    box-shadow: 0 12px 26px -6px var(--ember-glow);
+    box-shadow: 0 12px 26px -6px var(--blue-glow);
 }
 
 .hero-watermark {
@@ -927,9 +955,9 @@ select:focus-visible {
     display: flex;
     align-items: baseline;
     gap: 6px;
-    font-size: clamp(32px, 9vw, 44px);
+    font-size: clamp(32px, 9vw, 42px);
     line-height: 1;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
@@ -948,7 +976,7 @@ select:focus-visible {
     color: rgba(255, 255, 255, 0.92);
 }
 
-/* 2x2 Interactive Other Vehicle Classes */
+/* 2x2 Interactive Vehicle Classes */
 .other-classes-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -958,7 +986,7 @@ select:focus-visible {
 .mini-card {
     min-height: 60px;
     background: var(--surface-alt);
-    border: 1.5px solid transparent;
+    border: 1px solid var(--border-hairline);
     padding: 12px;
     border-radius: var(--radius-card);
     display: flex;
@@ -967,11 +995,12 @@ select:focus-visible {
     justify-content: center;
     gap: 2px;
     text-align: left;
-    transition: background-color 0.15s ease, transform 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .mini-card:hover {
-    background: var(--surface-subtle);
+    background: var(--primary-soft);
+    border-color: var(--primary-color);
 }
 
 .mini-card:active {
@@ -989,7 +1018,7 @@ select:focus-visible {
 .mini-card strong {
     color: var(--text-main);
     font-size: clamp(14px, 4vw, 17px);
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -0.01em;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
@@ -998,6 +1027,7 @@ select:focus-visible {
 /* --- Route Breakdown --- */
 .route-breakdown {
     background: var(--surface-alt);
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-card);
     padding: 16px;
 }
@@ -1066,23 +1096,23 @@ select:focus-visible {
 
 .breakdown-price {
     font-size: 13.5px;
-    font-weight: 900;
+    font-weight: 800;
     color: var(--primary-dark);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
 
-/* --- Share CTA (Ink Black Pill so Hero remains sole saturated ember block) --- */
+/* --- Share CTA --- */
 .share-btn {
     width: 100%;
-    min-height: 50px;
-    background: var(--text-ink);
+    min-height: 48px;
+    background: var(--text-main);
     border: none;
     color: #FFFFFF;
-    padding: 13px 20px;
+    padding: 12px 20px;
     border-radius: var(--radius-full);
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14.5px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1111,12 +1141,12 @@ select:focus-visible {
     text-align: center;
     font-size: 11.5px;
     font-weight: 600;
-    color: var(--text-on-white-muted);
+    color: var(--text-secondary);
 }
 
 .ota-refresh-btn {
     min-height: 36px;
-    background: var(--surface-alt);
+    background: var(--primary-soft);
     border: none;
     color: var(--primary-dark);
     font-size: 12px;
@@ -1126,24 +1156,28 @@ select:focus-visible {
 }
 
 .ota-refresh-btn:hover {
-    background: var(--surface-subtle);
+    background: #DCE8FD;
 }
 
-/* --- Smart Empty State & Quick Popular Routes --- */
+/* --- Empty State, Quick Routes & Directory --- */
 .empty-state {
     background: var(--surface-alt);
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-card);
     padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .empty-prompt {
     font-size: 13px;
     font-weight: 700;
     color: var(--text-secondary);
-    margin-bottom: 12px;
 }
 
-.quick-routes-list {
+.quick-routes-list,
+.routes-directory-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -1151,9 +1185,9 @@ select:focus-visible {
 
 .quick-route-chip {
     width: 100%;
-    min-height: 48px;
+    min-height: 50px;
     background: var(--surface);
-    border: none;
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-control);
     padding: 10px 14px;
     display: flex;
@@ -1161,11 +1195,13 @@ select:focus-visible {
     justify-content: space-between;
     gap: 10px;
     text-align: left;
-    transition: transform 0.15s ease, background-color 0.15s ease;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .quick-route-chip:hover {
-    background: var(--ember-soft);
+    background: var(--primary-soft);
+    border-color: var(--primary-color);
 }
 
 .quick-route-chip:active {
@@ -1182,21 +1218,38 @@ select:focus-visible {
     display: block;
     font-size: 11.5px;
     font-weight: 600;
-    color: var(--text-on-white-muted);
-    margin-top: 1px;
+    color: var(--text-secondary);
+    margin-top: 2px;
 }
 
 .quick-route-price {
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 800;
     color: var(--primary-dark);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
 
+.link-pill-btn {
+    align-self: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.link-pill-btn:hover {
+    background: var(--primary-soft);
+}
+
 /* --- Recent Searches --- */
 .recent-routes {
     background: var(--surface-alt);
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-card);
     padding: 16px;
 }
@@ -1218,9 +1271,9 @@ select:focus-visible {
 
 .recent-clear-btn {
     min-height: 36px;
-    padding: 4px 10px;
+    padding: 4px 12px;
     background: var(--surface);
-    border: none;
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-full);
     font-size: 11.5px;
     font-weight: 700;
@@ -1242,18 +1295,20 @@ select:focus-visible {
     min-height: 48px;
     text-align: left;
     background: var(--surface);
-    border: none;
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-control);
     padding: 10px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    transition: background-color 0.15s ease;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .recent-chip:hover {
-    background: var(--ember-soft);
+    background: var(--primary-soft);
+    border-color: var(--primary-color);
 }
 
 .recent-chip-route {
@@ -1264,24 +1319,145 @@ select:focus-visible {
 
 .recent-chip-price {
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 800;
     color: var(--primary-dark);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
 
-/* --- Footer --- */
-.app-footer {
-    text-align: center;
-    color: var(--text-on-white-muted);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 10px 0 6px;
+/* --- Info Tab & Rewarded Ad Card --- */
+.adfree-card {
+    background: var(--primary-soft);
+    border: 1px solid #C6DAF9;
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.disclaimer {
+.adfree-card.active {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+}
+
+.adfree-badge {
+    display: inline-block;
+    background: var(--primary-color);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+}
+
+.adfree-card.active .adfree-badge {
+    background: var(--success-text);
+}
+
+.adfree-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.adfree-desc {
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.info-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-card-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+}
+
+.info-class-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.info-class-chip {
+    min-height: 44px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.info-class-chip.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+.gol-guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gol-guide-row {
+    background: var(--surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-control);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gol-guide-badge {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+.gol-guide-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.info-version-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.info-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.info-disclaimer {
+    font-size: 12px;
+    color: var(--text-secondary);
     line-height: 1.5;
-    margin-bottom: 6px;
 }
 
 .disclaimer a {
@@ -1290,11 +1466,16 @@ select:focus-visible {
     text-decoration: underline;
 }
 
+.legal-links {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
 .legal-links a {
     color: var(--text-main);
     font-weight: 700;
     text-decoration: none;
-    margin: 0 4px;
+    margin: 0 3px;
     border-bottom: 1px solid var(--surface-subtle);
 }
 
@@ -1303,11 +1484,52 @@ select:focus-visible {
     border-bottom-color: var(--primary-dark);
 }
 
+/* --- Docked 3-Tab Bottom Navigation Bar (Separated from AdMob Banner below WebView) --- */
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 8000;
+    background: var(--surface);
+    border-top: 1px solid var(--border-hairline);
+    padding: 6px 12px 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.bottom-nav-btn {
+    min-height: 52px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-control);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bottom-nav-btn:hover {
+    background: var(--surface-alt);
+}
+
+.bottom-nav-btn.active {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 800;
+}
+
 /* --- Search Bottom Sheet Modal --- */
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(15, 23, 42, 0.48);
     z-index: 9999;
     display: flex;
     flex-direction: column;
@@ -1327,8 +1549,8 @@ select:focus-visible {
     width: 100%;
     max-width: 500px;
     background: var(--surface);
-    border-radius: 32px 32px 0 0;
-    padding: 12px 20px 24px;
+    border-radius: 28px 28px 0 0;
+    padding: 12px 18px 24px;
     height: 86vh;
     display: flex;
     flex-direction: column;
@@ -1350,6 +1572,7 @@ select:focus-visible {
     border-radius: var(--radius-full);
     background: var(--surface-subtle);
     margin: 0 auto 12px;
+    flex-shrink: 0;
 }
 
 .modal-header {
@@ -1357,11 +1580,12 @@ select:focus-visible {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
+    flex-shrink: 0;
 }
 
 .modal-header h3 {
-    font-size: 19px;
-    font-weight: 900;
+    font-size: 18px;
+    font-weight: 800;
     color: var(--text-main);
 }
 
@@ -1370,8 +1594,8 @@ select:focus-visible {
     height: 44px;
     border-radius: var(--radius-full);
     background: var(--surface-alt);
-    border: none;
-    font-size: 18px;
+    border: 1px solid var(--border-hairline);
+    font-size: 17px;
     font-weight: 700;
     color: var(--text-main);
     display: flex;
@@ -1386,14 +1610,15 @@ select:focus-visible {
 .search-box {
     position: relative;
     margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
 .search-box input {
     width: 100%;
     min-height: 48px;
-    padding: 12px 46px 12px 18px;
+    padding: 12px 46px 12px 16px;
     background: var(--surface-alt);
-    border: 2px solid transparent;
+    border: 1.5px solid var(--border-hairline);
     border-radius: var(--radius-full);
     font-size: 15px;
     font-weight: 600;
@@ -1431,6 +1656,7 @@ select:focus-visible {
     gap: 6px;
     overflow-x: auto;
     padding-bottom: 10px;
+    flex-shrink: 0;
     scrollbar-width: none;
 }
 
@@ -1439,19 +1665,21 @@ select:focus-visible {
 }
 
 .region-chip {
-    min-height: 36px;
+    min-height: 38px;
     padding: 6px 13px;
-    border: none;
+    border: 1px solid var(--border-hairline);
     border-radius: var(--radius-full);
     background: var(--surface-alt);
     color: var(--text-secondary);
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .region-chip.active {
     background: var(--primary-color);
+    border-color: var(--primary-color);
     color: #FFFFFF;
 }
 
@@ -1461,7 +1689,7 @@ select:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-bottom: 12px;
+    padding-bottom: 14px;
 }
 
 .gate-item {
@@ -1474,8 +1702,9 @@ select:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 3px;
+    gap: 4px;
     text-align: left;
+    flex-shrink: 0;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1484,7 +1713,7 @@ select:focus-visible {
 }
 
 .gate-item.selected {
-    background: var(--ember-soft);
+    background: var(--primary-soft);
     border-color: var(--primary-color);
 }
 
@@ -1521,7 +1750,7 @@ select:focus-visible {
     font-size: 12px;
     font-weight: 600;
     color: var(--text-secondary);
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
 /* --- Custom Alert Modal --- */
@@ -1537,16 +1766,16 @@ select:focus-visible {
 }
 
 .alert-body {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
-    color: var(--text-on-white-muted);
+    color: var(--text-secondary);
     line-height: 1.55;
     text-align: left;
 }
 
 @media (max-width: 360px) {
     body {
-        padding: 10px 12px 20px;
+        padding: 8px 12px 84px;
     }
 
     .composer-grid {

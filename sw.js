@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tariftol-v4';
+const CACHE_NAME = 'tariftol-v5';
 const ASSETS = [
     './',
     './index.html',

@@ -5,6 +5,8 @@ plugins {
 def testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
 def testAdmobBannerId = "ca-app-pub-3940256099942544/6300978111"
 def testAdmobInterstitialId = "ca-app-pub-3940256099942544/1033173712"
+def testAdmobAppOpenId = "ca-app-pub-3940256099942544/9257395921"
+def testAdmobRewardedId = "ca-app-pub-3940256099942544/5224354917"
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
@@ -32,6 +34,10 @@ if (admobPropertiesFile.exists()) {
 def prodAdmobAppId = (System.getenv("ADMOB_APP_ID") ?: admobProperties.getProperty("admobAppId") ?: testAdmobAppId).trim()
 def prodAdmobBannerId = (System.getenv("ADMOB_BANNER_ID") ?: admobProperties.getProperty("admobBannerId") ?: testAdmobBannerId).trim()
 def prodAdmobInterstitialId = (System.getenv("ADMOB_INTERSTITIAL_ID") ?: admobProperties.getProperty("admobInterstitialId") ?: testAdmobInterstitialId).trim()
+def rawProdAppOpenId = (System.getenv("ADMOB_APP_OPEN_ID") ?: admobProperties.getProperty("admobAppOpenId") ?: "").trim()
+def rawProdRewardedId = (System.getenv("ADMOB_REWARDED_ID") ?: admobProperties.getProperty("admobRewardedId") ?: "").trim()
+def prodAdmobAppOpenId = (rawProdAppOpenId == testAdmobAppOpenId || rawProdAppOpenId.contains("XXXX")) ? "" : rawProdAppOpenId
+def prodAdmobRewardedId = (rawProdRewardedId == testAdmobRewardedId || rawProdRewardedId.contains("XXXX")) ? "" : rawProdRewardedId
 
 def hasProdAdmob = Boolean.valueOf(
     !prodAdmobAppId.isEmpty() &&
@@ -53,8 +59,8 @@ android {
         applicationId "io.github.monliev.twa"
         minSdk 21
         targetSdk 35
-        versionCode 1004
-        versionName "2.3.0"
+        versionCode 1005
+        versionName "2.4.0"
 
         resValue "string", "appName", "Cek Tarif Tol Indonesia"
         resValue "string", "launcherName", "TarifTol"
@@ -80,6 +86,8 @@ android {
             manifestPlaceholders = [admobAppId: testAdmobAppId]
             buildConfigField "String", "ADMOB_BANNER_ID", "\"${testAdmobBannerId}\""
             buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"${testAdmobInterstitialId}\""
+            buildConfigField "String", "ADMOB_APP_OPEN_ID", "\"${testAdmobAppOpenId}\""
+            buildConfigField "String", "ADMOB_REWARDED_ID", "\"${testAdmobRewardedId}\""
         }
         release {
             if (hasReleaseSigning) {
@@ -91,6 +99,8 @@ android {
             manifestPlaceholders = [admobAppId: prodAdmobAppId]
             buildConfigField "String", "ADMOB_BANNER_ID", "\"${prodAdmobBannerId}\""
             buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"${prodAdmobInterstitialId}\""
+            buildConfigField "String", "ADMOB_APP_OPEN_ID", "\"${prodAdmobAppOpenId}\""
+            buildConfigField "String", "ADMOB_REWARDED_ID", "\"${prodAdmobRewardedId}\""
         }
     }
 

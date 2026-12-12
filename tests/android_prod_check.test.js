@@ -55,6 +55,8 @@ test('app/build.gradle externalizes AdMob IDs and blocks release builds with Tes
     assert.ok(appGradle.includes('manifestPlaceholders = [admobAppId:'), 'Expected admobAppId manifestPlaceholder');
     assert.ok(appGradle.includes('ADMOB_BANNER_ID'), 'Expected ADMOB_BANNER_ID BuildConfig field');
     assert.ok(appGradle.includes('ADMOB_INTERSTITIAL_ID'), 'Expected ADMOB_INTERSTITIAL_ID BuildConfig field');
+    assert.ok(appGradle.includes('ADMOB_APP_OPEN_ID'), 'Expected ADMOB_APP_OPEN_ID BuildConfig field');
+    assert.ok(appGradle.includes('ADMOB_REWARDED_ID'), 'Expected ADMOB_REWARDED_ID BuildConfig field');
     assert.ok(appGradle.includes('gradle.taskGraph.whenReady'), 'Expected release AdMob guard in taskGraph');
     assert.ok(appGradle.includes('Release build blocked'), 'Expected explicit GradleException for missing prod AdMob IDs');
 });
@@ -105,6 +107,15 @@ test('LauncherActivity.java uses WebViewAssetLoader, hardens WebSettings, uses B
         'Fragile WebView LAYER_TYPE_SOFTWARE screenshot hack should be removed');
     assert.ok(launcher.includes('public void showInterstitial()') && launcher.includes('public void shareImageBase64(String base64DataUrl, String caption)'),
         'JS bridge methods must remain intact');
+    assert.ok(launcher.includes('public void setBannerVisible(boolean visible)')
+        && launcher.includes('public void showRewardedAdFree()')
+        && launcher.includes('public void notifyOnboardingDone()'),
+        'v2.4 AdMob monetization bridge methods missing');
+    assert.ok(launcher.includes('AppOpenAd') && launcher.includes('RewardedAd') && launcher.includes('"collapsible"'),
+        'Expected AppOpenAd, RewardedAd, and collapsible banner integration');
+    assert.ok(manifest.includes('@style/Theme.TarifTol'), 'AndroidManifest should use light Theme.TarifTol');
+    const stylesXmlPath = path.join(ROOT, 'app', 'src', 'main', 'res', 'values', 'styles.xml');
+    assert.ok(fs.existsSync(stylesXmlPath), 'Missing app/src/main/res/values/styles.xml');
 });
 
 test('index.html guards Service Worker registration against WebViewAssetLoader host', () => {
