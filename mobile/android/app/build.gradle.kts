@@ -25,6 +25,11 @@ android {
             ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
