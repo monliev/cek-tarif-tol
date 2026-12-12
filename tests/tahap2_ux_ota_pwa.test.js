@@ -124,9 +124,9 @@ function createMockEnvironment(options = {}) {
 }
 
 // --- 1. PWA SERVICE WORKER ---
-test('sw.js uses tariftol-v3, caches current assets (no tariffs.js), and cleans old caches', () => {
+test('sw.js uses tariftol-v4, caches current assets (no tariffs.js), and cleans old caches', () => {
     const sw = fs.readFileSync(SW_PATH, 'utf8');
-    assert.ok(sw.includes("const CACHE_NAME = 'tariftol-v3'"), 'Expected tariftol-v3 cache name');
+    assert.ok(sw.includes("const CACHE_NAME = 'tariftol-v4'"), 'Expected tariftol-v4 cache name');
     assert.ok(sw.includes("'./toll_graph.js'"), 'Expected ./toll_graph.js in ASSETS');
     assert.ok(sw.includes("'./data/tariff_data.js'"), 'Expected ./data/tariff_data.js in ASSETS');
     assert.ok(sw.includes("'./privacy.html'"), 'Expected ./privacy.html in ASSETS');

@@ -65,22 +65,26 @@ function formatIDR(num) {
 
 function sharedSeoCss() {
     return `
-        .seo-card { background: rgba(255, 255, 255, 0.96); border-radius: 24px; padding: 26px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); color: #1e293b; }
-        .seo-breadcrumb { font-size: 12px; color: #64748b; margin-bottom: 12px; }
-        .seo-breadcrumb a { color: #4F46E5; text-decoration: none; font-weight: 600; }
-        .seo-title { font-size: 22px; font-weight: 800; color: #1e1b4b; margin-bottom: 8px; line-height: 1.3; }
-        .seo-lead { font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 18px; }
-        .seo-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px; }
-        .seo-table th, .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
-        .seo-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; background: #f8fafc; }
-        .seo-table td.num { text-align: right; font-weight: 700; color: #1e293b; white-space: nowrap; }
-        .seo-cta { display: block; text-align: center; background: linear-gradient(135deg, #4F46E5 0%, #4338ca 100%); color: #ffffff !important; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 18px; border-radius: 14px; margin: 18px 0; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3); }
-        .seo-section-title { font-size: 15px; font-weight: 700; color: #1e1b4b; margin: 20px 0 10px; }
+        .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #000000; }
+        .seo-card { background: #F2F2F7; border-radius: 28px; padding: 22px 18px; color: #000000; }
+        .seo-breadcrumb { font-size: 12px; color: #5A5A60; margin-bottom: 12px; font-weight: 600; }
+        .seo-breadcrumb a { color: #B8420E; text-decoration: none; font-weight: 800; }
+        .seo-title { font-size: 22px; font-weight: 900; color: #000000; margin-bottom: 8px; line-height: 1.25; letter-spacing: -0.02em; }
+        .seo-lead { font-size: 14px; color: #111111; line-height: 1.55; margin-bottom: 16px; font-weight: 600; }
+        .seo-table-wrap { background: #FFFFFF; border-radius: 20px; padding: 8px 14px; margin: 14px 0 18px; overflow-x: auto; }
+        .seo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .seo-table th, .seo-table td { border-bottom: 1px solid #E5E5EA; padding: 10px 6px; text-align: left; }
+        .seo-table tr:last-child td { border-bottom: none; }
+        .seo-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #5A5A60; font-weight: 800; }
+        .seo-table td.num { text-align: right; font-weight: 900; color: #000000; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #C84B14; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 15px; padding: 12px 18px; border-radius: 9999px; margin: 16px 0 10px; box-shadow: 0 12px 24px -8px rgba(243, 127, 70, 0.28); }
+        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #111111; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 9999px; margin-bottom: 14px; }
+        .seo-section-title { font-size: 16px; font-weight: 900; color: #000000; margin: 20px 0 10px; letter-spacing: -0.01em; }
         .seo-related { display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .seo-related a { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; color: #1e293b; font-size: 13px; font-weight: 600; }
-        .seo-related a:hover { border-color: #4F46E5; background: #eef2ff; }
-        .seo-related span.price { color: #4F46E5; font-weight: 700; white-space: nowrap; margin-left: 8px; }
-        .seo-region-tag { display: inline-block; font-size: 11px; font-weight: 700; background: #eef2ff; color: #4F46E5; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 10px 14px; background: #FFFFFF; border-radius: 16px; text-decoration: none; color: #000000; font-size: 13px; font-weight: 700; }
+        .seo-related a:hover { background: #FFF3EC; }
+        .seo-related span.price { color: #B8420E; font-weight: 900; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
+        .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #FFFFFF; color: #B8420E; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
     `;
 }
 
@@ -92,8 +96,8 @@ function renderRoutePage(route, result, allComputed, metadata) {
     const calcLink = `../index.html?origin=${encodeURIComponent(route.origin)}&destination=${encodeURIComponent(route.destination)}`;
     const calcPPLink = `${calcLink}&trip=pp`;
 
-    const pageTitle = `Tarif Tol ${route.title} ${metadata.lastUpdated.slice(0, 4)} - Golongan I s.d. V | TarifTol.id`;
-    const metaDesc = `Cek rincian tarif tol ${route.origin} ke ${route.destination} terbaru: Golongan I Rp ${gol1} (PP Rp ${gol1PP}), lengkap Gol II–V dan rincian per ruas.`;
+    const pageTitle = `Tarif Tol ${route.title} ${metadata.lastUpdated.slice(0, 4)} (Golongan I s.d. V) | TarifTol.id`;
+    const metaDesc = `Cek rincian tarif tol ${route.origin} ke ${route.destination} terbaru: Golongan I Rp ${gol1} (PP Rp ${gol1PP}), lengkap Gol II sampai V dan rincian per ruas.`;
 
     const related = allComputed
         .filter((x) => x.route.slug !== route.slug && x.route.region === route.region)
@@ -169,6 +173,9 @@ function renderRoutePage(route, result, allComputed, metadata) {
     <meta property="og:url" content="${escapeHtml(canonical)}">
     <link rel="stylesheet" href="../style.css">
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>${sharedSeoCss()}</style>
     <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
@@ -176,14 +183,21 @@ function renderRoutePage(route, result, allComputed, metadata) {
 <body>
     <div class="app-container">
         <header class="app-header">
-            <div class="logo-area" onclick="location.href='../index.html'" style="cursor: pointer;">
-                <h1>TarifTol<span class="dot">.</span>id</h1>
-            </div>
-            <p class="subtitle">Panduan Tarif Tol Rute Populer Indonesia</p>
+            <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>TarifTol<span class="dot">.</span>id</strong>
+                </span>
+            </a>
+            <span class="subtitle">Panduan Rute Populer</span>
         </header>
 
         <main class="seo-card">
-            <nav class="seo-breadcrumb">
+            <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Rute Populer</a> &rsaquo; ${escapeHtml(route.region)}
             </nav>
             <span class="seo-region-tag">${escapeHtml(route.region)}</span>
@@ -192,25 +206,27 @@ function renderRoutePage(route, result, allComputed, metadata) {
                 Estimasi total tarif tol dari gerbang <strong>${escapeHtml(route.origin)}</strong> ke <strong>${escapeHtml(route.destination)}</strong> untuk Golongan I adalah <strong>Rp ${gol1}</strong> sekali jalan (atau <strong>Rp ${gol1PP}</strong> pulang-pergi).
             </p>
 
-            <table class="seo-table">
-                <thead>
-                    <tr>
-                        <th>Golongan</th>
-                        <th style="text-align:right;">Sekali Jalan</th>
-                        <th style="text-align:right;">Pulang-Pergi (2×)</th>
-                    </tr>
-                </thead>
-                <tbody>${rowsHtml}
-                </tbody>
-            </table>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Golongan</th>
+                            <th style="text-align:right;">Sekali Jalan</th>
+                            <th style="text-align:right;">Pulang-Pergi (2×)</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}
+                    </tbody>
+                </table>
+            </div>
 
-            <div class="route-breakdown">
+            <div class="route-breakdown" style="background:#FFFFFF; margin-top: 0;">
                 <div class="breakdown-title">Rincian Per Ruas (${result.breakdown.length} ruas • Gol I)</div>
                 ${breakdownHtml}
             </div>
 
             <a class="seo-cta" href="${escapeHtml(calcLink)}">Buka Rute Ini di Kalkulator Interaktif</a>
-            <a class="share-btn" style="text-decoration:none; margin-top: 8px;" href="${escapeHtml(calcPPLink)}">Hitung Mode Pulang-Pergi (2×)</a>
+            <a class="seo-cta-secondary" href="${escapeHtml(calcPPLink)}">Hitung Mode Pulang-Pergi (2×)</a>
 
             <p class="data-version-note" style="margin-top: 14px;">
                 Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}
@@ -266,27 +282,37 @@ function renderDirectoryPage(allComputed, metadata) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Tarif Tol Rute Populer Indonesia | TarifTol.id</title>
-    <meta name="description" content="Kumpulan lengkap tarif tol rute populer di Trans Jawa, Jabodetabek, Jawa Barat, Sumatera, Bali, Sulawesi, dan Kalimantan (Golongan I–V).">
+    <meta name="description" content="Kumpulan lengkap tarif tol rute populer di Trans Jawa, Jabodetabek, Jawa Barat, Sumatera, Bali, Sulawesi, dan Kalimantan (Golongan I sampai V).">
     <link rel="canonical" href="${BASE_URL}/rute/">
     <link rel="stylesheet" href="../style.css">
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>${sharedSeoCss()}</style>
 </head>
 <body>
     <div class="app-container">
         <header class="app-header">
-            <div class="logo-area" onclick="location.href='../index.html'" style="cursor: pointer;">
-                <h1>TarifTol<span class="dot">.</span>id</h1>
-            </div>
-            <p class="subtitle">Direktori Tarif Tol Rute Populer Indonesia</p>
+            <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>TarifTol<span class="dot">.</span>id</strong>
+                </span>
+            </a>
+            <span class="subtitle">Direktori Rute</span>
         </header>
 
         <main class="seo-card">
-            <nav class="seo-breadcrumb">
+            <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; Rute Populer
             </nav>
             <h1 class="seo-title">Daftar Tarif Tol Rute Populer (${allComputed.length} Rute)</h1>
-            <p class="seo-lead">Pilih rute di bawah untuk melihat tarif lengkap Golongan I–V, estimasi pulang-pergi (PP), dan rincian biaya per ruas tol.</p>
+            <p class="seo-lead">Pilih rute di bawah untuk melihat tarif lengkap Golongan I sampai V, estimasi pulang-pergi (PP), dan rincian biaya per ruas tol.</p>
             <a class="seo-cta" href="../index.html">Buka Kalkulator Semua Gerbang</a>
             ${sectionsHtml}
             <p class="data-version-note" style="margin-top: 18px;">

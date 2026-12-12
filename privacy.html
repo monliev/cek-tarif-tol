@@ -11,37 +11,78 @@
             padding-bottom: 40px;
         }
 
+        .privacy-brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
         .privacy-content {
-            max-width: 800px;
+            max-width: 720px;
+            width: 100%;
             margin: 0 auto;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 16px;
-            margin-top: 20px;
+            padding: 24px 20px;
+            background: var(--surface-alt);
+            border-radius: 28px;
         }
 
-        /* H1 inside content is dark, Global H1 (Logo) stays white via style.css */
         .privacy-content h1 {
-            color: #1e1b4b;
-            margin-bottom: 20px;
+            color: var(--text-main);
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
         }
 
-        h2 {
-            color: #4F46E5;
-            margin-top: 20px;
-            font-size: 1.2rem;
+        .privacy-updated {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
         }
 
-        p,
-        li {
+        .privacy-content h2 {
+            color: var(--primary-dark);
+            margin-top: 22px;
+            margin-bottom: 8px;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .privacy-content p,
+        .privacy-content li {
             line-height: 1.6;
-            color: #334155;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-ink);
             margin-bottom: 10px;
         }
 
-        ul {
+        .privacy-content a {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .privacy-content ul {
             margin-left: 20px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+        }
+
+        .privacy-back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            margin-top: 12px;
+            background: var(--primary-color);
+            color: #FFFFFF !important;
+            padding: 10px 22px;
+            text-decoration: none;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 800;
         }
     </style>
 </head>
@@ -49,14 +90,21 @@
 <body>
     <div class="app-container">
         <header class="app-header">
-            <div class="logo-area" onclick="location.href='index.html'" style="cursor: pointer;">
-                <h1>TarifTol<span class="dot">.</span>id</h1>
-            </div>
+            <a href="index.html" class="privacy-brand-link" aria-label="Kembali ke beranda TarifTol.id">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>TarifTol<span class="dot">.</span>id</strong>
+                </span>
+            </a>
         </header>
 
         <main class="privacy-content">
             <h1>Kebijakan Privasi</h1>
-            <p>Terakhir diperbarui: 12 Desember 2026</p>
+            <p class="privacy-updated">Terakhir diperbarui: 12 Desember 2026</p>
 
             <p>Aplikasi <strong>TarifTol.id</strong> ("kami") berkomitmen untuk melindungi privasi Anda. Kebijakan ini
                 menjelaskan bagaimana kami mengelola informasi saat Anda menggunakan aplikasi kami.</p>
@@ -71,7 +119,7 @@
                 mengukur performa iklan yang relevan bagi Anda.</p>
             <ul>
                 <li>Google menggunakan pengenal iklan untuk menayangkan iklan berdasarkan kunjungan Anda ke aplikasi ini
-                    atau situs/aplikasi lain.</li>
+                    atau situs atau aplikasi lain.</li>
                 <li>Anda dapat memilih keluar dari iklan yang dipersonalisasi melalui pengaturan privasi perangkat Android
                     atau dengan mengunjungi <a href="https://www.google.com/settings/ads" target="_blank"
                         rel="noopener noreferrer">Pengaturan Iklan Google</a>.</li>
@@ -82,11 +130,12 @@
             <ul>
                 <li><strong>Internet</strong>: Diperlukan untuk memuat iklan (AdMob) dan memeriksa pembaruan data tarif
                     terbaru (OTA). Aplikasi tetap dapat menghitung tarif secara offline.</li>
-                <li><strong>Berbagi Gambar (Share Cache Internal)</strong>: Hasil screenshot tarif disimpan sementara di
+                <li><strong>Berbagi Gambar (Share Cache Internal)</strong>: Kartu tarif yang dibagikan disimpan sementara di
                     cache internal aplikasi melalui Android <code>FileProvider</code> sebelum dibagikan, tanpa meminta izin
                     akses penyimpanan eksternal.</li>
-                <li><strong>Penyimpanan Preferensi Lokal</strong>: Riwayat pencarian terakhir dan status banner disimpan
-                    hanya di perangkat Anda (<code>localStorage</code>) dan tidak dikirim ke server kami.</li>
+                <li><strong>Penyimpanan Preferensi Lokal</strong>: Riwayat pencarian terakhir, golongan kendaraan default, mode
+                    perjalanan, status panduan awal, dan status banner disimpan hanya di perangkat Anda
+                    (<code>localStorage</code>) dan tidak dikirim ke server kami.</li>
             </ul>
 
             <h2>4. Penyangkalan (Disclaimer)</h2>
@@ -101,10 +150,7 @@
                 hubungi kami di:</p>
             <p>Email: <a href="mailto:monliev@icloud.com">monliev@icloud.com</a></p>
 
-            <br>
-            <a href="index.html"
-                style="display: inline-block; background: #4F46E5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px;">&larr;
-                Kembali ke Aplikasi</a>
+            <a href="index.html" class="privacy-back-btn">&larr; Kembali ke Aplikasi</a>
         </main>
     </div>
 </body>

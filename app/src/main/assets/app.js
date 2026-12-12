@@ -6,17 +6,91 @@ const MAX_RECENT_ROUTES = 5;
 const OTA_CACHE_KEY = 'tariftol_network_cache_v2';
 const OTA_LAST_CHECK_KEY = 'tariftol_ota_last_check_v2';
 const DISMISSED_BANNER_KEY = 'tariftol_dismissed_banner_v1';
+const ONBOARDING_DONE_KEY = 'tariftol_onboarding_done_v1';
+const DEFAULT_CLASS_KEY = 'tariftol_default_class_v1';
+const DEFAULT_TRIP_KEY = 'tariftol_default_trip_v1';
 const OTA_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const DEFAULT_REMOTE_URL = 'https://monliev.github.io/cek-tarif-tol/data/toll_network.json';
+
+const VEHICLE_CLASSES = {
+    'Gol I': {
+        key: 'Gol I',
+        badge: 'Golongan I',
+        shortLabel: 'Gol I',
+        desc: 'Sedan, Jip, Pick Up, Minibus, Bus',
+        tileId: 'tile-btn-gol-1',
+        onboardId: 'onboard-class-1'
+    },
+    'Gol II': {
+        key: 'Gol II',
+        badge: 'Golongan II',
+        shortLabel: 'Gol II',
+        desc: 'Truk dengan 2 gandar',
+        tileId: 'tile-btn-gol-2',
+        onboardId: 'onboard-class-2'
+    },
+    'Gol III': {
+        key: 'Gol III',
+        badge: 'Golongan III',
+        shortLabel: 'Gol III',
+        desc: 'Truk dengan 3 gandar',
+        tileId: 'tile-btn-gol-3',
+        onboardId: 'onboard-class-3'
+    },
+    'Gol IV': {
+        key: 'Gol IV',
+        badge: 'Golongan IV',
+        shortLabel: 'Gol IV',
+        desc: 'Truk dengan 4 gandar',
+        tileId: 'tile-btn-gol-4',
+        onboardId: 'onboard-class-4'
+    },
+    'Gol V': {
+        key: 'Gol V',
+        badge: 'Golongan V',
+        shortLabel: 'Gol V',
+        desc: 'Truk dengan 5 gandar atau lebih',
+        tileId: 'tile-btn-gol-5',
+        onboardId: 'onboard-class-5'
+    }
+};
+
+const VEHICLE_CLASS_ORDER = ['Gol I', 'Gol II', 'Gol III', 'Gol IV', 'Gol V'];
+
+const QUICK_ROUTES = [
+    { origin: 'Jakarta IC', destination: 'Pasteur', label: 'Jakarta ke Bandung' },
+    { origin: 'Jakarta IC', destination: 'Semarang/Kalikangkung', label: 'Jakarta ke Semarang' },
+    { origin: 'Jakarta IC', destination: 'Warugunung', label: 'Jakarta ke Surabaya' },
+    { origin: 'Bakauheni Selatan', destination: 'Palembang', label: 'Bakauheni ke Palembang' }
+];
+
+const REGION_CHIPS = [
+    { key: 'ALL', id: 'region-chip-all' },
+    { key: 'Trans Jawa', id: 'region-chip-trans-jawa' },
+    { key: 'Jabodetabek', id: 'region-chip-jabodetabek' },
+    { key: 'Sumatera', id: 'region-chip-sumatera' },
+    { key: 'Lainnya', id: 'region-chip-lainnya' }
+];
 
 let graph = null;
 let publicGates = [];
 
 // UI Elements
+const splashScreenEl = document.getElementById('splash-screen');
+const onboardingModalEl = document.getElementById('onboarding-modal');
+const onboardingStep1El = document.getElementById('onboarding-step-1');
+const onboardingStep2El = document.getElementById('onboarding-step-2');
+const onboardDot1El = document.getElementById('onboard-dot-1');
+const onboardDot2El = document.getElementById('onboard-dot-2');
+const onboardTripOnewayBtn = document.getElementById('onboard-trip-oneway');
+const onboardTripRoundtripBtn = document.getElementById('onboard-trip-roundtrip');
+const headerClassBtn = document.getElementById('header-class-btn');
+
 const labelAsal = document.getElementById('label-asal');
 const labelTujuan = document.getElementById('label-tujuan');
 const resultArea = document.getElementById('result-area');
 const emptyState = document.getElementById('empty-state');
+const quickRoutesListEl = document.getElementById('quick-routes-list');
 const routeBreakdownEl = document.getElementById('route-breakdown');
 const dataVersionNoteEl = document.getElementById('data-version-note');
 const otaRefreshBtn = document.getElementById('ota-refresh-btn');
@@ -26,11 +100,17 @@ const discountEstimateEl = document.getElementById('discount-estimate');
 const tripOnewayBtn = document.getElementById('trip-oneway-btn');
 const tripRoundtripBtn = document.getElementById('trip-roundtrip-btn');
 const resultRoutePillEl = document.getElementById('result-route-pill');
+const heroGolonganBadgeEl = document.getElementById('hero-golongan-badge');
+const heroVehicleDescEl = document.getElementById('hero-vehicle-desc');
+const priceGol1El = document.getElementById('price-gol-1');
+const heroPriceAltEl = document.getElementById('hero-price-alt');
+const tilePriceGol1El = document.getElementById('tile-price-gol-1');
 
 // Modal Elements
 const searchModal = document.getElementById('search-modal');
 const modalTitle = document.getElementById('modal-title');
 const searchInput = document.getElementById('gate-search-input');
+const searchClearBtn = document.getElementById('gate-search-clear');
 const gateList = document.getElementById('gate-list');
 
 // State
@@ -38,8 +118,14 @@ let selectedOrigin = '';
 let selectedDestination = '';
 let currentMode = ''; // 'origin' or 'destination'
 let tripMode = 'oneway'; // 'oneway' | 'roundtrip'
+let selectedVehicleClass = 'Gol I';
+let activeRegionFilter = 'ALL';
 let lastResult = null;
 let otaSourceLabel = '';
+let onboardingStep = 1;
+let onboardingReopened = false;
+let onboardingDraftClass = 'Gol I';
+let onboardingDraftTrip = 'oneway';
 
 // Interstitial Counter
 let calcCount = 0;
@@ -77,6 +163,16 @@ function safeRemoveStorage(key) {
     }
 }
 
+function prefersReducedMotion() {
+    try {
+        return typeof window !== 'undefined'
+            && typeof window.matchMedia === 'function'
+            && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {
+        return false;
+    }
+}
+
 // --- VERSION COMPARISON HELPERS ---
 function compareVersionStrings(a, b) {
     const pa = String(a || '0').split('.').map((n) => parseInt(n, 10) || 0);
@@ -101,7 +197,7 @@ function isNewerMetadata(candidate, current) {
     return compareVersionStrings(candidate.version, current && current.version) > 0;
 }
 
-// --- CUSTOM ALERT LOGIC ---
+// --- CUSTOM ALERT & DIALOG HELPERS ---
 window.alert = function (message) {
     const modal = document.getElementById('alert-modal');
     const body = document.getElementById('alert-message');
@@ -128,6 +224,16 @@ window.handleAndroidBack = function () {
         closeSearchModal();
         return true;
     }
+    if (onboardingModalEl && onboardingModalEl.classList && !onboardingModalEl.classList.contains('hidden')) {
+        if (onboardingStep === 2) {
+            showOnboardingStep(1);
+            return true;
+        }
+        if (onboardingReopened) {
+            closeOnboardingOverlay();
+            return true;
+        }
+    }
     return false;
 };
 
@@ -135,6 +241,169 @@ window.onerror = function (message) {
     console.error(message);
     return false;
 };
+
+// --- SPLASH SCREEN ---
+function dismissSplashScreen() {
+    if (!splashScreenEl || !splashScreenEl.classList) return;
+    if (prefersReducedMotion()) {
+        splashScreenEl.classList.add('hidden');
+        return;
+    }
+    setTimeout(() => {
+        splashScreenEl.classList.add('splash-leaving');
+        setTimeout(() => {
+            splashScreenEl.classList.add('hidden');
+        }, 260);
+    }, 320);
+}
+
+// --- ONBOARDING (FIRST-RUN ONLY, SKIPPABLE) ---
+function showOnboardingStep(step) {
+    onboardingStep = step === 2 ? 2 : 1;
+    if (onboardingStep1El) {
+        if (onboardingStep === 1) onboardingStep1El.classList.remove('hidden');
+        else onboardingStep1El.classList.add('hidden');
+    }
+    if (onboardingStep2El) {
+        if (onboardingStep === 2) onboardingStep2El.classList.remove('hidden');
+        else onboardingStep2El.classList.add('hidden');
+    }
+    if (onboardDot1El) {
+        if (onboardingStep === 1) onboardDot1El.classList.add('active');
+        else onboardDot1El.classList.remove('active');
+    }
+    if (onboardDot2El) {
+        if (onboardingStep === 2) onboardDot2El.classList.add('active');
+        else onboardDot2El.classList.remove('active');
+    }
+}
+
+function syncOnboardingDraftUI() {
+    VEHICLE_CLASS_ORDER.forEach((cls) => {
+        const meta = VEHICLE_CLASSES[cls];
+        const btn = document.getElementById(meta.onboardId);
+        if (!btn || !btn.classList) return;
+        if (cls === onboardingDraftClass) btn.classList.add('active');
+        else btn.classList.remove('active');
+    });
+
+    if (onboardTripOnewayBtn) {
+        if (onboardingDraftTrip === 'oneway') onboardTripOnewayBtn.classList.add('active');
+        else onboardTripOnewayBtn.classList.remove('active');
+    }
+    if (onboardTripRoundtripBtn) {
+        if (onboardingDraftTrip === 'roundtrip') onboardTripRoundtripBtn.classList.add('active');
+        else onboardTripRoundtripBtn.classList.remove('active');
+    }
+}
+
+function openOnboardingOverlay(reopened = false, initialStep = 1) {
+    onboardingReopened = Boolean(reopened);
+    onboardingDraftClass = selectedVehicleClass;
+    onboardingDraftTrip = tripMode;
+    syncOnboardingDraftUI();
+    showOnboardingStep(initialStep);
+    if (onboardingModalEl && onboardingModalEl.classList) {
+        onboardingModalEl.classList.remove('hidden');
+    }
+}
+
+function closeOnboardingOverlay() {
+    onboardingReopened = false;
+    if (onboardingModalEl && onboardingModalEl.classList) {
+        onboardingModalEl.classList.add('hidden');
+    }
+}
+
+function initOnboarding(hasDeepLink) {
+    if (hasDeepLink) {
+        closeOnboardingOverlay();
+        return;
+    }
+    const done = safeGetStorage(ONBOARDING_DONE_KEY) === '1';
+    if (done) {
+        closeOnboardingOverlay();
+        return;
+    }
+    openOnboardingOverlay(false, 1);
+}
+
+function nextOnboardingStep() {
+    showOnboardingStep(2);
+}
+
+function prevOnboardingStep() {
+    showOnboardingStep(1);
+}
+
+function selectOnboardingClass(cls) {
+    if (!VEHICLE_CLASSES[cls]) return;
+    onboardingDraftClass = cls;
+    syncOnboardingDraftUI();
+}
+
+function selectOnboardingTrip(mode) {
+    onboardingDraftTrip = mode === 'roundtrip' ? 'roundtrip' : 'oneway';
+    syncOnboardingDraftUI();
+}
+
+function skipOnboarding() {
+    safeSetStorage(ONBOARDING_DONE_KEY, '1');
+    closeOnboardingOverlay();
+}
+
+function completeOnboarding() {
+    safeSetStorage(ONBOARDING_DONE_KEY, '1');
+    safeSetStorage(DEFAULT_CLASS_KEY, onboardingDraftClass);
+    safeSetStorage(DEFAULT_TRIP_KEY, onboardingDraftTrip);
+    setSelectedVehicleClass(onboardingDraftClass, true);
+    setTripMode(onboardingDraftTrip, true);
+    closeOnboardingOverlay();
+}
+
+function reopenOnboarding() {
+    openOnboardingOverlay(true, 1);
+}
+
+// --- VEHICLE CLASS SELECTION ---
+function setSelectedVehicleClass(cls, persist = true) {
+    selectedVehicleClass = VEHICLE_CLASSES[cls] ? cls : 'Gol I';
+    if (persist) {
+        safeSetStorage(DEFAULT_CLASS_KEY, selectedVehicleClass);
+    }
+
+    const meta = VEHICLE_CLASSES[selectedVehicleClass];
+    if (headerClassBtn) {
+        headerClassBtn.textContent = meta.shortLabel;
+    }
+    if (heroGolonganBadgeEl) {
+        heroGolonganBadgeEl.textContent = meta.badge;
+    }
+    if (heroVehicleDescEl) {
+        heroVehicleDescEl.textContent = meta.desc;
+    }
+
+    VEHICLE_CLASS_ORDER.forEach((key) => {
+        const tileBtn = document.getElementById(VEHICLE_CLASSES[key].tileId);
+        if (!tileBtn || !tileBtn.classList) return;
+        if (key === selectedVehicleClass) tileBtn.classList.add('hidden');
+        else tileBtn.classList.remove('hidden');
+    });
+
+    if (lastResult) {
+        updatePriceUI(lastResult.totalRates);
+        renderDiscountEstimate(lastResult.totalRates);
+        renderBreakdown(lastResult.breakdown);
+    }
+    renderQuickRoutes();
+    renderRecentRoutes();
+}
+
+function cycleVehicleClass() {
+    const idx = VEHICLE_CLASS_ORDER.indexOf(selectedVehicleClass);
+    const nextIdx = (idx + 1) % VEHICLE_CLASS_ORDER.length;
+    setSelectedVehicleClass(VEHICLE_CLASS_ORDER[nextIdx], true);
+}
 
 // --- INITIALIZATION ---
 function init() {
@@ -166,14 +435,59 @@ function init() {
         }
 
         publicGates = graph.getPublicGates();
+
+        const savedClass = safeGetStorage(DEFAULT_CLASS_KEY);
+        if (savedClass && VEHICLE_CLASSES[savedClass]) {
+            selectedVehicleClass = savedClass;
+        }
+        const savedTrip = safeGetStorage(DEFAULT_TRIP_KEY);
+        if (savedTrip === 'roundtrip' || savedTrip === 'oneway') {
+            tripMode = savedTrip;
+        }
+
+        setSelectedVehicleClass(selectedVehicleClass, false);
+        setTripMode(tripMode, false);
         updateVersionNote();
         renderSeasonalBanner();
+        renderQuickRoutes();
         renderRecentRoutes();
-        applyInitialQueryParams();
+
+        const hasDeepLink = applyInitialQueryParams();
+        initOnboarding(hasDeepLink);
         checkRemoteUpdate(false);
+        bindGlobalInteractions();
+        dismissSplashScreen();
     } catch (err) {
         console.error('Initialization Error:', err);
+        dismissSplashScreen();
         alert('Gagal memuat aplikasi: ' + err.message);
+    }
+}
+
+function bindGlobalInteractions() {
+    if (typeof document.addEventListener !== 'function') return;
+
+    document.addEventListener('keydown', (e) => {
+        if (e && e.key === 'Escape') {
+            window.handleAndroidBack();
+        }
+    });
+
+    if (searchModal && typeof searchModal.addEventListener === 'function') {
+        searchModal.addEventListener('click', (e) => {
+            if (e && e.target === searchModal) {
+                closeSearchModal();
+            }
+        });
+    }
+
+    const alertModal = document.getElementById('alert-modal');
+    if (alertModal && typeof alertModal.addEventListener === 'function') {
+        alertModal.addEventListener('click', (e) => {
+            if (e && e.target === alertModal) {
+                window.closeAlert();
+            }
+        });
     }
 }
 
@@ -249,6 +563,9 @@ function renderSeasonalBanner(todayIso) {
     closeBtn.type = 'button';
     closeBtn.className = 'seasonal-close-btn';
     closeBtn.textContent = '✕';
+    if (typeof closeBtn.setAttribute === 'function') {
+        closeBtn.setAttribute('aria-label', 'Tutup pengumuman musiman');
+    }
     closeBtn.onclick = () => dismissSeasonalBanner(banner.id);
     top.appendChild(closeBtn);
     seasonalBannerEl.appendChild(top);
@@ -291,9 +608,10 @@ function renderDiscountEstimate(rates, todayIso) {
         return;
     }
 
-    const baseGol1 = rates['Gol I'] * getTripMultiplier();
-    const discounted = Math.round(baseGol1 * (100 - pct) / 100);
-    discountEstimateEl.textContent = `Estimasi jika diskon ${pct}% (Gol I): Rp ${formatIDR(discounted)}`;
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+    const baseRate = rates[clsKey] * getTripMultiplier();
+    const discounted = Math.round(baseRate * (100 - pct) / 100);
+    discountEstimateEl.textContent = `Estimasi jika diskon ${pct}% (${clsKey}): Rp ${formatIDR(discounted)}`;
     discountEstimateEl.classList.remove('hidden');
 }
 
@@ -302,8 +620,11 @@ function getTripMultiplier() {
     return tripMode === 'roundtrip' ? 2 : 1;
 }
 
-function setTripMode(mode) {
+function setTripMode(mode, persist = false) {
     tripMode = mode === 'roundtrip' ? 'roundtrip' : 'oneway';
+    if (persist) {
+        safeSetStorage(DEFAULT_TRIP_KEY, tripMode);
+    }
 
     if (tripOnewayBtn) {
         if (tripMode === 'oneway') tripOnewayBtn.classList.add('active');
@@ -324,7 +645,7 @@ function setTripMode(mode) {
 // --- URL QUERY PRE-FILL ---
 function applyInitialQueryParams() {
     if (typeof location === 'undefined' || !location || !location.search || typeof URLSearchParams !== 'function') {
-        return;
+        return false;
     }
     try {
         const params = new URLSearchParams(location.search);
@@ -335,20 +656,65 @@ function applyInitialQueryParams() {
 
         const origin = params.get('origin');
         const destination = params.get('destination');
-        if (!origin || !destination || !graph) return;
+        if (!origin || !destination || !graph) return false;
 
         const originMeta = graph.gateMeta.get(origin);
         const destMeta = graph.gateMeta.get(destination);
-        if (!originMeta || originMeta.hidden || !destMeta || destMeta.hidden) return;
+        if (!originMeta || originMeta.hidden || !destMeta || destMeta.hidden) return false;
 
         selectedOrigin = origin;
         selectedDestination = destination;
         updateTriggerLabel(labelAsal, origin, 'Pilih Gerbang Asal...');
         updateTriggerLabel(labelTujuan, destination, 'Pilih Gerbang Tujuan...');
         calculateAndShowRate({ silent: true });
+        return true;
     } catch (e) {
-        // Ignore malformed query strings
+        return false;
     }
+}
+
+// --- QUICK POPULAR ROUTES (LIVE GRAPH COMPUTED) ---
+function renderQuickRoutes() {
+    if (!quickRoutesListEl || !graph) return;
+    quickRoutesListEl.innerHTML = '';
+
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+
+    QUICK_ROUTES.forEach((item) => {
+        const res = graph.getShortestPath(item.origin, item.destination);
+        if (!res || res.error || !res.totalRates) return;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quick-route-chip';
+        btn.onclick = () => applyQuickRoute(item.origin, item.destination);
+
+        const left = document.createElement('span');
+        const nameEl = document.createElement('span');
+        nameEl.className = 'quick-route-name';
+        nameEl.textContent = item.label;
+        const subEl = document.createElement('span');
+        subEl.className = 'quick-route-sub';
+        subEl.textContent = `${item.origin} → ${item.destination}`;
+        left.appendChild(nameEl);
+        left.appendChild(subEl);
+
+        const priceEl = document.createElement('span');
+        priceEl.className = 'quick-route-price';
+        priceEl.textContent = `Rp ${formatIDR(res.totalRates[clsKey])}`;
+
+        btn.appendChild(left);
+        btn.appendChild(priceEl);
+        quickRoutesListEl.appendChild(btn);
+    });
+}
+
+function applyQuickRoute(origin, destination) {
+    selectedOrigin = origin;
+    selectedDestination = destination;
+    updateTriggerLabel(labelAsal, selectedOrigin, 'Pilih Gerbang Asal...');
+    updateTriggerLabel(labelTujuan, selectedDestination, 'Pilih Gerbang Tujuan...');
+    calculateAndShowRate();
 }
 
 // --- REMOTE OTA UPDATE ---
@@ -394,6 +760,7 @@ async function checkRemoteUpdate(force = false) {
             safeSetStorage(OTA_CACHE_KEY, JSON.stringify(remoteData));
             updateVersionNote();
             renderSeasonalBanner();
+            renderQuickRoutes();
             renderRecentRoutes();
 
             if (selectedOrigin && selectedDestination) {
@@ -414,7 +781,7 @@ async function checkRemoteUpdate(force = false) {
     } catch (err) {
         if (force) {
             updateVersionNote(' (Versi lokal)');
-            alert('Data tarif sudah versi lokal terbaru (offline/gagal cek server).');
+            alert('Data tarif sudah versi lokal terbaru (offline atau gagal cek server).');
         }
         return { status: 'error', message: err.message };
     } finally {
@@ -432,7 +799,7 @@ function updateTriggerLabel(el, value, placeholder) {
     if (value) {
         el.textContent = value;
         el.style.color = 'var(--text-main)';
-        el.style.fontWeight = '600';
+        el.style.fontWeight = '800';
     } else {
         el.textContent = placeholder;
         el.style.color = '';
@@ -474,11 +841,17 @@ function loadRecentRoutes() {
     }
 }
 
-function saveRecentRoute(origin, destination, gol1) {
+function saveRecentRoute(origin, destination, rates) {
     const existing = loadRecentRoutes().filter(
         (item) => !(item.origin === origin && item.destination === destination)
     );
-    existing.unshift({ origin, destination, gol1 });
+    const entry = {
+        origin,
+        destination,
+        gol1: rates['Gol I'],
+        rates
+    };
+    existing.unshift(entry);
     const trimmed = existing.slice(0, MAX_RECENT_ROUTES);
     safeSetStorage(RECENT_STORAGE_KEY, JSON.stringify(trimmed));
     renderRecentRoutes();
@@ -526,6 +899,8 @@ function renderRecentRoutes() {
     const list = document.createElement('div');
     list.className = 'recent-list';
 
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+
     recent.forEach((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -537,9 +912,10 @@ function renderRecentRoutes() {
         routeEl.textContent = `${item.origin} → ${item.destination}`;
         btn.appendChild(routeEl);
 
+        const displayVal = (item.rates && item.rates[clsKey]) ? item.rates[clsKey] : item.gol1;
         const priceEl = document.createElement('span');
         priceEl.className = 'recent-chip-price';
-        priceEl.textContent = `Rp ${formatIDR(item.gol1)}`;
+        priceEl.textContent = `Rp ${formatIDR(displayVal)}`;
         btn.appendChild(priceEl);
 
         list.appendChild(btn);
@@ -549,14 +925,62 @@ function renderRecentRoutes() {
     recentRoutesEl.classList.remove('hidden');
 }
 
-// --- MODAL & SEARCH LOGIC ---
+// --- MODAL, REGION CHIPS & SEARCH LOGIC ---
+function matchesRegionFilter(gate, region) {
+    if (!region || region === 'ALL') return true;
+    const reg = gate.region || '';
+    if (region === 'Trans Jawa') {
+        return reg === 'Trans Jawa'
+            || reg === 'Jawa Barat'
+            || reg === 'Jawa Tengah'
+            || reg === 'Jawa Tengah / DIY'
+            || reg === 'Jawa Timur'
+            || reg === 'Banten';
+    }
+    if (region === 'Jabodetabek') {
+        return reg === 'Jabodetabek';
+    }
+    if (region === 'Sumatera') {
+        return reg === 'Trans Sumatera';
+    }
+    if (region === 'Lainnya') {
+        return reg === 'Bali' || reg === 'Sulawesi' || reg === 'Kalimantan';
+    }
+    return true;
+}
+
+function setRegionFilter(region) {
+    activeRegionFilter = region || 'ALL';
+    REGION_CHIPS.forEach((chip) => {
+        const el = document.getElementById(chip.id);
+        if (!el || !el.classList) return;
+        if (chip.key === activeRegionFilter) el.classList.add('active');
+        else el.classList.remove('active');
+    });
+    renderGateList(searchInput ? searchInput.value : '');
+}
+
+function clearGateSearch() {
+    if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+    }
+    if (searchClearBtn && searchClearBtn.classList) {
+        searchClearBtn.classList.add('hidden');
+    }
+    renderGateList('');
+}
+
 function openSearchModal(mode) {
     currentMode = mode;
     modalTitle.textContent = mode === 'origin' ? 'Pilih Gerbang Asal' : 'Pilih Gerbang Tujuan';
-    searchInput.value = '';
-    renderGateList();
+    if (searchInput) searchInput.value = '';
+    if (searchClearBtn && searchClearBtn.classList) {
+        searchClearBtn.classList.add('hidden');
+    }
+    setRegionFilter('ALL');
     searchModal.classList.remove('hidden');
-    searchInput.focus();
+    if (searchInput) searchInput.focus();
 }
 
 function closeSearchModal() {
@@ -567,14 +991,19 @@ function renderGateList(filterText = '') {
     gateList.innerHTML = '';
     const query = filterText.trim().toLowerCase();
 
-    const filtered = query
-        ? publicGates.filter((gate) => {
-            if (gate.name.toLowerCase().includes(query)) return true;
-            if (gate.alias && gate.alias.toLowerCase().includes(query)) return true;
-            if (gate.region && gate.region.toLowerCase().includes(query)) return true;
-            return gate.segments.some((seg) => seg.toLowerCase().includes(query));
-        })
-        : [...publicGates];
+    if (searchClearBtn && searchClearBtn.classList) {
+        if (query.length > 0) searchClearBtn.classList.remove('hidden');
+        else searchClearBtn.classList.add('hidden');
+    }
+
+    const filtered = publicGates.filter((gate) => {
+        if (!matchesRegionFilter(gate, activeRegionFilter)) return false;
+        if (!query) return true;
+        if (gate.name.toLowerCase().includes(query)) return true;
+        if (gate.alias && gate.alias.toLowerCase().includes(query)) return true;
+        if (gate.region && gate.region.toLowerCase().includes(query)) return true;
+        return gate.segments.some((seg) => seg.toLowerCase().includes(query));
+    });
 
     const otherGate = currentMode === 'origin' ? selectedDestination : selectedOrigin;
     const reachable = otherGate && graph && typeof graph.getReachableGates === 'function'
@@ -593,24 +1022,25 @@ function renderGateList(filterText = '') {
     if (filtered.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = 'Gerbang tidak ditemukan.';
+        empty.textContent = 'Gerbang tidak ditemukan. Coba ubah kata kunci atau pilih wilayah Semua.';
         gateList.appendChild(empty);
         return;
     }
 
     filtered.forEach((gate) => {
-        const div = document.createElement('div');
-        div.className = 'gate-item';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gate-item';
 
         if ((currentMode === 'origin' && gate.name === selectedOrigin) ||
             (currentMode === 'destination' && gate.name === selectedDestination)) {
-            div.classList.add('selected');
+            btn.classList.add('selected');
         }
 
-        const headerEl = document.createElement('div');
+        const headerEl = document.createElement('span');
         headerEl.className = 'gate-item-header';
 
-        const titleEl = document.createElement('div');
+        const titleEl = document.createElement('span');
         titleEl.className = 'gate-item-title';
         titleEl.textContent = gate.name;
         headerEl.appendChild(titleEl);
@@ -622,7 +1052,7 @@ function renderGateList(filterText = '') {
             headerEl.appendChild(badgeEl);
         }
 
-        div.appendChild(headerEl);
+        btn.appendChild(headerEl);
 
         const segText = gate.segments.join(', ');
         const metaParts = [];
@@ -632,14 +1062,14 @@ function renderGateList(filterText = '') {
         const metaText = metaParts.join(' • ');
 
         if (metaText) {
-            const metaEl = document.createElement('div');
+            const metaEl = document.createElement('span');
             metaEl.className = 'gate-item-meta';
             metaEl.textContent = metaText;
-            div.appendChild(metaEl);
+            btn.appendChild(metaEl);
         }
 
-        div.onclick = () => selectGate(gate.name);
-        gateList.appendChild(div);
+        btn.onclick = () => selectGate(gate.name);
+        gateList.appendChild(btn);
     });
 }
 
@@ -674,8 +1104,21 @@ function formatShareText() {
     const mult = getTripMultiplier();
     const r = lastResult.totalRates;
     const modeLabel = mult === 2 ? ' (Pulang-Pergi 2×)' : '';
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+
+    if (clsKey === 'Gol I') {
+        return [
+            `Tarif Tol ${selectedOrigin} → ${selectedDestination}${modeLabel}`,
+            `Gol I: Rp ${formatIDR(r['Gol I'] * mult)}`,
+            `Gol II/III: Rp ${formatIDR(r['Gol II'] * mult)}`,
+            `Gol IV/V: Rp ${formatIDR(r['Gol IV'] * mult)}`,
+            'Cek di TarifTol.id'
+        ].join('\n');
+    }
+
     return [
         `Tarif Tol ${selectedOrigin} → ${selectedDestination}${modeLabel}`,
+        `${clsKey} (Pilihan): Rp ${formatIDR(r[clsKey] * mult)}`,
         `Gol I: Rp ${formatIDR(r['Gol I'] * mult)}`,
         `Gol II/III: Rp ${formatIDR(r['Gol II'] * mult)}`,
         `Gol IV/V: Rp ${formatIDR(r['Gol IV'] * mult)}`,
@@ -713,6 +1156,10 @@ function renderShareCardDataUrl() {
 
     const mult = getTripMultiplier();
     const r = lastResult.totalRates;
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+    const clsMeta = VEHICLE_CLASSES[clsKey];
+    const otherKeys = VEHICLE_CLASS_ORDER.filter((k) => k !== clsKey);
+
     const rawBreakdown = Array.isArray(lastResult.breakdown) ? lastResult.breakdown : [];
     const maxRows = 10;
     const rows = rawBreakdown.length > maxRows
@@ -740,136 +1187,118 @@ function renderShareCardDataUrl() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return '';
 
-    // Indigo background
-    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-    bgGrad.addColorStop(0, '#1e1b4b');
-    bgGrad.addColorStop(1, '#312e81');
-    ctx.fillStyle = bgGrad;
+    // Pearl canvas background matching Ember Pill Mobile
+    ctx.fillStyle = '#F2F2F7';
     ctx.fillRect(0, 0, width, height);
 
     // Header
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 42px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillStyle = '#000000';
+    ctx.font = '900 42px "Nunito Sans", -apple-system, Roboto, sans-serif';
     ctx.textBaseline = 'middle';
     ctx.fillText('TarifTol.id', pad + 8, 86);
 
     const badgeText = mult === 2 ? 'PULANG-PERGI (2×)' : 'SEKALI JALAN (1×)';
-    ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.font = '800 22px "Nunito Sans", -apple-system, Roboto, sans-serif';
     const badgeW = ctx.measureText(badgeText).width + 36;
     drawRoundedRect(ctx, width - pad - badgeW, 64, badgeW, 44, 22);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.fillStyle = '#C84B14';
     ctx.fill();
-    ctx.fillStyle = '#e0e7ff';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillText(badgeText, width - pad - badgeW + 18, 87);
 
-    // Main white card
+    // Main white surface card
     const cardY = 136;
     const cardH = height - cardY - 110;
     drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fill();
 
     // Route title
     let y = cardY + 52;
-    ctx.fillStyle = '#64748b';
-    ctx.font = '700 21px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillStyle = '#5A5A60';
+    ctx.font = '800 21px "Nunito Sans", -apple-system, Roboto, sans-serif';
     ctx.fillText('RUTE PERJALANAN', cardX + 36, y);
 
     y += 42;
-    ctx.fillStyle = '#1e1b4b';
-    ctx.font = '800 34px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillStyle = '#000000';
+    ctx.font = '900 34px "Nunito Sans", -apple-system, Roboto, sans-serif';
     ctx.fillText(fitCanvasText(ctx, `${selectedOrigin} → ${selectedDestination}`, cardW - 72), cardX + 36, y);
 
-    // Golongan I Hero Card
+    // Selected Class Ember Hero Card
     y += 38;
     const heroH = 200;
-    const heroGrad = ctx.createLinearGradient(cardX + 36, y, cardX + cardW - 36, y + heroH);
-    heroGrad.addColorStop(0, '#4F46E5');
-    heroGrad.addColorStop(1, '#4338ca');
-    drawRoundedRect(ctx, cardX + 36, y, cardW - 72, heroH, 24);
-    ctx.fillStyle = heroGrad;
+    drawRoundedRect(ctx, cardX + 36, y, cardW - 72, heroH, 28);
+    ctx.fillStyle = '#C84B14';
     ctx.fill();
 
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-    ctx.fillText('GOLONGAN I (Mobil / Bus)', cardX + 68, y + 48);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.font = '800 22px "Nunito Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText(clsMeta.badge.toUpperCase(), cardX + 68, y + 48);
 
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 62px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Rp ${formatIDR(r['Gol I'] * mult)}`, cardX + 68, y + 122);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 62px "Nunito Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText(`Rp ${formatIDR(r[clsKey] * mult)}`, cardX + 68, y + 120);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.78)';
-    ctx.font = '500 20px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-    ctx.fillText('Sedan, Jip, Pick Up, Minibus', cardX + 68, y + 168);
+    ctx.fillStyle = 'rgba(255,255,255,0.90)';
+    ctx.font = '600 20px "Nunito Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText(clsMeta.desc, cardX + 68, y + 168);
 
     y += heroH + 20;
 
     if (hasDiscount) {
-        const discVal = Math.round((r['Gol I'] * mult) * (100 - pct) / 100);
-        drawRoundedRect(ctx, cardX + 36, y, cardW - 72, 48, 12);
-        ctx.fillStyle = '#ecfdf5';
+        const discVal = Math.round((r[clsKey] * mult) * (100 - pct) / 100);
+        drawRoundedRect(ctx, cardX + 36, y, cardW - 72, 48, 16);
+        ctx.fillStyle = '#ECFDF5';
         ctx.fill();
-        ctx.fillStyle = '#065f46';
-        ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-        ctx.fillText(`Estimasi jika diskon ${pct}%: Rp ${formatIDR(discVal)}`, cardX + 56, y + 25);
+        ctx.fillStyle = '#14532D';
+        ctx.font = '800 22px "Nunito Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(`Estimasi jika diskon ${pct}% (${clsKey}): Rp ${formatIDR(discVal)}`, cardX + 56, y + 25);
         y += 66;
     }
 
-    // Golongan II - V 2x2 grid
+    // Other 4 Classes in Pearl 2x2 Grid
     const boxW = (cardW - 72 - 16) / 2;
     const boxH = 88;
-    const classes = [
-        { label: 'Golongan II', val: r['Gol II'] * mult },
-        { label: 'Golongan III', val: r['Gol III'] * mult },
-        { label: 'Golongan IV', val: r['Gol IV'] * mult },
-        { label: 'Golongan V', val: r['Gol V'] * mult }
-    ];
-    classes.forEach((c, idx) => {
+    otherKeys.forEach((k, idx) => {
         const col = idx % 2;
         const row = Math.floor(idx / 2);
         const bx = cardX + 36 + col * (boxW + 16);
         const by = y + row * (boxH + 14);
-        drawRoundedRect(ctx, bx, by, boxW, boxH, 16);
-        ctx.fillStyle = '#f8fafc';
+        drawRoundedRect(ctx, bx, by, boxW, boxH, 20);
+        ctx.fillStyle = '#F2F2F7';
         ctx.fill();
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 2;
-        ctx.stroke();
 
-        ctx.fillStyle = '#64748b';
-        ctx.font = '600 20px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-        ctx.fillText(c.label, bx + 20, by + 30);
+        ctx.fillStyle = '#5A5A60';
+        ctx.font = '800 20px "Nunito Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(VEHICLE_CLASSES[k].badge, bx + 20, by + 30);
 
-        ctx.fillStyle = '#1e293b';
-        ctx.font = '800 26px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-        ctx.fillText(`Rp ${formatIDR(c.val)}`, bx + 20, by + 62);
+        ctx.fillStyle = '#000000';
+        ctx.font = '900 26px "Nunito Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(`Rp ${formatIDR(r[k] * mult)}`, bx + 20, by + 62);
     });
 
     y += 2 * boxH + 34;
 
     // Breakdown list
     if (rows.length > 0) {
-        drawRoundedRect(ctx, cardX + 36, y, cardW - 72, breakdownH - 16, 18);
-        ctx.fillStyle = '#f8fafc';
+        drawRoundedRect(ctx, cardX + 36, y, cardW - 72, breakdownH - 16, 20);
+        ctx.fillStyle = '#F2F2F7';
         ctx.fill();
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 2;
-        ctx.stroke();
 
-        ctx.fillStyle = '#64748b';
-        ctx.font = '700 20px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-        ctx.fillText(`RINCIAN PER RUAS (${rawBreakdown.length} RUAS • GOL I)`, cardX + 60, y + 36);
+        ctx.fillStyle = '#5A5A60';
+        ctx.font = '800 20px "Nunito Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(`RINCIAN PER RUAS (${rawBreakdown.length} RUAS • ${clsKey.toUpperCase()})`, cardX + 60, y + 36);
 
         let ry = y + 72;
         rows.forEach((item) => {
-            ctx.fillStyle = '#1e293b';
-            ctx.font = '600 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+            ctx.fillStyle = '#000000';
+            ctx.font = '700 22px "Nunito Sans", -apple-system, Roboto, sans-serif';
             ctx.fillText(fitCanvasText(ctx, item.segment, cardW - 310), cardX + 60, ry);
 
             if (item.rates) {
-                const priceTxt = `Rp ${formatIDR(item.rates['Gol I'] * mult)}`;
-                ctx.fillStyle = '#4F46E5';
-                ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+                const priceTxt = `Rp ${formatIDR(item.rates[clsKey] * mult)}`;
+                ctx.fillStyle = '#B8420E';
+                ctx.font = '800 22px "Nunito Sans", -apple-system, Roboto, sans-serif';
                 const pw = ctx.measureText(priceTxt).width;
                 ctx.fillText(priceTxt, cardX + cardW - 60 - pw, ry);
             }
@@ -879,8 +1308,8 @@ function renderShareCardDataUrl() {
 
     // Footer metadata
     const lastUpdated = (graph && graph.metadata && graph.metadata.lastUpdated) || '2026-03-01';
-    ctx.fillStyle = '#c7d2fe';
-    ctx.font = '600 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillStyle = '#5A5A60';
+    ctx.font = '700 22px "Nunito Sans", -apple-system, Roboto, sans-serif';
     ctx.fillText(`Data BPJT per ${lastUpdated} • monliev.github.io/cek-tarif-tol`, pad + 8, height - 56);
 
     return canvas.toDataURL('image/png');
@@ -943,7 +1372,7 @@ function calculateAndShowRate(options = {}) {
         showResult();
 
         if (!options.silent) {
-            saveRecentRoute(selectedOrigin, selectedDestination, result.totalRates['Gol I']);
+            saveRecentRoute(selectedOrigin, selectedDestination, result.totalRates);
             calcCount++;
             if (calcCount % AD_INTERVAL === 0) {
                 triggerInterstitial();
@@ -968,22 +1397,31 @@ function renderBreakdown(breakdown) {
     }
 
     const mult = getTripMultiplier();
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
     const title = document.createElement('div');
     title.className = 'breakdown-title';
     title.textContent = mult === 2
-        ? `Rincian Rute (${breakdown.length} ruas • Pulang-Pergi 2×)`
-        : `Rincian Rute (${breakdown.length} ruas)`;
+        ? `Rincian Rute (${breakdown.length} ruas • ${clsKey} • Pulang-Pergi 2×)`
+        : `Rincian Rute (${breakdown.length} ruas • ${clsKey})`;
     routeBreakdownEl.appendChild(title);
 
-    breakdown.forEach((item) => {
+    breakdown.forEach((item, index) => {
         const row = document.createElement('div');
         row.className = 'breakdown-row';
 
         const left = document.createElement('div');
+        left.className = 'breakdown-left';
+
+        const idxEl = document.createElement('span');
+        idxEl.className = 'breakdown-index';
+        idxEl.textContent = String(index + 1);
+        left.appendChild(idxEl);
+
+        const textWrap = document.createElement('div');
         const segEl = document.createElement('div');
         segEl.className = 'breakdown-segment';
         segEl.textContent = item.segment;
-        left.appendChild(segEl);
+        textWrap.appendChild(segEl);
 
         if (item.from && item.to) {
             const gatesEl = document.createElement('div');
@@ -991,12 +1429,13 @@ function renderBreakdown(breakdown) {
             gatesEl.textContent = item.from === item.to
                 ? `${item.from} (Sistem Terbuka)`
                 : `${item.from} → ${item.to}`;
-            left.appendChild(gatesEl);
+            textWrap.appendChild(gatesEl);
         }
+        left.appendChild(textWrap);
 
         const priceEl = document.createElement('div');
         priceEl.className = 'breakdown-price';
-        priceEl.textContent = 'Rp ' + formatIDR(item.rates['Gol I'] * mult);
+        priceEl.textContent = 'Rp ' + formatIDR(item.rates[clsKey] * mult);
 
         row.appendChild(left);
         row.appendChild(priceEl);
@@ -1011,11 +1450,31 @@ function updatePriceUI(rates) {
     if (resultRoutePillEl && selectedOrigin && selectedDestination) {
         resultRoutePillEl.textContent = `${selectedOrigin} → ${selectedDestination}`;
     }
-    document.getElementById('price-gol-1').textContent = formatIDR(rates['Gol I'] * mult);
-    document.getElementById('price-gol-2').textContent = 'Rp ' + formatIDR(rates['Gol II'] * mult);
-    document.getElementById('price-gol-3').textContent = 'Rp ' + formatIDR(rates['Gol III'] * mult);
-    document.getElementById('price-gol-4').textContent = 'Rp ' + formatIDR(rates['Gol IV'] * mult);
-    document.getElementById('price-gol-5').textContent = 'Rp ' + formatIDR(rates['Gol V'] * mult);
+
+    const gol1Text = formatIDR(rates['Gol I'] * mult);
+    if (priceGol1El) priceGol1El.textContent = gol1Text;
+    if (tilePriceGol1El) tilePriceGol1El.textContent = 'Rp ' + gol1Text;
+
+    const p2 = document.getElementById('price-gol-2');
+    const p3 = document.getElementById('price-gol-3');
+    const p4 = document.getElementById('price-gol-4');
+    const p5 = document.getElementById('price-gol-5');
+    if (p2) p2.textContent = 'Rp ' + formatIDR(rates['Gol II'] * mult);
+    if (p3) p3.textContent = 'Rp ' + formatIDR(rates['Gol III'] * mult);
+    if (p4) p4.textContent = 'Rp ' + formatIDR(rates['Gol IV'] * mult);
+    if (p5) p5.textContent = 'Rp ' + formatIDR(rates['Gol V'] * mult);
+
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+    if (clsKey === 'Gol I') {
+        if (priceGol1El && priceGol1El.classList) priceGol1El.classList.remove('hidden');
+        if (heroPriceAltEl && heroPriceAltEl.classList) heroPriceAltEl.classList.add('hidden');
+    } else {
+        if (priceGol1El && priceGol1El.classList) priceGol1El.classList.add('hidden');
+        if (heroPriceAltEl) {
+            heroPriceAltEl.textContent = formatIDR(rates[clsKey] * mult);
+            if (heroPriceAltEl.classList) heroPriceAltEl.classList.remove('hidden');
+        }
+    }
 }
 
 function showResult() {

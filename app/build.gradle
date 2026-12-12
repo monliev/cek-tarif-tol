@@ -53,8 +53,8 @@ android {
         applicationId "io.github.monliev.twa"
         minSdk 21
         targetSdk 35
-        versionCode 1003
-        versionName "2.2.0"
+        versionCode 1004
+        versionName "2.3.0"
 
         resValue "string", "appName", "Cek Tarif Tol Indonesia"
         resValue "string", "launcherName", "TarifTol"

@@ -1,6 +1,6 @@
 {
   "name": "cek-tarif-tol",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "TarifTol.id - Kalkulator tarif tol Indonesia (Web PWA + Android WebView)",
   "scripts": {
@@ -11,6 +11,7 @@
     "test:android": "node tests/android_prod_check.test.js",
     "test:ux": "node tests/tahap2_ux_ota_pwa.test.js",
     "test:v21": "node tests/v21_features_seo_release.test.js",
-    "test": "npm run test:accuracy && npm run test:security && npm run test:android && npm run test:ux && npm run test:v21"
+    "test:v23": "node tests/v23_redesign_onboarding.test.js",
+    "test": "npm run test:accuracy && npm run test:security && npm run test:android && npm run test:ux && npm run test:v21 && npm run test:v23"
   }
 }

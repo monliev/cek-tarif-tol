@@ -26,7 +26,9 @@ import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 import com.google.android.gms.ads.AdError;
@@ -47,7 +49,7 @@ public class LauncherActivity extends Activity {
 
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + ASSET_HOST + "/assets/index.html";
-    private static final int THEME_BG_COLOR = 0xFF1E1B4B;
+    private static final int THEME_BG_COLOR = 0xFFFFFFFF;
     private static final int MAX_BASE64_IMAGE_CHARS = 10_000_000;
 
     private WebView webView;
@@ -57,6 +59,15 @@ public class LauncherActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        getWindow().setStatusBarColor(THEME_BG_COLOR);
+        getWindow().setNavigationBarColor(THEME_BG_COLOR);
+        WindowInsetsControllerCompat insetsController =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (insetsController != null) {
+            insetsController.setAppearanceLightStatusBars(true);
+            insetsController.setAppearanceLightNavigationBars(true);
+        }
 
         LinearLayout mainLayout = new LinearLayout(this);
         mainLayout.setOrientation(LinearLayout.VERTICAL);
