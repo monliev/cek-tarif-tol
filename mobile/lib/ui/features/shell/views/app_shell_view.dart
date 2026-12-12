@@ -68,41 +68,126 @@ class _AppShellViewState extends State<AppShellView> with WidgetsBindingObserver
                 InfoView(viewModel: widget.viewModel),
               ],
             ),
-            bottomNavigationBar: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Divider(height: 1, thickness: 1, color: AppColors.border),
-                NavigationBar(
-                  selectedIndex: activeTab,
-                  onDestinationSelected: widget.viewModel.setTab,
-                  height: 64,
-                  destinations: const [
-                    NavigationDestination(
-                      icon: Icon(Icons.calculate_outlined),
-                      selectedIcon: Icon(Icons.calculate_rounded),
-                      label: 'Hitung',
+            bottomNavigationBar: Material(
+              color: AppColors.canvas,
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Divider(height: 1, thickness: 1, color: AppColors.border),
+                    _CompactBottomNavBar(
+                      selectedIndex: activeTab,
+                      onSelected: widget.viewModel.setTab,
                     ),
-                    NavigationDestination(
-                      icon: Icon(Icons.alt_route_outlined),
-                      selectedIcon: Icon(Icons.alt_route_rounded),
-                      label: 'Rute',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.info_outline_rounded),
-                      selectedIcon: Icon(Icons.info_rounded),
-                      label: 'Info',
+                    AdBannerSlot(
+                      adService: widget.viewModel.adService,
+                      visible: widget.viewModel.onboardingDone,
                     ),
                   ],
                 ),
-                AdBannerSlot(
-                  adService: widget.viewModel.adService,
-                  visible: widget.viewModel.onboardingDone,
-                ),
-              ],
+              ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _CompactBottomNavBar extends StatelessWidget {
+  const _CompactBottomNavBar({
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56),
+      child: Row(
+        children: [
+          _NavTabItem(
+            label: 'Hitung',
+            icon: Icons.calculate_outlined,
+            activeIcon: Icons.calculate_rounded,
+            selected: selectedIndex == 0,
+            onTap: () => onSelected(0),
+          ),
+          _NavTabItem(
+            label: 'Rute',
+            icon: Icons.alt_route_outlined,
+            activeIcon: Icons.alt_route_rounded,
+            selected: selectedIndex == 1,
+            onTap: () => onSelected(1),
+          ),
+          _NavTabItem(
+            label: 'Info',
+            icon: Icons.info_outline_rounded,
+            activeIcon: Icons.info_rounded,
+            selected: selectedIndex == 2,
+            onTap: () => onSelected(2),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NavTabItem extends StatelessWidget {
+  const _NavTabItem({
+    required this.label,
+    required this.icon,
+    required this.activeIcon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final IconData activeIcon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? AppColors.highwayBlue : AppColors.inkSecondary;
+
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+                decoration: BoxDecoration(
+                  color: selected ? AppColors.surfaceTint : Colors.transparent,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Icon(selected ? activeIcon : icon, size: 20, color: color),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -14,7 +14,6 @@ class CalculatorViewModel extends ChangeNotifier {
     required this.repository,
     required this.locationService,
     required this.adService,
-    this.enableMapTiles = true,
   }) {
     _selectedGol = repository.prefs.getDefaultGol();
     _isRoundTrip = repository.prefs.getDefaultRoundTrip();
@@ -25,7 +24,6 @@ class CalculatorViewModel extends ChangeNotifier {
   final TollRepository repository;
   final LocationService locationService;
   final AdService adService;
-  final bool enableMapTiles;
 
   int _activeTabIndex = 0;
   bool _onboardingDone = false;

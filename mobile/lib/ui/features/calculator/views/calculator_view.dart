@@ -9,7 +9,7 @@ import '../../../../domain/models/toll_route_result.dart';
 import '../../../core/theme/app_theme.dart';
 import '../view_models/calculator_view_model.dart';
 import 'gate_picker_sheet.dart';
-import 'route_map_card.dart';
+import 'route_schematic_sheet.dart';
 
 class CalculatorView extends StatelessWidget {
   const CalculatorView({
@@ -607,18 +607,34 @@ class CalculatorView extends StatelessWidget {
                   ),
                   const Spacer(),
                   if (result.totalKm > 0)
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(99),
+                    InkWell(
+                      onTap: () => showRouteSchematicSheet(
+                        context: context,
+                        result: result,
+                        gateCoords: viewModel.gateCoords,
+                        selectedGol: viewModel.selectedGol,
                       ),
-                      child: Text(
-                        '~${result.totalKm.toStringAsFixed(1)} km',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
+                      borderRadius: BorderRadius.circular(99),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.route_rounded, color: Colors.white, size: 13),
+                            const SizedBox(width: 4),
+                            Text(
+                              '~${result.totalKm.toStringAsFixed(1)} km',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -656,67 +672,25 @@ class CalculatorView extends StatelessWidget {
         ),
         const SizedBox(height: 12),
 
-        // Other 4 Vehicle Classes (Tap to Select into Hero)
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 2.35,
-          ),
-          itemCount: otherClasses.length,
-          itemBuilder: (context, index) {
-            final info = otherClasses[index];
-            final rate = result.totalRates.forGol(info.gol);
-            return Material(
-              color: AppColors.surfaceSubtle,
-              borderRadius: BorderRadius.circular(14),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => viewModel.selectGol(info.gol),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        info.shortLabel,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.inkSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        formatRupiah(rate),
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.inkPrimary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 14),
-
-        // Interactive Map Route Card
-        RouteMapCard(
-          result: result,
-          gateCoords: viewModel.gateCoords,
-          enableTiles: viewModel.enableMapTiles,
+        // Other 4 Vehicle Classes (auto-sizing 2x2 grid with zero bottom overflow)
+        Column(
+          children: [
+            Row(
+              children: [
+                Expanded(child: _buildOtherGolCard(otherClasses[0], result)),
+                const SizedBox(width: 8),
+                Expanded(child: _buildOtherGolCard(otherClasses[1], result)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(child: _buildOtherGolCard(otherClasses[2], result)),
+                const SizedBox(width: 8),
+                Expanded(child: _buildOtherGolCard(otherClasses[3], result)),
+              ],
+            ),
+          ],
         ),
         const SizedBox(height: 14),
 
@@ -766,23 +740,49 @@ class CalculatorView extends StatelessWidget {
         ),
         const SizedBox(height: 12),
 
-        // Share Action
-        OutlinedButton.icon(
-          onPressed: () {
-            final text = viewModel.buildShareSummary();
-            if (text.isNotEmpty) {
-              Share.share(text, subject: 'Tarif Tol ${result.origin} ke ${result.destination}');
-            }
-          },
-          icon: const Icon(Icons.share_rounded),
-          label: const Text('Bagikan Rincian Tarif'),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.highwayBlue,
-            side: const BorderSide(color: AppColors.highwayBlue),
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-            textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-          ),
+        // Action Row: Skema Jalur (Vector) + Bagikan
+        Row(
+          children: [
+            Expanded(
+              child: FilledButton.tonalIcon(
+                onPressed: () => showRouteSchematicSheet(
+                  context: context,
+                  result: result,
+                  gateCoords: viewModel.gateCoords,
+                  selectedGol: viewModel.selectedGol,
+                ),
+                icon: const Icon(Icons.route_rounded, size: 18),
+                label: const Text('Skema Jalur'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.surfaceTint,
+                  foregroundColor: AppColors.highwayBlue,
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  final text = viewModel.buildShareSummary();
+                  if (text.isNotEmpty) {
+                    Share.share(text, subject: 'Tarif Tol ${result.origin} ke ${result.destination}');
+                  }
+                },
+                icon: const Icon(Icons.share_rounded, size: 18),
+                label: const Text('Bagikan'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.highwayBlue,
+                  side: const BorderSide(color: AppColors.highwayBlue),
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 10),
         Text(
@@ -791,6 +791,52 @@ class CalculatorView extends StatelessWidget {
           style: const TextStyle(fontSize: 11, color: AppColors.inkMuted),
         ),
       ],
+    );
+  }
+
+  Widget _buildOtherGolCard(VehicleClassInfo info, TollRouteResult result) {
+    final rate = result.totalRates.forGol(info.gol);
+    return Material(
+      color: AppColors.surfaceSubtle,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => viewModel.selectGol(info.gol),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                info.shortLabel,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.inkSecondary,
+                ),
+              ),
+              const SizedBox(height: 3),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  formatRupiah(rate),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.inkPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../data/services/ad_service.dart';
 import '../theme/app_theme.dart';
@@ -21,17 +21,11 @@ class AdBannerSlot extends StatefulWidget {
 class _AdBannerSlotState extends State<AdBannerSlot> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
-  int _lastWidthDp = 0;
 
   @override
   void initState() {
     super.initState();
     widget.adService.addListener(_onAdStatusChanged);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
     _maybeLoadAd();
   }
 
@@ -52,19 +46,11 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _maybeLoadAd() async {
-    if (!widget.visible || !widget.adService.shouldShowAds) return;
-    final widthDp = MediaQuery.sizeOf(context).width.truncate();
-    if (widthDp <= 0 || (_bannerAd != null && _lastWidthDp == widthDp)) return;
+  void _maybeLoadAd() {
+    if (!widget.visible || !widget.adService.shouldShowAds || _bannerAd != null) return;
 
-    _lastWidthDp = widthDp;
-    final size = await widget.adService.getAdaptiveBannerSize(widthDp);
-    if (size == null || !mounted || !widget.adService.shouldShowAds) return;
-
-    _bannerAd?.dispose();
     _isLoaded = false;
-    _bannerAd = widget.adService.createCollapsibleBanner(
-      size: size,
+    _bannerAd = widget.adService.createSlimBanner(
       onLoaded: (ad) {
         if (!mounted) {
           ad.dispose();
@@ -100,17 +86,16 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
 
     return Container(
       width: double.infinity,
+      height: 52,
+      alignment: Alignment.center,
       decoration: const BoxDecoration(
         color: AppColors.canvas,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          width: _bannerAd!.size.width.toDouble(),
-          height: _bannerAd!.size.height.toDouble(),
-          child: AdWidget(ad: _bannerAd!),
-        ),
+      child: SizedBox(
+        width: _bannerAd!.size.width.toDouble(),
+        height: _bannerAd!.size.height.toDouble(),
+        child: AdWidget(ad: _bannerAd!),
       ),
     );
   }

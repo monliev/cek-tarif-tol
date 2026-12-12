@@ -101,21 +101,15 @@ class AdService extends ChangeNotifier {
     _preloadRewarded();
   }
 
-  Future<AdSize?> getAdaptiveBannerSize(int widthDp) async {
-    if (!_enabled || widthDp <= 0) return null;
-    return AdSize.getLargeAnchoredAdaptiveBannerAdSize(widthDp);
-  }
-
-  BannerAd? createCollapsibleBanner({
-    required AdSize size,
+  BannerAd? createSlimBanner({
     required void Function(BannerAd) onLoaded,
     required void Function() onFailed,
   }) {
     if (!shouldShowAds) return null;
     final ad = BannerAd(
       adUnitId: bannerUnitId,
-      size: size,
-      request: const AdRequest(extras: {'collapsible': 'bottom'}),
+      size: AdSize.banner,
+      request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (ad) => onLoaded(ad as BannerAd),
         onAdFailedToLoad: (ad, _) {
