@@ -255,7 +255,7 @@ public class LauncherActivity extends Activity {
                 shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
                 startActivity(Intent.createChooser(shareIntent, "Bagikan Kartu Tarif Via"));
             });
-        } catch (IllegalArgumentException | IOException | RuntimeException e) {
+        } catch (IOException | RuntimeException e) {
             runOnUiThread(() -> Toast.makeText(getApplicationContext(), "Gagal membagikan kartu tarif", Toast.LENGTH_SHORT).show());
         }
     }
