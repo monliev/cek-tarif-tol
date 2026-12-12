@@ -103,7 +103,7 @@ class AdService extends ChangeNotifier {
 
   Future<AdSize?> getAdaptiveBannerSize(int widthDp) async {
     if (!_enabled || widthDp <= 0) return null;
-    return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(widthDp);
+    return AdSize.getLargeAnchoredAdaptiveBannerAdSize(widthDp);
   }
 
   BannerAd? createCollapsibleBanner({
