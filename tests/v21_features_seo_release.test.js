@@ -251,10 +251,10 @@ test('SEO generator outputs >= 35 route pages, rute/index.html, sitemap.xml, rob
     assert.ok(jktBdg.includes('../index.html?origin=Jakarta%20IC&amp;destination=Pasteur'), 'Missing deep link to calculator');
 
     const jktSby = fs.readFileSync(path.join(ruteDir, 'jakarta-surabaya.html'), 'utf8');
-    assert.ok(jktSby.includes('Rp 865.000'), 'jakarta-surabaya.html must include Rp 865.000');
+    assert.ok(jktSby.includes('Rp 929.500'), 'jakarta-surabaya.html must include Rp 929.500');
 
     const sumatera = fs.readFileSync(path.join(ruteDir, 'bakauheni-palembang.html'), 'utf8');
-    assert.ok(sumatera.includes('Rp 410.000'), 'bakauheni-palembang.html must include Rp 410.000');
+    assert.ok(sumatera.includes('Rp 495.000'), 'bakauheni-palembang.html must include Rp 495.000');
 
     const bali = fs.readFileSync(path.join(ruteDir, 'bali-mandara.html'), 'utf8');
     assert.ok(bali.includes('Rp 14.000'), 'bali-mandara.html must include Rp 14.000');

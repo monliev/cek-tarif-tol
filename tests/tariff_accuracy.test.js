@@ -183,23 +183,29 @@ const routeChecks = [
     // Trans Jawa & Star-Topology Regression
     { from: 'Cikupa', to: 'Merak', gol1: 58000, gol2: 91000, gol4: 117500 },
     { from: 'Balaraja Timur', to: 'Serang Timur', gol1: 31500, gol2: 49500, gol4: 64000 },
-    { from: 'Merak', to: 'Cikampek', gol1: 104000, gol2: 160000, gol4: 206000 },
-    { from: 'Kalijati', to: 'Subang', gol1: 17000, gol2: 28500, gol4: 37000 },
-    { from: 'Subang', to: 'Palimanan', gol1: 85500, gol2: 144500, gol4: 186500 },
-    { from: 'Cikampek Utama', to: 'Palimanan', gol1: 134000, gol2: 226000, gol4: 291500 },
+    { from: 'Merak', to: 'Cikampek', gol1: 104500, gol2: 160500, gol4: 207000 },
+    { from: 'Kalijati', to: 'Subang', gol1: 17000, gol2: 28000, gol4: 35000 },
+    { from: 'Subang', to: 'Palimanan', gol1: 84000, gol2: 138500, gol4: 174000 },
+    { from: 'Cikampek Utama', to: 'Palimanan', gol1: 132000, gol2: 217500, gol4: 273000 },
     { from: 'Semarang/Kalikangkung', to: 'Banyumanik', gol1: 6000, gol2: 9000, gol4: 12000 },
     { from: 'Ungaran', to: 'Salatiga', gol1: 36500, gol2: 54500, gol4: 72500 },
-    { from: 'Jakarta IC', to: 'Warugunung', gol1: 865000, gol2: 1341500, gol4: 1781500 },
+    { from: 'Jakarta IC', to: 'Warugunung', gol1: 929500, gol2: 1432500, gol4: 1894500 },
+    { from: 'Bandar', to: 'Warugunung', gol1: 98500, gol2: 163500, gol4: 217500 },
+    { from: 'Bandar', to: 'Jombang', gol1: 20000, gol2: 33500, gol4: 40000 },
+    { from: 'Bandar', to: 'Mojokerto Barat', gol1: 47000, gol2: 79000, gol4: 94000 },
+    { from: 'Warugunung', to: 'Driyorejo', gol1: 15000, gol2: 24500, gol4: 37000 },
+    { from: 'Gempol', to: 'Grati', gol1: 48500, gol2: 73000, gol4: 97000 },
+    { from: 'Grati', to: 'Gending', gol1: 52000, gol2: 78000, gol4: 104000 },
     { from: 'Dupak', to: 'Waru', gol1: 6000, gol2: 9000, gol4: 12000 },
     { from: 'Porong', to: 'Kejapanan', gol1: 6000, gol2: 9000, gol4: 12000 },
     { from: 'Gempol', to: 'Pandaan', gol1: 14500, gol2: 23500, gol4: 29500 },
-    { from: 'Waru', to: 'Malang', gol1: 72500, gol2: 111000, gol4: 145500 },
+    { from: 'Waru', to: 'Malang', gol1: 72000, gol2: 111000, gol4: 145500 },
     { from: 'Junction Walantaka', to: 'SS Cikeusal', gol1: 13000, gol2: 19000, gol4: 25500 },
 
     // Bali, Sumatera, Sulawesi, Kalimantan
     { from: 'Nusa Dua', to: 'Ngurah Rai', gol1: 14000, gol2: 21000, gol4: 28000 },
     { from: 'Nusa Dua', to: 'Benoa', gol1: 14000, gol2: 21000, gol4: 28000 },
-    { from: 'Bakauheni Selatan', to: 'Palembang', gol1: 410000, gol2: 615000, gol4: 820000 },
+    { from: 'Bakauheni Selatan', to: 'Palembang', gol1: 495000, gol2: 743000, gol4: 990500 },
     { from: 'Belawan', to: 'Tebing Tinggi', gol1: 69000, gol2: 105500, gol4: 143000 },
     { from: 'Ujung Pandang (Makassar Kota)', to: 'Mandai', gol1: 22000, gol2: 34500, gol4: 49000 },
     { from: 'Manado', to: 'Bitung', gol1: 49000, gol2: 74000, gol4: 98500 },
@@ -298,7 +304,7 @@ test('Browser script load order (data/tariff_data.js -> toll_graph.js -> app.js)
     assert.strictEqual(vm.runInContext('Boolean(graph)', ctx), true, 'graph should be initialized');
     assert.ok(vm.runInContext('publicGates.length', ctx) >= 150, 'publicGates should be populated');
     assert.ok(
-        mockEls['data-version-note'].textContent.includes('2026-03-01'),
+        mockEls['data-version-note'].textContent.includes('2026-03-10'),
         'data-version-note should display metadata lastUpdated'
     );
 

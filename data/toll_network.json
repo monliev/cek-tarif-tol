@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "2.2.0",
-    "lastUpdated": "2026-03-01",
+    "version": "2.4.1",
+    "lastUpdated": "2026-03-10",
     "source": "BPJT Kementerian PU (bpjt.pu.go.id)"
   },
   "gateAliases": {
@@ -124,7 +124,7 @@
         "Bitung",
         "Cikupa"
       ],
-      "rates": { "gol1": 8000, "gol2": 12000, "gol3": 12000, "gol4": 15500, "gol5": 15500 }
+      "rates": { "gol1": 8500, "gol2": 12500, "gol3": 12500, "gol4": 16500, "gol5": 16500 }
     },
     {
       "id": "semarang-abc",
@@ -199,12 +199,12 @@
       "name": "Cikampek - Palimanan (Cipali)",
       "cumulativeStops": [
         { "gate": "Cikampek Utama", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
-        { "gate": "Kalijati", "rates": { "gol1": 31500, "gol2": 53000, "gol3": 53000, "gol4": 68000, "gol5": 68000 } },
-        { "gate": "Subang", "rates": { "gol1": 48500, "gol2": 81500, "gol3": 81500, "gol4": 105000, "gol5": 105000 } },
-        { "gate": "Cikedung", "rates": { "gol1": 76500, "gol2": 129000, "gol3": 129000, "gol4": 166500, "gol5": 166500 } },
-        { "gate": "Kertajati", "rates": { "gol1": 96500, "gol2": 162500, "gol3": 162500, "gol4": 210000, "gol5": 210000 } },
-        { "gate": "Sumberjaya", "rates": { "gol1": 116500, "gol2": 196500, "gol3": 196500, "gol4": 253500, "gol5": 253500 } },
-        { "gate": "Palimanan", "rates": { "gol1": 134000, "gol2": 226000, "gol3": 226000, "gol4": 291500, "gol5": 291500 } }
+        { "gate": "Kalijati", "rates": { "gol1": 31000, "gol2": 51000, "gol3": 51000, "gol4": 64000, "gol5": 64000 } },
+        { "gate": "Subang", "rates": { "gol1": 48000, "gol2": 79000, "gol3": 79000, "gol4": 99000, "gol5": 99000 } },
+        { "gate": "Cikedung", "rates": { "gol1": 75500, "gol2": 124500, "gol3": 124500, "gol4": 156000, "gol5": 156000 } },
+        { "gate": "Kertajati", "rates": { "gol1": 95000, "gol2": 156500, "gol3": 156500, "gol4": 196500, "gol5": 196500 } },
+        { "gate": "Sumberjaya", "rates": { "gol1": 115000, "gol2": 189500, "gol3": 189500, "gol4": 238000, "gol5": 238000 } },
+        { "gate": "Palimanan", "rates": { "gol1": 132000, "gol2": 217500, "gol3": 217500, "gol4": 273000, "gol5": 273000 } }
       ]
     },
     {
@@ -235,8 +235,8 @@
       "name": "Batang - Semarang",
       "cumulativeStops": [
         { "gate": "Batang/Pasekaran", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
-        { "gate": "Kendal", "rates": { "gol1": 75000, "gol2": 112500, "gol3": 112500, "gol4": 150000, "gol5": 150000 } },
-        { "gate": "Semarang/Kalikangkung", "rates": { "gol1": 111500, "gol2": 167500, "gol3": 167500, "gol4": 223000, "gol5": 223000 } }
+        { "gate": "Kendal", "rates": { "gol1": 97000, "gol2": 145500, "gol3": 145500, "gol4": 194000, "gol5": 194000 } },
+        { "gate": "Semarang/Kalikangkung", "rates": { "gol1": 144500, "gol2": 216500, "gol3": 216500, "gol4": 289000, "gol5": 289000 } }
       ]
     },
     {
@@ -258,8 +258,8 @@
       "name": "Solo - Ngawi",
       "cumulativeStops": [
         { "gate": "Kartasura", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
-        { "gate": "Sragen", "rates": { "gol1": 54000, "gol2": 81000, "gol3": 81000, "gol4": 108000, "gol5": 108000 } },
-        { "gate": "Ngawi (Klitik)", "rates": { "gol1": 131500, "gol2": 197000, "gol3": 197000, "gol4": 263000, "gol5": 263000 } }
+        { "gate": "Sragen", "rates": { "gol1": 67000, "gol2": 100500, "gol3": 100500, "gol4": 134000, "gol5": 134000 } },
+        { "gate": "Ngawi (Klitik)", "rates": { "gol1": 163500, "gol2": 245500, "gol3": 245500, "gol4": 327000, "gol5": 327000 } }
       ]
     },
     {
@@ -268,10 +268,10 @@
       "name": "Ngawi - Kertosono",
       "cumulativeStops": [
         { "gate": "Ngawi", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
-        { "gate": "IC Madiun", "rates": { "gol1": 22500, "gol2": 33500, "gol3": 33500, "gol4": 44500, "gol5": 44500 } },
-        { "gate": "IC Caruban", "rates": { "gol1": 31500, "gol2": 47500, "gol3": 47500, "gol4": 63500, "gol5": 63500 } },
-        { "gate": "IC Nganjuk", "rates": { "gol1": 71000, "gol2": 106500, "gol3": 106500, "gol4": 141500, "gol5": 141500 } },
-        { "gate": "Kertosono", "rates": { "gol1": 98000, "gol2": 147000, "gol3": 147000, "gol4": 196000, "gol5": 196000 } }
+        { "gate": "IC Madiun", "rates": { "gol1": 23500, "gol2": 35000, "gol3": 35000, "gol4": 46500, "gol5": 46500 } },
+        { "gate": "IC Caruban", "rates": { "gol1": 33000, "gol2": 49500, "gol3": 49500, "gol4": 66000, "gol5": 66000 } },
+        { "gate": "IC Nganjuk", "rates": { "gol1": 74000, "gol2": 111000, "gol3": 111000, "gol4": 148000, "gol5": 148000 } },
+        { "gate": "Kertosono", "rates": { "gol1": 102000, "gol2": 153000, "gol3": 153000, "gol4": 204000, "gol5": 204000 } }
       ]
     },
     {
@@ -280,9 +280,9 @@
       "name": "Kertosono - Mojokerto",
       "cumulativeStops": [
         { "gate": "Bandar", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
-        { "gate": "Jombang", "rates": { "gol1": 21500, "gol2": 35500, "gol3": 35500, "gol4": 42500, "gol5": 42500 } },
-        { "gate": "Mojokerto Barat", "rates": { "gol1": 50000, "gol2": 83500, "gol3": 83500, "gol4": 100000, "gol5": 100000 } },
-        { "gate": "Mojokerto", "rates": { "gol1": 57500, "gol2": 95500, "gol3": 95500, "gol4": 115000, "gol5": 115000 } }
+        { "gate": "Jombang", "rates": { "gol1": 20000, "gol2": 33500, "gol3": 33500, "gol4": 40000, "gol5": 40000 } },
+        { "gate": "Mojokerto Barat", "rates": { "gol1": 47000, "gol2": 79000, "gol3": 79000, "gol4": 94000, "gol5": 94000 } },
+        { "gate": "Mojokerto", "rates": { "gol1": 55000, "gol2": 92500, "gol3": 92500, "gol4": 110000, "gol5": 110000 } }
       ]
     },
     {
@@ -291,9 +291,9 @@
       "name": "Surabaya - Mojokerto",
       "cumulativeStops": [
         { "gate": "Warugunung", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
-        { "gate": "Driyorejo", "rates": { "gol1": 8000, "gol2": 13000, "gol3": 13000, "gol4": 20000, "gol5": 20000 } },
-        { "gate": "Krian", "rates": { "gol1": 17500, "gol2": 29000, "gol3": 29000, "gol4": 44000, "gol5": 44000 } },
-        { "gate": "Mojokerto", "rates": { "gol1": 43500, "gol2": 72000, "gol3": 72000, "gol4": 109000, "gol5": 109000 } }
+        { "gate": "Driyorejo", "rates": { "gol1": 15000, "gol2": 24500, "gol3": 24500, "gol4": 37000, "gol5": 37000 } },
+        { "gate": "Krian", "rates": { "gol1": 22500, "gol2": 37500, "gol3": 37500, "gol4": 56500, "gol5": 56500 } },
+        { "gate": "Mojokerto", "rates": { "gol1": 43500, "gol2": 71000, "gol3": 71000, "gol4": 107500, "gol5": 107500 } }
       ]
     },
     {
@@ -315,9 +315,9 @@
       "name": "Gempol - Pasuruan",
       "cumulativeStops": [
         { "gate": "Gempol", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
-        { "gate": "Bangil", "rates": { "gol1": 9500, "gol2": 14000, "gol3": 14000, "gol4": 18500, "gol5": 18500 } },
-        { "gate": "Pasuruan", "rates": { "gol1": 28000, "gol2": 42000, "gol3": 42000, "gol4": 56000, "gol5": 56000 } },
-        { "gate": "Grati", "rates": { "gol1": 46500, "gol2": 78000, "gol3": 78000, "gol4": 109500, "gol5": 109500 } }
+        { "gate": "Bangil", "rates": { "gol1": 10000, "gol2": 15000, "gol3": 15000, "gol4": 20000, "gol5": 20000 } },
+        { "gate": "Pasuruan", "rates": { "gol1": 29000, "gol2": 43500, "gol3": 43500, "gol4": 58000, "gol5": 58000 } },
+        { "gate": "Grati", "rates": { "gol1": 48500, "gol2": 73000, "gol3": 73000, "gol4": 97000, "gol5": 97000 } }
       ]
     },
     {
@@ -327,8 +327,8 @@
       "cumulativeStops": [
         { "gate": "Grati", "rates": { "gol1": 0, "gol2": 0, "gol3": 0, "gol4": 0, "gol5": 0 } },
         { "gate": "Tongas", "rates": { "gol1": 17000, "gol2": 25500, "gol3": 25500, "gol4": 34000, "gol5": 34000 } },
-        { "gate": "Probolinggo Timur", "rates": { "gol1": 30000, "gol2": 45000, "gol3": 45000, "gol4": 60000, "gol5": 60000 } },
-        { "gate": "Gending", "rates": { "gol1": 35500, "gol2": 53500, "gol3": 53500, "gol4": 71000, "gol5": 71000 } }
+        { "gate": "Probolinggo Timur", "rates": { "gol1": 40000, "gol2": 60000, "gol3": 60000, "gol4": 80000, "gol5": 80000 } },
+        { "gate": "Gending", "rates": { "gol1": 52000, "gol2": 78000, "gol3": 78000, "gol4": 104000, "gol5": 104000 } }
       ]
     },
     {
@@ -367,7 +367,7 @@
         { "gate": "Lawang", "rates": { "gol1": 23500, "gol2": 35000, "gol3": 35000, "gol4": 46500, "gol5": 46500 } },
         { "gate": "Singosari", "rates": { "gol1": 30500, "gol2": 45500, "gol3": 45500, "gol4": 61000, "gol5": 61000 } },
         { "gate": "Pakis", "rates": { "gol1": 35000, "gol2": 52500, "gol3": 52500, "gol4": 70500, "gol5": 70500 } },
-        { "gate": "Malang", "rates": { "gol1": 38500, "gol2": 57500, "gol3": 57500, "gol4": 76500, "gol5": 76500 } }
+        { "gate": "Malang", "rates": { "gol1": 38000, "gol2": 57500, "gol3": 57500, "gol4": 76500, "gol5": 76500 } }
       ]
     },
     {
@@ -645,7 +645,7 @@
       "name": "Terbanggi Besar - Pematang Panggang - Kayu Agung",
       "from": "Terbanggi Besar",
       "to": "Kayu Agung",
-      "rates": { "gol1": 170500, "gol2": 255500, "gol3": 255500, "gol4": 341000, "gol5": 341000 }
+      "rates": { "gol1": 255500, "gol2": 383500, "gol3": 383500, "gol4": 511500, "gol5": 511500 }
     },
     {
       "id": "kapalbetung",

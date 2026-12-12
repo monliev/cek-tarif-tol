@@ -197,7 +197,7 @@ test('3-tab navigation switches panels, filters Routes Directory, applies route 
 
     env.ctx.applyDirectoryRoute('Bakauheni Selatan', 'Palembang');
     assert.ok(!env.mockEls['tab-panel-calc'].classList.contains('hidden'), 'Selecting directory route switches back to Calc');
-    assert.strictEqual(env.mockEls['price-gol-1'].textContent, '410.000');
+    assert.strictEqual(env.mockEls['price-gol-1'].textContent, '495.000');
 
     env.ctx.switchTab('info');
     assert.ok(!env.mockEls['tab-panel-info'].classList.contains('hidden'));
