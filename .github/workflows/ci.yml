@@ -18,11 +18,13 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Validate & sync tariff assets
-        run: npm run sync
+      - name: Validate & sync tariff + SEO assets
+        run: |
+          npm run sync
+          npm run build:seo
 
       - name: Verify generated assets are committed and in sync
-        run: git diff --exit-code data/tariff_data.js app/src/main/assets
+        run: git diff --exit-code data/tariff_data.js app/src/main/assets rute sitemap.xml robots.txt
 
       - name: Run all automated test suites
         run: npm test

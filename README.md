@@ -4,10 +4,11 @@ Kalkulator total tarif tol Indonesia (Golongan I–V) berbasis graf antar gerban
 
 ## Arsitektur Data & Aplikasi
 
-- **`data/toll_network.json`** — Sumber kebenaran tunggal (*single source of truth*) berisi ruas sistem terbuka (`openSegments`), koridor sistem tertutup (`closedCorridors`), segmen langsung (`pointToPointSegments`), dan titik temu fisik (`junctions`).
+- **`data/toll_network.json`** — Sumber kebenaran tunggal (*single source of truth*) berisi ruas sistem terbuka (`openSegments`), koridor sistem tertutup (`closedCorridors`), segmen langsung (`pointToPointSegments`), titik temu fisik (`junctions`), dan banner musiman libur/mudik (`seasonalBanner`).
 - **`toll_graph.js`** — Engine graf Dijkstra yang memvalidasi tarif & menghitung rute terpendek beserta rincian biaya per ruas.
-- **`scripts/sync-assets.js`** — Memvalidasi `data/toll_network.json`, menghasilkan `data/tariff_data.js`, dan menyalin seluruh aset web (`index.html`, `style.css`, `app.js`, `toll_graph.js`, `privacy.html`, `data/tariff_data.js`) ke `app/src/main/assets/`.
-- **`app.js` / `index.html` / `sw.js`** — UI web offline-first dengan tombol tukar asal-tujuan (`⇅`), riwayat 5 rute terakhir, prioritas gerbang terhubung, dan pembaruan tarif jarak jauh (OTA) dengan validasi ketat.
+- **`scripts/sync-assets.js`** — Memvalidasi `data/toll_network.json`, menghasilkan `data/tariff_data.js`, dan menyalin aset inti web (`index.html`, `style.css`, `app.js`, `toll_graph.js`, `privacy.html`, `data/tariff_data.js`) ke `app/src/main/assets/`.
+- **`scripts/generate-seo-pages.js`** — Menghasilkan 36 halaman statis rute populer di `rute/`, `sitemap.xml`, dan `robots.txt` untuk GitHub Pages (tidak dibundel ke dalam APK Android).
+- **`app.js` / `index.html` / `sw.js`** — UI web offline-first dengan tombol tukar asal-tujuan (`⇅`), mode **Sekali Jalan (1×) / Pulang-Pergi (2×)**, riwayat 5 rute terakhir, prioritas gerbang terhubung, banner musiman OTA, dan pembaruan tarif jarak jauh (OTA).
 
 ## Perintah Pengembangan
 
@@ -15,30 +16,28 @@ Kalkulator total tarif tol Indonesia (Golongan I–V) berbasis graf antar gerban
 # Validasi data & sinkronisasi aset Web -> Android
 npm run sync
 
-# Jalankan seluruh suite pengujian (akurasi tarif, keamanan repo, kesiapan Android, UX/OTA/PWA)
+# Generate halaman SEO rute populer + sitemap.xml + robots.txt
+npm run build:seo
+
+# Jalankan seluruh 5 suite pengujian (akurasi tarif, keamanan repo, kesiapan Android, UX/OTA/PWA, fitur v2.1/SEO/release)
 npm test
 ```
 
-## Konfigurasi Build Release Android
+## Build Release Android (Lokal & Cloud CI)
 
-Build `debug` memakai Google AdMob Test IDs secara otomatis. Untuk build `release` (`.apk` / `.aab`), buat dua file lokal berikut di root proyek (keduanya sudah masuk `.gitignore`):
+Build `debug` memakai Google AdMob Test IDs secara otomatis (dijalankan di [ci.yml](.github/workflows/ci.yml)).
 
-1. **`keystore.properties`** (salin dari `keystore.properties.example`):
-   ```properties
-   storeFile=path/to/your-upload-keystore.jks
-   storePassword=...
-   keyAlias=upload
-   keyPassword=...
-   ```
-2. **`admob.properties`** (salin dari `admob.properties.example`):
-   ```properties
-   admobAppId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
-   admobBannerId=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
-   admobInterstitialId=ca-app-pub-XXXXXXXXXXXXXXXX/WWWWWWWWWW
-   ```
+### Opsi A: Cloud Build via GitHub Actions ([release.yml](.github/workflows/release.yml))
+Set 7 **Repository Secrets** di GitHub (*Settings → Secrets and variables → Actions*):
+- `KEYSTORE_BASE64` (output `base64 -i upload-keystore.jks`)
+- `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`
+- `ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_INTERSTITIAL_ID`
 
-Alternatifnya, seluruh kredensial di atas dapat diberikan melalui environment variables (`SIGNING_*` dan `ADMOB_*`). Build `release` akan otomatis ditolak oleh Gradle jika AdMob ID produksi belum diisi.
+Lalu jalankan workflow **Release Android** secara manual (`workflow_dispatch`) atau push tag `v*.*.*` untuk mengunduh `app-release.aab` / `app-release.apk`.
 
-## OTA Update via GitHub Pages
+### Opsi B: Build Lokal
+Buat `keystore.properties` (dari `keystore.properties.example`) dan `admob.properties` (dari `admob.properties.example`), lalu jalankan `./gradlew bundleRelease`.
 
-Aplikasi mengecek pembaruan tarif dari `https://monliev.github.io/cek-tarif-tol/data/toll_network.json`. Aktifkan **GitHub Pages** pada branch `main` (root `/`) setelah melakukan push agar fitur pembaruan tarif OTA langsung aktif bagi pengguna Web maupun Android.
+## OTA Update & Halaman SEO via GitHub Pages
+
+Aplikasi mengecek pembaruan tarif & banner musiman dari `https://monliev.github.io/cek-tarif-tol/data/toll_network.json`. Aktifkan **GitHub Pages** pada branch `main` (folder `/`) agar OTA dan direktori `rute/` aktif secara publik.

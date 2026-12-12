@@ -87,6 +87,7 @@
             this.junctionPairs = new Set();
             this.openSelfRates = new Map();
             this.metadata = {};
+            this.seasonalBanner = null;
         }
 
         registerGate(name, { region = '', segment = '', hidden = false } = {}) {
@@ -123,6 +124,7 @@
 
             const graph = new TollGraph();
             graph.metadata = network.metadata ? { ...network.metadata } : {};
+            graph.seasonalBanner = network.seasonalBanner ? { ...network.seasonalBanner } : null;
 
             const openSegments = Array.isArray(network.openSegments) ? network.openSegments : [];
             const closedCorridors = Array.isArray(network.closedCorridors) ? network.closedCorridors : [];

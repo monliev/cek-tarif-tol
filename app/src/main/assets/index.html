@@ -30,6 +30,8 @@
             <p class="subtitle">Cek tarif total perjalanan antar gerbang tol.</p>
         </header>
 
+        <div id="seasonal-banner" class="seasonal-banner hidden" role="status"></div>
+
         <!-- 
             [SLOT IKLAN 1 - Header/Top] 
             Tempel kode Google AdSense/AdMob for Web Anda di sini.
@@ -66,6 +68,11 @@
 
             <div id="result-area" class="result-area hidden">
                 <h3>Total Tarif Perjalanan</h3>
+                <div class="trip-mode-toggle" role="group" aria-label="Mode perjalanan">
+                    <button type="button" id="trip-oneway-btn" class="trip-mode-btn active" onclick="setTripMode('oneway')">Sekali Jalan (1×)</button>
+                    <button type="button" id="trip-roundtrip-btn" class="trip-mode-btn" onclick="setTripMode('roundtrip')">Pulang-Pergi (2×)</button>
+                </div>
+                <div id="discount-estimate" class="discount-estimate hidden"></div>
                 <div class="price-cards">
                     <div class="price-card primary">
                         <div class="golongan-badge">Golongan I</div>
@@ -126,7 +133,8 @@
                 <div class="legal-links">
                     <a href="mailto:monliev@icloud.com">Kontak</a> &bull;
                     <a href="privacy.html">Kebijakan Privasi</a> &bull;
-                    <a href="https://github.com/monliev/tarif-tol-id" target="_blank">Source Code</a>
+                    <a href="https://monliev.github.io/cek-tarif-tol/rute/" target="_blank">Rute Populer</a> &bull;
+                    <a href="https://github.com/monliev/cek-tarif-tol" target="_blank">Source Code</a>
                 </div>
             </div>
         </footer>

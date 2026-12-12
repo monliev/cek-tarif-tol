@@ -5,6 +5,7 @@ const RECENT_STORAGE_KEY = 'tariftol_recent_routes_v1';
 const MAX_RECENT_ROUTES = 5;
 const OTA_CACHE_KEY = 'tariftol_network_cache_v2';
 const OTA_LAST_CHECK_KEY = 'tariftol_ota_last_check_v2';
+const DISMISSED_BANNER_KEY = 'tariftol_dismissed_banner_v1';
 const OTA_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const DEFAULT_REMOTE_URL = 'https://monliev.github.io/cek-tarif-tol/data/toll_network.json';
 
@@ -20,6 +21,10 @@ const routeBreakdownEl = document.getElementById('route-breakdown');
 const dataVersionNoteEl = document.getElementById('data-version-note');
 const otaRefreshBtn = document.getElementById('ota-refresh-btn');
 const recentRoutesEl = document.getElementById('recent-routes');
+const seasonalBannerEl = document.getElementById('seasonal-banner');
+const discountEstimateEl = document.getElementById('discount-estimate');
+const tripOnewayBtn = document.getElementById('trip-oneway-btn');
+const tripRoundtripBtn = document.getElementById('trip-roundtrip-btn');
 
 // Modal Elements
 const searchModal = document.getElementById('search-modal');
@@ -31,6 +36,7 @@ const gateList = document.getElementById('gate-list');
 let selectedOrigin = '';
 let selectedDestination = '';
 let currentMode = ''; // 'origin' or 'destination'
+let tripMode = 'oneway'; // 'oneway' | 'roundtrip'
 let lastResult = null;
 let otaSourceLabel = '';
 
@@ -147,7 +153,9 @@ function init() {
 
         publicGates = graph.getPublicGates();
         updateVersionNote();
+        renderSeasonalBanner();
         renderRecentRoutes();
+        applyInitialQueryParams();
         checkRemoteUpdate(false);
     } catch (err) {
         console.error('Initialization Error:', err);
@@ -163,6 +171,169 @@ function updateVersionNote(extraStatus = '') {
         dataVersionNoteEl.textContent = source
             ? `Data tarif per ${lastUpdated}${suffix} • ${source}`
             : `Data tarif per ${lastUpdated}${suffix}`;
+    }
+}
+
+// --- SEASONAL HOLIDAY BANNER & DISCOUNT ESTIMATE ---
+function getTodayISODate(now = new Date()) {
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function getEffectiveTodayISO(overrideIso) {
+    if (overrideIso) return overrideIso;
+    if (typeof window !== 'undefined' && window.TARIFTOL_TODAY_ISO) {
+        return String(window.TARIFTOL_TODAY_ISO);
+    }
+    return getTodayISODate();
+}
+
+function isSeasonalBannerActive(banner, todayIso) {
+    if (!banner || banner.enabled !== true) return false;
+    const today = getEffectiveTodayISO(todayIso);
+    if (banner.startDate && today < banner.startDate) return false;
+    if (banner.endDate && today > banner.endDate) return false;
+    return true;
+}
+
+function dismissSeasonalBanner(bannerId) {
+    if (bannerId) {
+        safeSetStorage(DISMISSED_BANNER_KEY, String(bannerId));
+    }
+    if (seasonalBannerEl) {
+        seasonalBannerEl.innerHTML = '';
+        seasonalBannerEl.classList.add('hidden');
+    }
+}
+
+function renderSeasonalBanner(todayIso) {
+    if (!seasonalBannerEl || !graph) return;
+    const banner = graph.seasonalBanner;
+    seasonalBannerEl.innerHTML = '';
+
+    if (!isSeasonalBannerActive(banner, todayIso)) {
+        seasonalBannerEl.classList.add('hidden');
+        return;
+    }
+
+    if (banner.id && safeGetStorage(DISMISSED_BANNER_KEY) === String(banner.id)) {
+        seasonalBannerEl.classList.add('hidden');
+        return;
+    }
+
+    const top = document.createElement('div');
+    top.className = 'seasonal-banner-top';
+
+    const badge = document.createElement('span');
+    badge.className = 'seasonal-badge';
+    badge.textContent = banner.badge || 'Info Musiman';
+    top.appendChild(badge);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'seasonal-close-btn';
+    closeBtn.textContent = '✕';
+    closeBtn.onclick = () => dismissSeasonalBanner(banner.id);
+    top.appendChild(closeBtn);
+    seasonalBannerEl.appendChild(top);
+
+    if (banner.title) {
+        const titleEl = document.createElement('div');
+        titleEl.className = 'seasonal-title';
+        titleEl.textContent = banner.title;
+        seasonalBannerEl.appendChild(titleEl);
+    }
+
+    if (banner.message) {
+        const msgEl = document.createElement('div');
+        msgEl.className = 'seasonal-msg';
+        msgEl.textContent = banner.message;
+        seasonalBannerEl.appendChild(msgEl);
+    }
+
+    if (banner.linkUrl && /^https?:\/\//i.test(banner.linkUrl)) {
+        const linkEl = document.createElement('a');
+        linkEl.className = 'seasonal-link';
+        linkEl.href = banner.linkUrl;
+        linkEl.target = '_blank';
+        linkEl.rel = 'noopener noreferrer';
+        linkEl.textContent = banner.linkLabel || 'Info Selengkapnya';
+        seasonalBannerEl.appendChild(linkEl);
+    }
+
+    seasonalBannerEl.classList.remove('hidden');
+}
+
+function renderDiscountEstimate(rates, todayIso) {
+    if (!discountEstimateEl || !graph || !rates) return;
+    const banner = graph.seasonalBanner;
+    const pct = banner ? Number(banner.discountPercent) : 0;
+
+    if (!isSeasonalBannerActive(banner, todayIso) || !Number.isFinite(pct) || pct <= 0 || pct >= 100) {
+        discountEstimateEl.textContent = '';
+        discountEstimateEl.classList.add('hidden');
+        return;
+    }
+
+    const baseGol1 = rates['Gol I'] * getTripMultiplier();
+    const discounted = Math.round(baseGol1 * (100 - pct) / 100);
+    discountEstimateEl.textContent = `Estimasi jika diskon ${pct}% (Gol I): Rp ${formatIDR(discounted)}`;
+    discountEstimateEl.classList.remove('hidden');
+}
+
+// --- TRIP MODE (ONEWAY 1x / ROUNDTRIP 2x) ---
+function getTripMultiplier() {
+    return tripMode === 'roundtrip' ? 2 : 1;
+}
+
+function setTripMode(mode) {
+    tripMode = mode === 'roundtrip' ? 'roundtrip' : 'oneway';
+
+    if (tripOnewayBtn) {
+        if (tripMode === 'oneway') tripOnewayBtn.classList.add('active');
+        else tripOnewayBtn.classList.remove('active');
+    }
+    if (tripRoundtripBtn) {
+        if (tripMode === 'roundtrip') tripRoundtripBtn.classList.add('active');
+        else tripRoundtripBtn.classList.remove('active');
+    }
+
+    if (lastResult) {
+        updatePriceUI(lastResult.totalRates);
+        renderDiscountEstimate(lastResult.totalRates);
+        renderBreakdown(lastResult.breakdown);
+    }
+}
+
+// --- URL QUERY PRE-FILL ---
+function applyInitialQueryParams() {
+    if (typeof location === 'undefined' || !location || !location.search || typeof URLSearchParams !== 'function') {
+        return;
+    }
+    try {
+        const params = new URLSearchParams(location.search);
+        const trip = (params.get('trip') || '').toLowerCase();
+        if (trip === 'pp' || trip === 'roundtrip') {
+            setTripMode('roundtrip');
+        }
+
+        const origin = params.get('origin');
+        const destination = params.get('destination');
+        if (!origin || !destination || !graph) return;
+
+        const originMeta = graph.gateMeta.get(origin);
+        const destMeta = graph.gateMeta.get(destination);
+        if (!originMeta || originMeta.hidden || !destMeta || destMeta.hidden) return;
+
+        selectedOrigin = origin;
+        selectedDestination = destination;
+        updateTriggerLabel(labelAsal, origin, 'Pilih Gerbang Asal...');
+        updateTriggerLabel(labelTujuan, destination, 'Pilih Gerbang Tujuan...');
+        calculateAndShowRate({ silent: true });
+    } catch (e) {
+        // Ignore malformed query strings
     }
 }
 
@@ -208,6 +379,7 @@ async function checkRemoteUpdate(force = false) {
             otaSourceLabel = ' (Terbaru)';
             safeSetStorage(OTA_CACHE_KEY, JSON.stringify(remoteData));
             updateVersionNote();
+            renderSeasonalBanner();
             renderRecentRoutes();
 
             if (selectedOrigin && selectedDestination) {
@@ -381,7 +553,7 @@ function renderGateList(filterText = '') {
     gateList.innerHTML = '';
     const query = filterText.trim().toLowerCase();
 
-    let filtered = query
+    const filtered = query
         ? publicGates.filter((gate) => {
             if (gate.name.toLowerCase().includes(query)) return true;
             if (gate.region && gate.region.toLowerCase().includes(query)) return true;
@@ -482,12 +654,14 @@ function triggerInterstitial() {
 
 function formatShareText() {
     if (!lastResult || !selectedOrigin || !selectedDestination) return '';
+    const mult = getTripMultiplier();
     const r = lastResult.totalRates;
+    const modeLabel = mult === 2 ? ' (Pulang-Pergi 2×)' : '';
     return [
-        `Tarif Tol ${selectedOrigin} → ${selectedDestination}`,
-        `Gol I: Rp ${formatIDR(r['Gol I'])}`,
-        `Gol II/III: Rp ${formatIDR(r['Gol II'])}`,
-        `Gol IV/V: Rp ${formatIDR(r['Gol IV'])}`,
+        `Tarif Tol ${selectedOrigin} → ${selectedDestination}${modeLabel}`,
+        `Gol I: Rp ${formatIDR(r['Gol I'] * mult)}`,
+        `Gol II/III: Rp ${formatIDR(r['Gol II'] * mult)}`,
+        `Gol IV/V: Rp ${formatIDR(r['Gol IV'] * mult)}`,
         'Cek di TarifTol.id'
     ].join('\n');
 }
@@ -559,6 +733,7 @@ function calculateAndShowRate(options = {}) {
     if (result) {
         lastResult = result;
         updatePriceUI(result.totalRates);
+        renderDiscountEstimate(result.totalRates);
         renderBreakdown(result.breakdown);
         showResult();
 
@@ -587,9 +762,12 @@ function renderBreakdown(breakdown) {
         return;
     }
 
+    const mult = getTripMultiplier();
     const title = document.createElement('div');
     title.className = 'breakdown-title';
-    title.textContent = `Rincian Rute (${breakdown.length} ruas)`;
+    title.textContent = mult === 2
+        ? `Rincian Rute (${breakdown.length} ruas • Pulang-Pergi 2×)`
+        : `Rincian Rute (${breakdown.length} ruas)`;
     routeBreakdownEl.appendChild(title);
 
     breakdown.forEach((item) => {
@@ -613,7 +791,7 @@ function renderBreakdown(breakdown) {
 
         const priceEl = document.createElement('div');
         priceEl.className = 'breakdown-price';
-        priceEl.textContent = 'Rp ' + formatIDR(item.rates['Gol I']);
+        priceEl.textContent = 'Rp ' + formatIDR(item.rates['Gol I'] * mult);
 
         row.appendChild(left);
         row.appendChild(priceEl);
@@ -624,11 +802,12 @@ function renderBreakdown(breakdown) {
 }
 
 function updatePriceUI(rates) {
-    document.getElementById('price-gol-1').textContent = formatIDR(rates['Gol I']);
-    document.getElementById('price-gol-2').textContent = 'Rp ' + formatIDR(rates['Gol II']);
-    document.getElementById('price-gol-3').textContent = 'Rp ' + formatIDR(rates['Gol III']);
-    document.getElementById('price-gol-4').textContent = 'Rp ' + formatIDR(rates['Gol IV']);
-    document.getElementById('price-gol-5').textContent = 'Rp ' + formatIDR(rates['Gol V']);
+    const mult = getTripMultiplier();
+    document.getElementById('price-gol-1').textContent = formatIDR(rates['Gol I'] * mult);
+    document.getElementById('price-gol-2').textContent = 'Rp ' + formatIDR(rates['Gol II'] * mult);
+    document.getElementById('price-gol-3').textContent = 'Rp ' + formatIDR(rates['Gol III'] * mult);
+    document.getElementById('price-gol-4').textContent = 'Rp ' + formatIDR(rates['Gol IV'] * mult);
+    document.getElementById('price-gol-5').textContent = 'Rp ' + formatIDR(rates['Gol V'] * mult);
 }
 
 function showResult() {
