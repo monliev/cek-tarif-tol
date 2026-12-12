@@ -99,6 +99,9 @@ function createEnv(options = {}) {
     }
 
     const ctx = vm.createContext(sandbox);
+    // Match initial HTML class="modal hidden" for modals in DOM
+    makeEl('search-modal').classList.add('hidden');
+    makeEl('alert-modal').classList.add('hidden');
     vm.runInContext(fs.readFileSync(TARIFF_JS_PATH, 'utf8'), ctx);
     vm.runInContext(fs.readFileSync(TOLL_GRAPH_PATH, 'utf8'), ctx);
     vm.runInContext(fs.readFileSync(APP_JS_PATH, 'utf8'), ctx);
@@ -258,6 +261,27 @@ test('SEO generator outputs >= 35 route pages, rute/index.html, sitemap.xml, rob
 
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
     assert.ok(sitemap.includes('https://monliev.github.io/cek-tarif-tol/rute/jakarta-bandung.html'));
+});
+
+// --- 6. ANDROID BACK MODAL HANDLER ---
+test('window.handleAndroidBack() closes alert modal, then search modal, then returns false', () => {
+    const env = createEnv();
+    assert.strictEqual(env.ctx.handleAndroidBack(), false);
+
+    env.ctx.openSearchModal('origin');
+    assert.ok(!env.mockEls['search-modal'].classList.contains('hidden'));
+    assert.strictEqual(env.ctx.handleAndroidBack(), true);
+    assert.ok(env.mockEls['search-modal'].classList.contains('hidden'));
+
+    env.ctx.openSearchModal('origin');
+    env.ctx.alert('Test Alert');
+    assert.ok(!env.mockEls['alert-modal'].classList.contains('hidden'));
+    assert.strictEqual(env.ctx.handleAndroidBack(), true);
+    assert.ok(env.mockEls['alert-modal'].classList.contains('hidden'));
+    assert.ok(!env.mockEls['search-modal'].classList.contains('hidden'), 'Only top-most modal should close first');
+    assert.strictEqual(env.ctx.handleAndroidBack(), true);
+    assert.ok(env.mockEls['search-modal'].classList.contains('hidden'));
+    assert.strictEqual(env.ctx.handleAndroidBack(), false);
 });
 
 (async () => {

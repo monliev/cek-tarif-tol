@@ -56,7 +56,7 @@
 
         <main class="privacy-content">
             <h1>Kebijakan Privasi</h1>
-            <p>Terakhir diperbarui: 17 Januari 2026</p>
+            <p>Terakhir diperbarui: 12 Desember 2026</p>
 
             <p>Aplikasi <strong>TarifTol.id</strong> ("kami") berkomitmen untuk melindungi privasi Anda. Kebijakan ini
                 menjelaskan bagaimana kami mengelola informasi saat Anda menggunakan aplikasi kami.</p>
@@ -66,30 +66,35 @@
                 mengidentifikasi Anda secara langsung (seperti nama atau alamat) secara eksplisit.</p>
 
             <h2>2. Layanan Pihak Ketiga (Google AdMob)</h2>
-            <p>Aplikasi ini menggunakan layanan iklan <strong>Google AdMob</strong>. AdMob dapat menggunakan teknologi
-                seperti cookie dan pengenal perangkat (Advertising ID) untuk menayangkan iklan yang relevan bagi Anda.
-            </p>
+            <p>Aplikasi ini menggunakan layanan iklan <strong>Google AdMob</strong>. AdMob dapat menggunakan
+                pengenal perangkat (Advertising ID), cookie, serta data interaksi iklan untuk menayangkan dan
+                mengukur performa iklan yang relevan bagi Anda.</p>
             <ul>
-                <li>Google menggunakan cookie iklan untuk menayangkan iklan berdasarkan kunjungan Anda ke aplikasi ini
-                    atau situs lain di Internet.</li>
-                <li>Anda dapat memilih keluar dari iklan yang dipersonalisasi dengan mengunjungi <a
-                        href="https://www.google.com/settings/ads" target="_blank">Pengaturan Iklan Google</a>.</li>
+                <li>Google menggunakan pengenal iklan untuk menayangkan iklan berdasarkan kunjungan Anda ke aplikasi ini
+                    atau situs/aplikasi lain.</li>
+                <li>Anda dapat memilih keluar dari iklan yang dipersonalisasi melalui pengaturan privasi perangkat Android
+                    atau dengan mengunjungi <a href="https://www.google.com/settings/ads" target="_blank"
+                        rel="noopener noreferrer">Pengaturan Iklan Google</a>.</li>
             </ul>
 
-            <h2>3. Izin Akses</h2>
-            <p>Aplikasi ini meminta izin berikut untuk fungsionalitas fitur:</p>
+            <h2>3. Izin Akses &amp; Penyimpanan Lokal</h2>
+            <p>Aplikasi ini menjaga akses seminimal mungkin:</p>
             <ul>
-                <li><strong>Penyimpanan (Storage/File Access)</strong>: Diperlukan sementara untuk menyimpan hasil
-                    screenshot tarif sebelum dibagikan (Share).</li>
-                <li><strong>Internet</strong>: Diperlukan untuk memuat iklan (AdMob) dan memperbarui data tarif terbaru.
-                </li>
+                <li><strong>Internet</strong>: Diperlukan untuk memuat iklan (AdMob) dan memeriksa pembaruan data tarif
+                    terbaru (OTA). Aplikasi tetap dapat menghitung tarif secara offline.</li>
+                <li><strong>Berbagi Gambar (Share Cache Internal)</strong>: Hasil screenshot tarif disimpan sementara di
+                    cache internal aplikasi melalui Android <code>FileProvider</code> sebelum dibagikan, tanpa meminta izin
+                    akses penyimpanan eksternal.</li>
+                <li><strong>Penyimpanan Preferensi Lokal</strong>: Riwayat pencarian terakhir dan status banner disimpan
+                    hanya di perangkat Anda (<code>localStorage</code>) dan tidak dikirim ke server kami.</li>
             </ul>
 
             <h2>4. Penyangkalan (Disclaimer)</h2>
-            <p>Aplikasi ini adalah proyek independen dan <strong>bukan aplikasi resmi</strong> dari Badan Pengelola
+            <p>Aplikasi ini adalah proyek independen dan <strong>bukan aplikasi resmi</strong> dari Badan Pengatur
                 Jalan Tol (BPJT) maupun operator jalan tol manapun. Data tarif bersumber dari publikasi resmi di <a
-                    href="https://tarifbpjt.pu.go.id/tarif">tarifbpjt.pu.go.id</a>, namun kami tidak menjamin keakuratan
-                data secara real-time. Risiko penggunaan informasi sepenuhnya ada pada pengguna.</p>
+                    href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank"
+                    rel="noopener noreferrer">bpjt.pu.go.id/info-tarif-dan-golongan/</a>, namun kami tidak menjamin
+                keakuratan data secara real-time. Risiko penggunaan informasi sepenuhnya ada pada pengguna.</p>
 
             <h2>5. Kontak</h2>
             <p>Jika Anda memiliki pertanyaan tentang kebijakan privasi ini atau ingin menyampaikan saran, silakan

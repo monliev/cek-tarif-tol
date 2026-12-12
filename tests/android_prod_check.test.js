@@ -118,5 +118,37 @@ test('.gitignore ignores admob.properties and admob.properties.example exists', 
     assert.ok(!example.includes('3940256099942544'), 'Do not use test ID as prod example');
 });
 
+test('R8/ProGuard keeps @JavascriptInterface and WebAppInterface in release builds', () => {
+    const proguardPath = path.join(ROOT, 'app', 'proguard-rules.pro');
+    assert.ok(fs.existsSync(proguardPath), 'Missing app/proguard-rules.pro');
+    const proguard = fs.readFileSync(proguardPath, 'utf8');
+    assert.ok(proguard.includes('@android.webkit.JavascriptInterface'), 'Missing JavascriptInterface keep rule');
+    assert.ok(proguard.includes('LauncherActivity$WebAppInterface'), 'Missing WebAppInterface keep rule');
+    assert.ok(appGradle.includes("proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'"),
+        'app/build.gradle must reference proguard-rules.pro');
+    assert.ok(appGradle.includes('shrinkResources true'), 'app/build.gradle should enable shrinkResources');
+});
+
+test('AndroidManifest.xml and LauncherActivity.java enforce Android 15 insets, security flags, and Back modal UX', () => {
+    assert.ok(manifest.includes('android:allowBackup="false"'), 'AndroidManifest should set allowBackup="false"');
+    assert.ok(manifest.includes('android:usesCleartextTraffic="false"'), 'AndroidManifest should set usesCleartextTraffic="false"');
+    assert.ok(launcher.includes('ViewCompat.setOnApplyWindowInsetsListener'), 'Missing WindowInsetsCompat listener for Android 15');
+    assert.ok(launcher.includes('WindowInsetsCompat.Type.systemBars()'), 'Missing systemBars() inset handling');
+    assert.ok(launcher.includes('setWebContentsDebuggingEnabled(BuildConfig.DEBUG)'), 'WebView debugging must be tied to BuildConfig.DEBUG');
+    assert.ok(launcher.includes('setGeolocationEnabled(false)'), 'Expected setGeolocationEnabled(false)');
+    assert.ok(launcher.includes('@Keep'), 'Expected @Keep on WebAppInterface methods');
+    assert.ok(launcher.includes('handleAndroidBack'), 'Expected onBackPressed() to delegate modal closing to handleAndroidBack');
+});
+
+test('index.html enforces CSP and privacy.html reflects FileProvider cache & BPJT URL', () => {
+    assert.ok(indexHtml.includes('http-equiv="Content-Security-Policy"'), 'Missing Content-Security-Policy meta tag');
+    assert.ok(indexHtml.includes("object-src 'none'"), "CSP must include object-src 'none'");
+    assert.ok(indexHtml.includes("connect-src 'self' https://monliev.github.io"), 'CSP must allow OTA fetch origin');
+
+    const privacyHtml = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
+    assert.ok(!privacyHtml.includes('Penyimpanan (Storage/File Access)'), 'privacy.html should not claim external storage permission');
+    assert.ok(privacyHtml.includes('https://bpjt.pu.go.id/info-tarif-dan-golongan/'), 'privacy.html should link current BPJT URL');
+});
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

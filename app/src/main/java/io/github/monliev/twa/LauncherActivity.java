@@ -21,9 +21,13 @@ import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 import com.google.android.gms.ads.AdError;
@@ -57,11 +61,19 @@ public class LauncherActivity extends Activity {
 
         LinearLayout mainLayout = new LinearLayout(this);
         mainLayout.setOrientation(LinearLayout.VERTICAL);
-        mainLayout.setFitsSystemWindows(true);
         mainLayout.setBackgroundColor(THEME_BG_COLOR);
         mainLayout.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+
+        ViewCompat.setOnApplyWindowInsetsListener(mainLayout, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
 
         final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -73,6 +85,7 @@ public class LauncherActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        settings.setGeolocationEnabled(false);
 
         webView.setWebViewClient(new WebViewClient() {
             @Nullable
@@ -287,8 +300,19 @@ public class LauncherActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
+        if (webView != null) {
+            webView.evaluateJavascript(
+                    "(function(){ return typeof window.handleAndroidBack === 'function' && window.handleAndroidBack(); })()",
+                    value -> {
+                        if ("true".equals(value)) {
+                            return;
+                        }
+                        if (webView != null && webView.canGoBack()) {
+                            webView.goBack();
+                        } else {
+                            LauncherActivity.super.onBackPressed();
+                        }
+                    });
         } else {
             super.onBackPressed();
         }
@@ -301,11 +325,13 @@ public class LauncherActivity extends Activity {
             mContext = c;
         }
 
+        @Keep
         @JavascriptInterface
         public void showInterstitial() {
             LauncherActivity.this.showInterstitial();
         }
 
+        @Keep
         @JavascriptInterface
         public void shareScreenshot(int jsHeight) {
             LauncherActivity.this.takeScreenshotAndShare(jsHeight);

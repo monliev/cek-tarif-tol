@@ -117,6 +117,19 @@ window.closeAlert = function () {
     if (modal) modal.classList.add('hidden');
 };
 
+window.handleAndroidBack = function () {
+    const alertModal = document.getElementById('alert-modal');
+    if (alertModal && alertModal.classList && !alertModal.classList.contains('hidden')) {
+        window.closeAlert();
+        return true;
+    }
+    if (searchModal && searchModal.classList && !searchModal.classList.contains('hidden')) {
+        closeSearchModal();
+        return true;
+    }
+    return false;
+};
+
 window.onerror = function (message) {
     console.error(message);
     return false;

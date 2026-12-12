@@ -2,7 +2,7 @@
   "name": "Cek Tarif Tol Indonesia",
   "short_name": "TarifTol",
   "start_url": "./index.html",
-  "display": "fullscreen",
+  "display": "standalone",
   "background_color": "#1e1b4b",
   "theme_color": "#4F46E5",
   "description": "Cek tarif tol Trans Jawa dan seluruh Indonesia dengan mudah dan cepat.",
