@@ -88,6 +88,7 @@
             this.openSelfRates = new Map();
             this.metadata = {};
             this.seasonalBanner = null;
+            this.gateAliases = {};
         }
 
         registerGate(name, { region = '', segment = '', hidden = false } = {}) {
@@ -125,6 +126,9 @@
             const graph = new TollGraph();
             graph.metadata = network.metadata ? { ...network.metadata } : {};
             graph.seasonalBanner = network.seasonalBanner ? { ...network.seasonalBanner } : null;
+            graph.gateAliases = (network.gateAliases && typeof network.gateAliases === 'object')
+                ? { ...network.gateAliases }
+                : {};
 
             const openSegments = Array.isArray(network.openSegments) ? network.openSegments : [];
             const closedCorridors = Array.isArray(network.closedCorridors) ? network.closedCorridors : [];
@@ -248,7 +252,8 @@
                     list.push({
                         name: meta.name,
                         region: meta.region,
-                        segments: Array.from(meta.segments)
+                        segments: Array.from(meta.segments),
+                        alias: this.gateAliases[meta.name] || ''
                     });
                 }
             }

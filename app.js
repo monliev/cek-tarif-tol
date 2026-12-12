@@ -25,6 +25,7 @@ const seasonalBannerEl = document.getElementById('seasonal-banner');
 const discountEstimateEl = document.getElementById('discount-estimate');
 const tripOnewayBtn = document.getElementById('trip-oneway-btn');
 const tripRoundtripBtn = document.getElementById('trip-roundtrip-btn');
+const resultRoutePillEl = document.getElementById('result-route-pill');
 
 // Modal Elements
 const searchModal = document.getElementById('search-modal');
@@ -569,6 +570,7 @@ function renderGateList(filterText = '') {
     const filtered = query
         ? publicGates.filter((gate) => {
             if (gate.name.toLowerCase().includes(query)) return true;
+            if (gate.alias && gate.alias.toLowerCase().includes(query)) return true;
             if (gate.region && gate.region.toLowerCase().includes(query)) return true;
             return gate.segments.some((seg) => seg.toLowerCase().includes(query));
         })
@@ -623,9 +625,11 @@ function renderGateList(filterText = '') {
         div.appendChild(headerEl);
 
         const segText = gate.segments.join(', ');
-        const metaText = gate.region && segText
-            ? `${gate.region} • ${segText}`
-            : (gate.region || segText);
+        const metaParts = [];
+        if (gate.alias) metaParts.push(gate.alias);
+        if (gate.region) metaParts.push(gate.region);
+        if (segText) metaParts.push(segText);
+        const metaText = metaParts.join(' • ');
 
         if (metaText) {
             const metaEl = document.createElement('div');
@@ -679,36 +683,224 @@ function formatShareText() {
     ].join('\n');
 }
 
+function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+}
+
+function fitCanvasText(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    let trimmed = text;
+    while (trimmed.length > 1 && ctx.measureText(trimmed + '…').width > maxWidth) {
+        trimmed = trimmed.slice(0, -1);
+    }
+    return trimmed + '…';
+}
+
+function renderShareCardDataUrl() {
+    if (!lastResult || !selectedOrigin || !selectedDestination) return '';
+    const canvas = document.createElement('canvas');
+    if (!canvas || typeof canvas.getContext !== 'function') return '';
+
+    const mult = getTripMultiplier();
+    const r = lastResult.totalRates;
+    const rawBreakdown = Array.isArray(lastResult.breakdown) ? lastResult.breakdown : [];
+    const maxRows = 10;
+    const rows = rawBreakdown.length > maxRows
+        ? [
+            ...rawBreakdown.slice(0, maxRows - 1),
+            { segment: `+ ${rawBreakdown.length - (maxRows - 1)} ruas tol lainnya`, rates: null }
+        ]
+        : rawBreakdown;
+
+    const banner = graph && graph.seasonalBanner;
+    const pct = banner && isSeasonalBannerActive(banner) ? Number(banner.discountPercent) : 0;
+    const hasDiscount = Number.isFinite(pct) && pct > 0 && pct < 100;
+
+    const width = 1080;
+    const pad = 44;
+    const cardX = pad;
+    const cardW = width - pad * 2;
+    const rowH = 66;
+    const breakdownH = rows.length > 0 ? (74 + rows.length * rowH + 20) : 0;
+    const discountH = hasDiscount ? 66 : 0;
+    const height = 44 + 100 + 110 + 230 + discountH + 204 + breakdownH + 74 + 44;
+
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+
+    // Indigo background
+    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+    bgGrad.addColorStop(0, '#1e1b4b');
+    bgGrad.addColorStop(1, '#312e81');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Header
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 42px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TarifTol.id', pad + 8, 86);
+
+    const badgeText = mult === 2 ? 'PULANG-PERGI (2×)' : 'SEKALI JALAN (1×)';
+    ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    const badgeW = ctx.measureText(badgeText).width + 36;
+    drawRoundedRect(ctx, width - pad - badgeW, 64, badgeW, 44, 22);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.fill();
+    ctx.fillStyle = '#e0e7ff';
+    ctx.fillText(badgeText, width - pad - badgeW + 18, 87);
+
+    // Main white card
+    const cardY = 136;
+    const cardH = height - cardY - 110;
+    drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+
+    // Route title
+    let y = cardY + 52;
+    ctx.fillStyle = '#64748b';
+    ctx.font = '700 21px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText('RUTE PERJALANAN', cardX + 36, y);
+
+    y += 42;
+    ctx.fillStyle = '#1e1b4b';
+    ctx.font = '800 34px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText(fitCanvasText(ctx, `${selectedOrigin} → ${selectedDestination}`, cardW - 72), cardX + 36, y);
+
+    // Golongan I Hero Card
+    y += 38;
+    const heroH = 200;
+    const heroGrad = ctx.createLinearGradient(cardX + 36, y, cardX + cardW - 36, y + heroH);
+    heroGrad.addColorStop(0, '#4F46E5');
+    heroGrad.addColorStop(1, '#4338ca');
+    drawRoundedRect(ctx, cardX + 36, y, cardW - 72, heroH, 24);
+    ctx.fillStyle = heroGrad;
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText('GOLONGAN I (Mobil / Bus)', cardX + 68, y + 48);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 62px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText(`Rp ${formatIDR(r['Gol I'] * mult)}`, cardX + 68, y + 122);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.78)';
+    ctx.font = '500 20px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText('Sedan, Jip, Pick Up, Minibus', cardX + 68, y + 168);
+
+    y += heroH + 20;
+
+    if (hasDiscount) {
+        const discVal = Math.round((r['Gol I'] * mult) * (100 - pct) / 100);
+        drawRoundedRect(ctx, cardX + 36, y, cardW - 72, 48, 12);
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fill();
+        ctx.fillStyle = '#065f46';
+        ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(`Estimasi jika diskon ${pct}%: Rp ${formatIDR(discVal)}`, cardX + 56, y + 25);
+        y += 66;
+    }
+
+    // Golongan II - V 2x2 grid
+    const boxW = (cardW - 72 - 16) / 2;
+    const boxH = 88;
+    const classes = [
+        { label: 'Golongan II', val: r['Gol II'] * mult },
+        { label: 'Golongan III', val: r['Gol III'] * mult },
+        { label: 'Golongan IV', val: r['Gol IV'] * mult },
+        { label: 'Golongan V', val: r['Gol V'] * mult }
+    ];
+    classes.forEach((c, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = cardX + 36 + col * (boxW + 16);
+        const by = y + row * (boxH + 14);
+        drawRoundedRect(ctx, bx, by, boxW, boxH, 16);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 20px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(c.label, bx + 20, by + 30);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '800 26px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(`Rp ${formatIDR(c.val)}`, bx + 20, by + 62);
+    });
+
+    y += 2 * boxH + 34;
+
+    // Breakdown list
+    if (rows.length > 0) {
+        drawRoundedRect(ctx, cardX + 36, y, cardW - 72, breakdownH - 16, 18);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 20px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+        ctx.fillText(`RINCIAN PER RUAS (${rawBreakdown.length} RUAS • GOL I)`, cardX + 60, y + 36);
+
+        let ry = y + 72;
+        rows.forEach((item) => {
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '600 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+            ctx.fillText(fitCanvasText(ctx, item.segment, cardW - 310), cardX + 60, ry);
+
+            if (item.rates) {
+                const priceTxt = `Rp ${formatIDR(item.rates['Gol I'] * mult)}`;
+                ctx.fillStyle = '#4F46E5';
+                ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+                const pw = ctx.measureText(priceTxt).width;
+                ctx.fillText(priceTxt, cardX + cardW - 60 - pw, ry);
+            }
+            ry += rowH;
+        });
+    }
+
+    // Footer metadata
+    const lastUpdated = (graph && graph.metadata && graph.metadata.lastUpdated) || '2026-03-01';
+    ctx.fillStyle = '#c7d2fe';
+    ctx.font = '600 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
+    ctx.fillText(`Data BPJT per ${lastUpdated} • monliev.github.io/cek-tarif-tol`, pad + 8, height - 56);
+
+    return canvas.toDataURL('image/png');
+}
+
 function triggerShare() {
-    if (window.Android && window.Android.shareScreenshot) {
-        const oldBodyPad = document.body.style.paddingBottom;
-        const oldBodyMinH = document.body.style.minHeight;
-        const oldHtmlMinH = document.documentElement.style.minHeight;
-
-        document.body.style.paddingBottom = '0px';
-        document.body.style.minHeight = 'auto';
-        document.documentElement.style.minHeight = 'auto';
-        document.body.style.height = 'auto';
-        document.documentElement.style.height = 'auto';
-
-        setTimeout(() => {
-            const container = document.querySelector('.app-container');
-            const realHeight = container.offsetHeight + 10;
-
-            window.Android.shareScreenshot(realHeight);
-
-            setTimeout(() => {
-                document.body.style.paddingBottom = oldBodyPad;
-                document.body.style.minHeight = oldBodyMinH;
-                document.documentElement.style.minHeight = oldHtmlMinH;
-            }, 500);
-        }, 800);
+    if (!lastResult || !selectedOrigin || !selectedDestination) {
+        alert('Pilih gerbang asal dan tujuan terlebih dahulu.');
         return;
     }
 
     const shareText = formatShareText();
-    if (!shareText) {
-        alert('Pilih gerbang asal dan tujuan terlebih dahulu.');
+
+    if (window.Android && typeof window.Android.shareImageBase64 === 'function') {
+        const dataUrl = renderShareCardDataUrl();
+        if (dataUrl) {
+            window.Android.shareImageBase64(dataUrl, shareText);
+        } else {
+            alert('Gagal membuat kartu tarif.');
+        }
         return;
     }
 
@@ -816,6 +1008,9 @@ function renderBreakdown(breakdown) {
 
 function updatePriceUI(rates) {
     const mult = getTripMultiplier();
+    if (resultRoutePillEl && selectedOrigin && selectedDestination) {
+        resultRoutePillEl.textContent = `${selectedOrigin} → ${selectedDestination}`;
+    }
     document.getElementById('price-gol-1').textContent = formatIDR(rates['Gol I'] * mult);
     document.getElementById('price-gol-2').textContent = 'Rp ' + formatIDR(rates['Gol II'] * mult);
     document.getElementById('price-gol-3').textContent = 'Rp ' + formatIDR(rates['Gol III'] * mult);

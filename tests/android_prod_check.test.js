@@ -99,8 +99,11 @@ test('LauncherActivity.java uses WebViewAssetLoader, hardens WebSettings, uses B
     assert.ok(launcher.includes('BuildConfig.ADMOB_INTERSTITIAL_ID'), 'Expected BuildConfig.ADMOB_INTERSTITIAL_ID');
     assert.ok(launcher.includes('adView.pause()') && launcher.includes('adView.resume()') && launcher.includes('adView.destroy()'),
         'Missing AdView lifecycle methods (onPause/onResume/onDestroy)');
-    assert.ok(launcher.includes('bitmap.recycle()'), 'Missing bitmap.recycle() cleanup');
-    assert.ok(launcher.includes('public void showInterstitial()') && launcher.includes('public void shareScreenshot(int jsHeight)'),
+    assert.ok(launcher.includes('getCurrentOrientationAnchoredAdaptiveBannerAdSize'),
+        'Expected Anchored Adaptive Banner AdMob sizing');
+    assert.ok(!launcher.includes('LAYER_TYPE_SOFTWARE'),
+        'Fragile WebView LAYER_TYPE_SOFTWARE screenshot hack should be removed');
+    assert.ok(launcher.includes('public void showInterstitial()') && launcher.includes('public void shareImageBase64(String base64DataUrl, String caption)'),
         'JS bridge methods must remain intact');
 });
 

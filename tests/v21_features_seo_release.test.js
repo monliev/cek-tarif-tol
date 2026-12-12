@@ -284,6 +284,31 @@ test('window.handleAndroidBack() closes alert modal, then search modal, then ret
     assert.strictEqual(env.ctx.handleAndroidBack(), false);
 });
 
+// --- 7. CITY ALIASES & ROUTE PILL ---
+test('City search aliases find non-obvious BPJT gates and update result-route-pill', () => {
+    const env = createEnv();
+
+    const getTitles = () => env.mockEls['gate-list'].children.map((it) => it.children[0].children[0].textContent);
+
+    env.ctx.openSearchModal('origin');
+    env.ctx.renderGateList('Bandung');
+    assert.ok(getTitles().includes('Pasteur'), 'Searching "Bandung" should include Pasteur');
+
+    env.ctx.renderGateList('Jogja');
+    assert.ok(getTitles().includes('Prambanan'), 'Searching "Jogja" should include Prambanan');
+
+    env.ctx.renderGateList('Lampung');
+    assert.ok(getTitles().includes('Bakauheni Selatan'), 'Searching "Lampung" should include Bakauheni Selatan');
+
+    env.ctx.renderGateList('Kertosono');
+    assert.ok(getTitles().includes('Bandar'), 'Searching "Kertosono" should include Bandar');
+
+    env.ctx.selectGate('Bandar');
+    env.ctx.openSearchModal('destination');
+    env.ctx.selectGate('Warugunung');
+    assert.strictEqual(env.mockEls['result-route-pill'].textContent, 'Bandar → Warugunung');
+});
+
 (async () => {
     console.log('Running v2.1 Features, SEO & Release Workflow Tests...\n');
     for (const t of asyncTests) {

@@ -57,7 +57,26 @@ function createMockEnvironment(options = {}) {
     };
 
     const clipboardWrites = [];
-    const androidCalls = { interstitials: 0, screenshots: [] };
+    const androidCalls = { interstitials: 0, shareImages: [] };
+
+    const makeMockCanvas = () => ({
+        width: 0,
+        height: 0,
+        getContext: () => ({
+            createLinearGradient: () => ({ addColorStop() {} }),
+            fillRect() {},
+            beginPath() {},
+            moveTo() {},
+            lineTo() {},
+            quadraticCurveTo() {},
+            closePath() {},
+            fill() {},
+            stroke() {},
+            measureText: (t) => ({ width: String(t || '').length * 12 }),
+            fillText() {}
+        }),
+        toDataURL: () => 'data:image/png;base64,MOCK_PNG'
+    });
 
     const sandbox = {
         console,
@@ -85,14 +104,14 @@ function createMockEnvironment(options = {}) {
             documentElement: { style: {} },
             getElementById: makeEl,
             querySelector: () => makeEl('__container'),
-            createElement: () => makeEl(`__dyn_${Math.random()}`)
+            createElement: (tag) => (tag === 'canvas' ? makeMockCanvas() : makeEl(`__dyn_${Math.random()}`))
         }
     };
     sandbox.window = sandbox;
     if (options.withAndroid) {
         sandbox.Android = {
             showInterstitial: () => { androidCalls.interstitials++; },
-            shareScreenshot: (h) => { androidCalls.screenshots.push(h); }
+            shareImageBase64: (dataUrl, caption) => { androidCalls.shareImages.push({ dataUrl, caption }); }
         };
     }
 
@@ -291,8 +310,9 @@ test('triggerShare() uses clipboard fallback on web and Android bridge when avai
     androidEnv.ctx.openSearchModal('destination');
     androidEnv.ctx.selectGate('Pluit');
     androidEnv.ctx.triggerShare();
-    await new Promise((r) => setTimeout(r, 850));
-    assert.strictEqual(androidEnv.androidCalls.screenshots.length, 1);
+    assert.strictEqual(androidEnv.androidCalls.shareImages.length, 1);
+    assert.ok(androidEnv.androidCalls.shareImages[0].dataUrl.startsWith('data:image/png;base64,'));
+    assert.ok(androidEnv.androidCalls.shareImages[0].caption.includes('Cawang → Pluit'));
 });
 
 (async () => {

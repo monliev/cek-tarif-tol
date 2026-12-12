@@ -4,12 +4,11 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Base64;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -49,7 +48,7 @@ public class LauncherActivity extends Activity {
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + ASSET_HOST + "/assets/index.html";
     private static final int THEME_BG_COLOR = 0xFF1E1B4B;
-    private static final int MAX_SCREENSHOT_HEIGHT_PX = 8192;
+    private static final int MAX_BASE64_IMAGE_CHARS = 10_000_000;
 
     private WebView webView;
     private AdView adView;
@@ -130,7 +129,7 @@ public class LauncherActivity extends Activity {
         MobileAds.initialize(this, initializationStatus -> {});
 
         adView = new AdView(this);
-        adView.setAdSize(AdSize.BANNER);
+        adView.setAdSize(getAdaptiveBannerSize());
         adView.setAdUnitId(BuildConfig.ADMOB_BANNER_ID);
 
         LinearLayout.LayoutParams adParams = new LinearLayout.LayoutParams(
@@ -143,6 +142,13 @@ public class LauncherActivity extends Activity {
         loadInterstitialAd();
 
         setContentView(mainLayout);
+    }
+
+    private AdSize getAdaptiveBannerSize() {
+        DisplayMetrics outMetrics = getResources().getDisplayMetrics();
+        float density = outMetrics.density > 0 ? outMetrics.density : 1.0f;
+        int adWidthDp = Math.max(320, (int) (outMetrics.widthPixels / density));
+        return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidthDp);
     }
 
     @Override
@@ -210,92 +216,48 @@ public class LauncherActivity extends Activity {
         });
     }
 
-    private void takeScreenshotAndShare(int jsContentHeight) {
-        runOnUiThread(() -> {
-            if (webView == null) return;
+    private void shareImageBase64(String base64DataUrl, String caption) {
+        if (base64DataUrl == null || base64DataUrl.isEmpty() || base64DataUrl.length() > MAX_BASE64_IMAGE_CHARS) {
+            runOnUiThread(() -> Toast.makeText(getApplicationContext(), "Gagal membuat kartu tarif", Toast.LENGTH_SHORT).show());
+            return;
+        }
 
-            Bitmap bitmap = null;
-            int originalHeight = webView.getHeight();
-            int originalWidth = webView.getWidth();
-            if (originalWidth <= 0 || originalHeight <= 0) return;
+        try {
+            int commaIdx = base64DataUrl.indexOf(',');
+            String rawBase64 = commaIdx >= 0 ? base64DataUrl.substring(commaIdx + 1) : base64DataUrl;
+            byte[] pngBytes = Base64.decode(rawBase64, Base64.DEFAULT);
 
-            int originalLayerType = webView.getLayerType();
-            try {
-                float density = getResources().getDisplayMetrics().density;
-                int maxAllowedHeight = Math.max(originalHeight, MAX_SCREENSHOT_HEIGHT_PX);
-                int finalHeight = Math.min(Math.max((int) (jsContentHeight * density), originalHeight), maxAllowedHeight);
-
-                webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
-                webView.measure(
-                        View.MeasureSpec.makeMeasureSpec(originalWidth, View.MeasureSpec.EXACTLY),
-                        View.MeasureSpec.makeMeasureSpec(finalHeight, View.MeasureSpec.EXACTLY)
-                );
-                webView.layout(0, 0, originalWidth, finalHeight);
-
-                try {
-                    bitmap = Bitmap.createBitmap(originalWidth, finalHeight, Bitmap.Config.ARGB_8888);
-                    Canvas canvas = new Canvas(bitmap);
-                    canvas.drawColor(THEME_BG_COLOR);
-                    webView.draw(canvas);
-                } catch (OutOfMemoryError oom) {
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        bitmap = null;
-                    }
-                    Toast.makeText(getApplicationContext(), "Menggunakan ukuran layar standar", Toast.LENGTH_SHORT).show();
-                    webView.measure(
-                            View.MeasureSpec.makeMeasureSpec(originalWidth, View.MeasureSpec.EXACTLY),
-                            View.MeasureSpec.makeMeasureSpec(originalHeight, View.MeasureSpec.EXACTLY)
-                    );
-                    webView.layout(0, 0, originalWidth, originalHeight);
-
-                    bitmap = Bitmap.createBitmap(originalWidth, originalHeight, Bitmap.Config.ARGB_8888);
-                    Canvas canvas = new Canvas(bitmap);
-                    canvas.drawColor(THEME_BG_COLOR);
-                    webView.draw(canvas);
-                }
-
-                webView.measure(
-                        View.MeasureSpec.makeMeasureSpec(originalWidth, View.MeasureSpec.EXACTLY),
-                        View.MeasureSpec.makeMeasureSpec(originalHeight, View.MeasureSpec.EXACTLY)
-                );
-                webView.layout(0, 0, originalWidth, originalHeight);
-                webView.setLayerType(originalLayerType, null);
-                webView.requestLayout();
-
-                if (bitmap != null) {
-                    File cachePath = new File(getCacheDir(), "images");
-                    if (!cachePath.exists()) cachePath.mkdirs();
-                    File newFile = new File(cachePath, "tarif_tol_screenshot.png");
-                    try (FileOutputStream stream = new FileOutputStream(newFile)) {
-                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream);
-                    }
-
-                    Uri contentUri = FileProvider.getUriForFile(
-                            LauncherActivity.this,
-                            getApplicationContext().getPackageName() + ".fileprovider",
-                            newFile);
-
-                    if (contentUri != null) {
-                        Intent shareIntent = new Intent(Intent.ACTION_SEND);
-                        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                        shareIntent.setType("image/png");
-                        shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, "Cek tarif tol lengkap di aplikasi TarifTol.id!");
-                        startActivity(Intent.createChooser(shareIntent, "Bagikan Tarif Via"));
-                    }
-                }
-            } catch (IOException | RuntimeException e) {
-                webView.layout(0, 0, originalWidth, originalHeight);
-                webView.setLayerType(originalLayerType, null);
-                webView.requestLayout();
-                Toast.makeText(getApplicationContext(), "Gagal membagikan screenshot", Toast.LENGTH_SHORT).show();
-            } finally {
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    bitmap.recycle();
-                }
+            File cachePath = new File(getCacheDir(), "images");
+            if (!cachePath.exists()) cachePath.mkdirs();
+            File newFile = new File(cachePath, "tarif_tol_share_card.png");
+            try (FileOutputStream stream = new FileOutputStream(newFile)) {
+                stream.write(pngBytes);
             }
-        });
+
+            Uri contentUri = FileProvider.getUriForFile(
+                    LauncherActivity.this,
+                    getApplicationContext().getPackageName() + ".fileprovider",
+                    newFile);
+
+            String shareText = (caption != null && !caption.trim().isEmpty())
+                    ? caption
+                    : "Cek tarif tol lengkap di aplikasi TarifTol.id!";
+
+            runOnUiThread(() -> {
+                if (contentUri == null) {
+                    Toast.makeText(getApplicationContext(), "Gagal membagikan kartu tarif", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                shareIntent.setType("image/png");
+                shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+                shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+                startActivity(Intent.createChooser(shareIntent, "Bagikan Kartu Tarif Via"));
+            });
+        } catch (IllegalArgumentException | IOException | RuntimeException e) {
+            runOnUiThread(() -> Toast.makeText(getApplicationContext(), "Gagal membagikan kartu tarif", Toast.LENGTH_SHORT).show());
+        }
     }
 
     @Override
@@ -333,8 +295,8 @@ public class LauncherActivity extends Activity {
 
         @Keep
         @JavascriptInterface
-        public void shareScreenshot(int jsHeight) {
-            LauncherActivity.this.takeScreenshotAndShare(jsHeight);
+        public void shareImageBase64(String base64DataUrl, String caption) {
+            LauncherActivity.this.shareImageBase64(base64DataUrl, caption);
         }
     }
 }

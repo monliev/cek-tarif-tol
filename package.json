@@ -1,6 +1,6 @@
 {
   "name": "cek-tarif-tol",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "TarifTol.id - Kalkulator tarif tol Indonesia (Web PWA + Android WebView)",
   "scripts": {

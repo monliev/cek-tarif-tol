@@ -45,7 +45,7 @@
             <!-- Removed 'Pilih Ruas' step. Direct Origin-Dest Search. -->
 
             <div class="input-group">
-                <label for="gerbang-asal-trigger">Lokasi Berangkat (Gerbang Asal)</label>
+                <label for="gerbang-asal-trigger">Gerbang Asal</label>
                 <div class="custom-select-trigger" id="gerbang-asal-trigger" onclick="openSearchModal('origin')">
                     <span id="label-asal">Pilih Gerbang Asal...</span>
                     <span class="chevron">▼</span>
@@ -59,7 +59,7 @@
             </div>
 
             <div class="input-group">
-                <label for="gerbang-tujuan-trigger">Lokasi Tujuan (Gerbang Keluar)</label>
+                <label for="gerbang-tujuan-trigger">Gerbang Tujuan</label>
                 <div class="custom-select-trigger" id="gerbang-tujuan-trigger" onclick="openSearchModal('destination')">
                     <span id="label-tujuan">Pilih Gerbang Tujuan...</span>
                     <span class="chevron">▼</span>
@@ -78,7 +78,12 @@
                 <div class="price-cards">
                     <div class="price-card primary">
                         <div class="golongan-badge">Golongan I</div>
-                        <div class="vehicle-icon">🚗</div>
+                        <div id="result-route-pill" class="result-route-pill"></div>
+                        <div class="vehicle-icon" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 11L6.5 6.5C6.85 5.6 7.7 5 8.65 5H15.35C16.3 5 17.15 5.6 17.5 6.5L19 11M5 11H19M5 11C3.9 11 3 11.9 3 13V16.5C3 17.05 3.45 17.5 4 17.5H5C5.55 17.5 6 17.05 6 16.5V16H18V16.5C18 17.05 18.45 17.5 19 17.5H20C20.55 17.5 21 17.05 21 16.5V13C21 11.9 20.1 11 19 11M7.5 14C7.5 14.41 7.16 14.75 6.75 14.75C6.34 14.75 6 14.41 6 14C6 13.59 6.34 13.25 6.75 13.25C7.16 13.25 7.5 13.59 7.5 14ZM18 14C18 14.41 17.66 14.75 17.25 14.75C16.84 14.75 16.5 14.41 16.5 14C16.5 13.59 16.84 13.25 17.25 13.25C17.66 13.25 18 13.59 18 14Z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                         <div class="price">Rp <span id="price-gol-1">-</span></div>
                         <div class="desc">Sedan, Jip, Pick Up, Minibus</div>
                     </div>
@@ -104,14 +109,18 @@
                 </div>
 
                 <div id="route-breakdown" class="route-breakdown hidden"></div>
+
+                <button type="button" onclick="triggerShare()" class="share-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 12V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V12M16 6L12 2M12 2L8 6M12 2V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Bagikan Kartu Tarif</span>
+                </button>
+
                 <div class="data-version-bar">
                     <span id="data-version-note" class="data-version-note"></span>
                     <button type="button" id="ota-refresh-btn" class="ota-refresh-btn" onclick="checkRemoteUpdate(true)">Cek Update</button>
                 </div>
-
-                <button onclick="triggerShare()" class="share-btn">
-                    <span class="icon">📸</span> Bagikan Tarif (Screenshot)
-                </button>
             </div>
             <div id="empty-state" class="empty-state">
                 <p>Pilih gerbang asal dan tujuan untuk melihat akumulasi tarif.</p>
