@@ -307,7 +307,7 @@ function renderRouteSvg(route, result, network) {
 
     const intermediateNodes = proj
         .slice(1, -1)
-        .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="4.2" fill="#FFFFFF" stroke="#0B57D0" stroke-width="2"/>`)
+        .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="4.2" fill="#FFFFFF" stroke="#0075DE" stroke-width="2"/>`)
         .join('');
 
     const startPt = proj[0];
@@ -324,18 +324,18 @@ function renderRouteSvg(route, result, network) {
         <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Skema jalur tol ${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}" style="display:block; background:#F8FAFC;">
             ${gridDots.join('')}
             ${proj.length >= 2 ? `
-                <path d="${pathD}" fill="none" stroke="#0B57D0" stroke-opacity="0.16" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="${pathD}" fill="none" stroke="#0B57D0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="${pathD}" fill="none" stroke="#0075DE" stroke-opacity="0.16" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="${pathD}" fill="none" stroke="#0075DE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="${pathD}" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="7 6" stroke-linecap="round"/>
             ` : ''}
             ${intermediateNodes}
-            <circle cx="${startPt.x}" cy="${startPt.y}" r="9" fill="#0B57D0" fill-opacity="0.2"/>
-            <circle cx="${startPt.x}" cy="${startPt.y}" r="6.5" fill="#0B57D0" stroke="#FFFFFF" stroke-width="2.2"/>
-            <circle cx="${endPt.x}" cy="${endPt.y}" r="9" fill="#047857" fill-opacity="0.2"/>
-            <circle cx="${endPt.x}" cy="${endPt.y}" r="6.5" fill="#047857" stroke="#FFFFFF" stroke-width="2.2"/>
-            <text x="${startLabelX}" y="${startLabelY}" text-anchor="${startAnchor}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#0842A0">${escapeHtml(startPt.name)}</text>
-            ${proj.length > 1 ? `<text x="${endLabelX}" y="${endLabelY}" text-anchor="${endAnchor}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#047857">${escapeHtml(endPt.name)}</text>` : ''}
-            <text x="${width - 14}" y="22" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#475569">U</text>
+            <circle cx="${startPt.x}" cy="${startPt.y}" r="9" fill="#0075DE" fill-opacity="0.2"/>
+            <circle cx="${startPt.x}" cy="${startPt.y}" r="6.5" fill="#0075DE" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="${endPt.x}" cy="${endPt.y}" r="9" fill="#111111" fill-opacity="0.16"/>
+            <circle cx="${endPt.x}" cy="${endPt.y}" r="6.5" fill="#111111" stroke="#FFFFFF" stroke-width="2.2"/>
+            <text x="${startLabelX}" y="${startLabelY}" text-anchor="${startAnchor}" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0075DE">${escapeHtml(startPt.name)}</text>
+            ${proj.length > 1 ? `<text x="${endLabelX}" y="${endLabelY}" text-anchor="${endAnchor}" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#111111">${escapeHtml(endPt.name)}</text>` : ''}
+            <text x="${width - 14}" y="22" text-anchor="end" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#615D59">U</text>
         </svg>`;
 }
 
@@ -358,7 +358,7 @@ function renderRouteMapSection(route, result, network, svgSchematic) {
         heading: `Peta & Skema Jalur Tol ${route.origin} ke ${route.destination}`,
         points,
         polyline,
-        captionHtml: `<strong>Urutan lintasan gerbang (${result.path.length} titik):</strong> ${gateSequence}<br><span style="font-size:11.5px;color:#64748B;">Titik biru = gerbang masuk, titik hijau = gerbang keluar, garis biru = trase jalan tol (OpenStreetMap).</span>`,
+        captionHtml: `<strong>Urutan lintasan gerbang (${result.path.length} titik):</strong> ${gateSequence}<br><span style="font-size:12px;color:#757575;">Titik biru = gerbang masuk, titik hitam = gerbang keluar, garis biru = trase jalan tol (OpenStreetMap).</span>`,
         fallbackSvg: svgSchematic
     });
 }
@@ -502,7 +502,7 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>${sharedSeoCss()}</style>
     <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
@@ -612,9 +612,9 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
                     Sebelum masuk ke gerbang tol <strong>${escapeHtml(route.origin)}</strong>, pastikan saldo uang elektronik Anda mencukupi minimal <strong>Rp ${formatIDR(metrics.recommendedBalance)}</strong> untuk satu kali perjalanan. Kartu yang diterima di seluruh gerbang tol Indonesia meliputi Mandiri e-Money, BCA Flazz, BRI Brizzi, dan BNI TapCash.
                 </p>
                 <ul>
-                    <li><strong>Gunakan satu kartu yang sama:</strong> Pada ruas sistem transaksi tertutup atau terintegrasi antar-operator, jangan menukar kartu di tengah perjalanan karena gerbang keluar membaca rekaman gerbang masuk Anda (<a href="../panduan/pertama-kali-masuk-tol.html" style="color:#0B57D0;font-weight:700;">baca panduan pemula &amp; aturan denda 2x</a>).</li>
+                    <li><strong>Gunakan satu kartu yang sama:</strong> Pada ruas sistem transaksi tertutup atau terintegrasi antar-operator, jangan menukar kartu di tengah perjalanan karena gerbang keluar membaca rekaman gerbang masuk Anda (<a href="../panduan/pertama-kali-masuk-tol.html" style="color:#0075DE;font-weight:600;">baca panduan pemula &amp; aturan denda 2x</a>).</li>
                     <li><strong>Hindari denda saldo kurang:</strong> Kehabisan saldo di gardu tol keluar dapat memperlambat antrean dan pada ruas tertutup berisiko dikenakan tarif terjauh sesuai ketentuan operator jalan tol.</li>
-                    <li><strong>Simpan nomor darurat 14080:</strong> Jika mengalami mogok atau ban pecah di perjalanan, gunakan layanan <a href="../panduan/darurat-derek-tol.html" style="color:#0B57D0;font-weight:700;">derek gratis resmi operator tol</a> dan waspadai derek liar.</li>
+                    <li><strong>Simpan nomor darurat 14080:</strong> Jika mengalami mogok atau ban pecah di perjalanan, gunakan layanan <a href="../panduan/darurat-derek-tol.html" style="color:#0075DE;font-weight:600;">derek gratis resmi operator tol</a> dan waspadai derek liar.</li>
                 </ul>
             </div>
 
@@ -703,7 +703,7 @@ function renderDirectoryPage(allComputed, network) {
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>${sharedSeoCss()}</style>
 </head>
 <body>

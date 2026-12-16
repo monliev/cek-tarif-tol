@@ -351,7 +351,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>${sharedCss}</style>
     <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
@@ -417,7 +417,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             ${faqSectionHtml}
 
             <div class="seo-prose-box">
-                <p style="margin-bottom:0;"><strong>Referensi Sumber:</strong> Data tarif disusun dari publikasi resmi <a href="${escapeHtml(siteConfig.bpjtUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0B57D0;font-weight:800;">BPJT Kementerian PU</a>. Simpan nomor <a href="../panduan/darurat-derek-tol.html" style="color:#B91C1C;font-weight:800;">Darurat &amp; Derek Gratis 14080</a> sebelum melintas.</p>
+                <p style="margin-bottom:0;"><strong>Referensi Sumber:</strong> Data tarif disusun dari publikasi resmi <a href="${escapeHtml(siteConfig.bpjtUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0075DE;font-weight:600;">BPJT Kementerian PU</a>. Simpan nomor <a href="../panduan/darurat-derek-tol.html" style="color:#0075DE;font-weight:600;">Darurat &amp; Derek Gratis 14080</a> sebelum melintas.</p>
             </div>
 
             ${renderAppPromoCard('../')}
@@ -498,7 +498,7 @@ function renderRuasDirectoryPage(segments, ctx) {
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>${sharedCss}</style>
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 </head>

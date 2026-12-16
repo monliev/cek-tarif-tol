@@ -2018,12 +2018,91 @@ html:not(.is-android-app) body.has-web-portal #splash-screen {
 
 html:not(.is-android-app) body.has-web-portal {
     padding: 0;
-    background: #FFFFFF;
+    background: #F6F5F4;
+    color: #111111;
+    --primary-color: #0075DE;
+    --primary-dark: #005BAB;
+    --primary-soft: #E6F3FE;
+    --blue-glow: rgba(0, 117, 222, 0.14);
+    --surface: #FFFFFF;
+    --surface-alt: #F9F9F8;
+    --surface-subtle: #EDEDEB;
+    --text-main: #111111;
+    --text-secondary: #615D59;
+    --border-hairline: rgba(0, 0, 0, 0.08);
+    --radius-hero: 12px;
+    --radius-card: 12px;
+    --radius-control: 8px;
+    --radius-sm: 6px;
+}
+
+html:not(.is-android-app) body.has-web-portal,
+html:not(.is-android-app) body.has-web-portal * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 html:not(.is-android-app) body.has-web-portal .app-container {
     max-width: 1120px;
-    padding: 24px 20px 44px;
+    padding: 20px 20px 56px;
+}
+
+/* Notion product-UI elevation for the interactive calculator workspace on Web */
+html:not(.is-android-app) body.has-web-portal .composer-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+html:not(.is-android-app) body.has-web-portal .price-card.primary {
+    background: #0075DE;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+html:not(.is-android-app) body.has-web-portal .seasonal-banner {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-left: 3px solid #0075DE;
+    border-radius: 8px;
+    color: #31302E;
+}
+
+html:not(.is-android-app) body.has-web-portal .seasonal-badge {
+    background: #F6F5F4;
+    color: #31302E;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+html:not(.is-android-app) body.has-web-portal .seasonal-title {
+    color: #000000;
+}
+
+html:not(.is-android-app) body.has-web-portal .seasonal-desc {
+    color: #615D59;
+}
+
+html:not(.is-android-app) body.has-web-portal .seasonal-link {
+    color: #0075DE;
+}
+
+html:not(.is-android-app) body.has-web-portal .share-btn {
+    border-radius: 8px;
+    background: #0075DE;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+html:not(.is-android-app) body.has-web-portal .share-btn:hover {
+    background: #097FE8;
+}
+
+html:not(.is-android-app) body.has-web-portal .empty-state {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
 }
 
 .web-navbar {
@@ -2031,17 +2110,18 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     top: 0;
     z-index: 60;
     background: #FFFFFF;
-    border-bottom: 1px solid var(--border-hairline);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0px 0.7px 1.462px rgba(0, 0, 0, 0.015), 0px 3px 9px rgba(0, 0, 0, 0.03);
 }
 
 .web-navbar-inner {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 10px 18px;
+    padding: 12px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
@@ -2054,10 +2134,22 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 .web-brand {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     text-decoration: none;
-    color: var(--text-main);
+    color: #000000;
     flex-shrink: 0;
+}
+
+.web-brand .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #111111;
+    box-shadow: none;
+}
+
+.web-brand .dot {
+    color: #0075DE;
 }
 
 .web-brand-copy {
@@ -2067,15 +2159,16 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 }
 
 .web-brand-copy strong {
-    font-size: 17px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 700;
     letter-spacing: -0.02em;
+    color: #000000;
 }
 
 .web-brand-copy small {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 400;
+    color: #757575;
 }
 
 @media (max-width: 1140px) and (min-width: 980px) {
@@ -2087,7 +2180,7 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 .web-nav-links {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     overflow-x: auto;
     max-width: 100%;
 }
@@ -2095,76 +2188,95 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 .web-nav-item {
     display: inline-flex;
     align-items: center;
-    min-height: 34px;
+    min-height: 32px;
     padding: 5px 10px;
     border-radius: 6px;
-    color: #1A1A1A;
+    color: rgba(0, 0, 0, 0.6);
     text-decoration: none;
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 13.5px;
+    font-weight: 500;
     white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .web-nav-item:hover {
-    background: #F0F7F3;
-    color: #046A38;
+    background: rgba(0, 0, 0, 0.04);
+    color: #000000;
 }
 
 .web-nav-item.active {
-    background: #046A38;
-    color: #FFFFFF;
+    background: rgba(0, 0, 0, 0.06);
+    color: #000000;
+    font-weight: 600;
 }
 
 .web-nav-ctas {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex-shrink: 0;
 }
 
+/* Notion Secondary Ghost CTA (Single chromatic family: Notion Blue) */
 .web-cta-aff {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 34px;
-    padding: 5px 11px;
-    border-radius: 6px;
-    background: #C2410C;
-    color: #FFFFFF !important;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #E6F3FE;
+    color: #005BAB !important;
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
+    transition: background 0.15s ease;
 }
 
 .web-cta-aff:hover {
-    background: #9A3412;
+    background: #D6E8FD;
 }
 
+/* Notion Outlined Neutral CTA + Subtle #F64932 Dot */
 .web-cta-emergency {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 34px;
-    padding: 5px 11px;
-    border-radius: 6px;
-    background: #B91C1C;
-    color: #FFFFFF !important;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    color: #111111 !important;
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .web-cta-emergency:hover {
-    background: #991B1B;
+    background: #F6F5F4;
+    border-color: rgba(0, 0, 0, 0.24);
 }
 
+.seo-emergency-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #F64932;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+/* Open Warm Paper Hero (No solid green/blue banner block) */
 .web-hero {
-    background: #046A38;
-    color: #FFFFFF;
-    padding: 26px 20px;
-    border-bottom: 3px solid #03542C;
+    background: #F6F5F4;
+    color: #000000;
+    padding: 36px 20px 10px;
+    border-bottom: none;
 }
 
 .web-hero-inner {
@@ -2174,30 +2286,34 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 
 .web-hero-kicker {
     display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    background: rgba(255, 255, 255, 0.16);
-    color: #FFFFFF;
-    padding: 4px 10px;
-    border-radius: var(--radius-full);
-    margin-bottom: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: #FFFFFF;
+    color: #615D59;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 12px;
 }
 
 .web-hero-title {
-    font-size: clamp(24px, 3vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    margin-bottom: 8px;
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: #000000;
+    max-width: 780px;
+    margin-bottom: 10px;
 }
 
 .web-hero-lead {
-    max-width: 720px;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.92);
-    margin-bottom: 14px;
+    max-width: 680px;
+    font-size: 15.5px;
+    line-height: 1.56;
+    color: #615D59;
+    font-weight: 400;
+    margin-bottom: 16px;
 }
 
 .web-hero-stats {
@@ -2209,13 +2325,13 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 .web-stat-pill {
     display: inline-flex;
     align-items: center;
-    padding: 5px 11px;
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    font-size: 12px;
-    font-weight: 700;
-    color: #FFFFFF;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #31302E;
 }
 
 .web-workspace {
@@ -2227,7 +2343,7 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 
 @media (min-width: 920px) {
     html:not(.is-android-app) .web-workspace {
-        grid-template-columns: minmax(0, 1fr) 340px;
+        grid-template-columns: minmax(0, 1fr) 332px;
         gap: 24px;
     }
 }
@@ -2239,15 +2355,15 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     gap: 10px;
     flex-wrap: wrap;
     background: #FFFFFF;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
     padding: 10px 14px;
 }
 
 .web-calc-bar-label {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    color: #615D59;
 }
 
 .web-class-chips {
@@ -2257,19 +2373,25 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 }
 
 .web-class-chip {
-    min-height: 34px;
+    min-height: 32px;
     padding: 5px 12px;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-hairline);
-    background: var(--surface-alt);
-    color: var(--text-main);
-    font-size: 12.5px;
-    font-weight: 800;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #F6F5F4;
+    color: #31302E;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.web-class-chip:hover {
+    background: #EDEDEB;
+    color: #000000;
 }
 
 .web-class-chip.active {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
+    background: #0075DE;
+    border-color: #0075DE;
     color: #FFFFFF;
 }
 
@@ -2281,36 +2403,53 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 
 .web-side-card {
     background: #FFFFFF;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 18px;
 }
 
 .web-side-emergency {
-    background: #FEF2F2;
-    border-color: #FECACA;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-left: 3px solid #F64932;
+}
+
+.web-side-emergency .emergency-call-btn {
+    background: #0075DE;
+    color: #FFFFFF !important;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 13.5px;
+    min-height: 38px;
+    box-shadow: none;
+}
+
+.web-side-emergency .emergency-call-btn:hover {
+    background: #097FE8;
 }
 
 .web-side-kicker {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #757575;
     margin-bottom: 4px;
 }
 
 .web-side-title {
     font-size: 16px;
-    font-weight: 800;
-    color: var(--text-main);
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.015em;
     margin-bottom: 10px;
 }
 
 .web-side-desc {
-    font-size: 13px;
-    color: #7F1D1D;
-    line-height: 1.5;
-    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: #615D59;
+    line-height: 1.55;
+    margin-bottom: 12px;
 }
 
 .web-side-links {
@@ -2321,31 +2460,36 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 
 .web-side-link {
     display: block;
-    background: var(--surface-alt);
-    border: 1px solid var(--border-hairline);
-    border-radius: 14px;
+    background: #F9F9F8;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
     padding: 11px 12px;
     text-decoration: none;
-    color: var(--text-main);
+    color: #111111;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .web-side-link:hover {
-    background: var(--primary-soft);
-    border-color: var(--primary-color);
+    background: #FFFFFF;
+    border-color: rgba(0, 0, 0, 0.2);
 }
 
 .web-side-link strong {
     display: block;
     font-size: 13.5px;
-    font-weight: 800;
-    color: var(--primary-dark);
+    font-weight: 600;
+    color: #000000;
     margin-bottom: 2px;
+}
+
+.web-side-link:hover strong {
+    color: #0075DE;
 }
 
 .web-side-link span {
     display: block;
-    font-size: 12px;
-    color: var(--text-secondary);
+    font-size: 12.5px;
+    color: #615D59;
     line-height: 1.45;
 }
 
@@ -2359,56 +2503,59 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 13px;
-    border-radius: 14px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border-hairline);
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #F9F9F8;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     text-decoration: none;
-    color: var(--text-main);
+    color: #111111;
     font-size: 13.5px;
-    font-weight: 700;
+    font-weight: 500;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .web-dir-btn:hover {
-    background: var(--primary-soft);
-    border-color: var(--primary-color);
+    background: #FFFFFF;
+    border-color: rgba(0, 0, 0, 0.2);
 }
 
 .web-dir-btn strong {
-    color: var(--primary-dark);
-    font-weight: 800;
+    color: #0075DE;
+    font-weight: 600;
 }
 
 .web-side-more {
     display: inline-block;
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 13px;
-    font-weight: 800;
-    color: var(--primary-dark);
+    font-weight: 500;
+    color: #0075DE;
     text-decoration: none;
 }
 
 .web-side-more:hover {
+    color: #097FE8;
     text-decoration: underline;
 }
 
 .web-hub {
-    margin-top: 28px;
+    margin-top: 32px;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
 .web-hub-head h2 {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text-main);
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.025em;
     margin-bottom: 4px;
 }
 
 .web-hub-head p {
-    font-size: 13.5px;
-    color: var(--text-secondary);
+    font-size: 14px;
+    color: #615D59;
 }
 
 .web-hub-grid {
@@ -2425,16 +2572,17 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 
 .web-hub-col {
     background: #FFFFFF;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 18px;
 }
 
 .web-hub-col h3 {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    color: #000000;
     margin-bottom: 10px;
+    letter-spacing: -0.015em;
 }
 
 .web-hub-col ul {
@@ -2445,22 +2593,23 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 }
 
 .web-hub-col li a {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary-dark);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #31302E;
     text-decoration: none;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 .web-hub-col li a:hover {
+    color: #0075DE;
     text-decoration: underline;
 }
 
 .web-aff-section {
     background: #FFFFFF;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 20px;
 }
 
 .web-aff-head {
@@ -2469,31 +2618,30 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .web-aff-head h2 {
     font-size: 17px;
-    font-weight: 800;
-    color: var(--text-main);
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.02em;
     margin-bottom: 2px;
 }
 
 .web-aff-head p {
-    font-size: 13px;
-    color: var(--text-secondary);
+    font-size: 13.5px;
+    color: #615D59;
 }
 
 .web-aff-pill {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    background: #FFF7ED;
-    color: #9A3412;
-    border: 1px solid #FDBA74;
-    padding: 4px 10px;
-    border-radius: var(--radius-full);
+    font-size: 11.5px;
+    font-weight: 500;
+    background: #F6F5F4;
+    color: #615D59;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 3px 9px;
+    border-radius: 4px;
 }
 
 .web-aff-grid {
@@ -2518,35 +2666,32 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border-hairline);
-    border-radius: 16px;
-    padding: 13px;
+    gap: 12px;
+    background: #F9F9F8;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 14px;
 }
 
 .web-aff-badge {
     display: inline-block;
-    font-size: 10.5px;
-    font-weight: 800;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    padding: 2px 8px;
-    border-radius: var(--radius-full);
-    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #757575;
+    margin-bottom: 4px;
 }
 
 .web-aff-card h3 {
     font-size: 14px;
-    font-weight: 800;
-    color: var(--text-main);
+    font-weight: 600;
+    color: #000000;
     margin-bottom: 4px;
     line-height: 1.35;
 }
 
 .web-aff-card p {
-    font-size: 12px;
-    color: var(--text-secondary);
+    font-size: 12.5px;
+    color: #615D59;
     line-height: 1.45;
 }
 
@@ -2554,37 +2699,39 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 38px;
-    padding: 7px 12px;
-    border-radius: var(--radius-full);
-    background: #C2410C;
-    color: #FFFFFF !important;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #E6F3FE;
+    color: #005BAB !important;
     text-decoration: none;
-    font-size: 12.5px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s ease;
 }
 
 .web-aff-card a:hover {
-    background: #9A3412;
+    background: #D6E8FD;
 }
 
 .web-aff-note {
-    margin-top: 10px;
-    font-size: 11.5px;
-    color: var(--text-secondary);
+    margin-top: 12px;
+    font-size: 12px;
+    color: #757575;
 }
 
 .web-gol-card {
     background: #FFFFFF;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 20px;
 }
 
 .web-gol-card h2 {
     font-size: 16px;
-    font-weight: 800;
-    color: var(--text-main);
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.015em;
     margin-bottom: 12px;
 }
 
@@ -2601,31 +2748,33 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 }
 
 .web-gol-item {
-    background: var(--surface-alt);
-    border: 1px solid var(--border-hairline);
-    border-radius: 14px;
-    padding: 10px 12px;
+    background: #F9F9F8;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 11px 12px;
 }
 
 .web-gol-item strong {
     display: block;
     font-size: 13px;
-    font-weight: 800;
-    color: var(--primary-dark);
+    font-weight: 600;
+    color: #000000;
     margin-bottom: 3px;
 }
 
 .web-gol-item span {
     font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.4;
+    color: #615D59;
+    line-height: 1.45;
 }
 
+/* Pure White Notion Footer with 1px Hairline Border */
 .web-footer {
-    background: #0F172A;
-    color: #E2E8F0;
-    padding: 32px 20px;
-    margin-top: 24px;
+    background: #FFFFFF;
+    color: #615D59;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 40px 20px;
+    margin-top: 32px;
 }
 
 .web-footer-inner {
@@ -2633,7 +2782,7 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 28px;
 }
 
 @media (min-width: 760px) {
@@ -2644,47 +2793,55 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 
 .web-footer-brand strong {
     display: inline-block;
-    font-size: 20px;
-    font-weight: 800;
-    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+    letter-spacing: -0.02em;
     margin-bottom: 8px;
 }
 
+.web-footer-brand .dot {
+    color: #0075DE;
+}
+
 .web-footer-brand p {
-    font-size: 13px;
+    font-size: 13.5px;
     line-height: 1.6;
-    color: #CBD5E1;
+    color: #615D59;
 }
 
 .web-footer-brand a {
-    color: #93C5FD;
-    font-weight: 700;
+    color: #0075DE;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.web-footer-brand a:hover {
+    text-decoration: underline;
 }
 
 .web-footer-col {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
 }
 
 .web-footer-col h4 {
     font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #94A3B8;
+    font-weight: 600;
+    color: #000000;
     margin-bottom: 4px;
 }
 
 .web-footer-col a {
     font-size: 13.5px;
-    color: #E2E8F0;
+    color: #615D59;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .web-footer-col a:hover {
-    color: #FFFFFF;
+    color: #0075DE;
     text-decoration: underline;
 }
 

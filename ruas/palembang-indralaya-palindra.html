@@ -14,131 +14,146 @@
     <link rel="icon" type="image/png" href="../assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Editorial Highway Design System (inspired by design/read-DESIGN.md + Indonesian Toll Signage) */
-        body { padding: 0; background: #FFFFFF; color: #1A1A1A; }
-        .app-container { max-width: 1120px; padding: 28px 20px 48px; }
-        .seo-layout { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
-        @media (min-width: 940px) { .seo-layout.has-sidebar { grid-template-columns: minmax(0, 1fr) 296px; gap: 40px; } }
-        .seo-card { background: transparent; border: none; border-radius: 0; padding: 0; color: #1A1A1A; }
-        .seo-sidebar { display: flex; flex-direction: column; gap: 20px; }
-        @media (min-width: 940px) { .seo-sidebar { position: sticky; top: 76px; } }
-        .seo-side-block { border-top: 2px solid #1A1A1A; padding-top: 12px; }
-        .seo-side-block.emergency { border-top-color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-top: 3px solid #B91C1C; border-radius: 8px; padding: 14px; }
-        .seo-side-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #6B6963; margin-bottom: 10px; display: block; }
-        .seo-toc-list { display: flex; flex-direction: column; border-left: 1px solid #E5E7EB; }
-        .seo-toc-link { display: block; padding: 6px 0 6px 12px; font-size: 13px; font-weight: 600; color: #4B5563; text-decoration: none; border-left: 2px solid transparent; margin-left: -1px; }
-        .seo-toc-link:hover { color: #046A38; border-left-color: #046A38; }
+        /* Notion-Inspired Design System (Paper Warmth #F6F5F4 + Pure White #FFFFFF + Single Notion Blue #0075DE) */
+        body {
+            padding: 0;
+            background: #F6F5F4;
+            color: #111111;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        body, button, input, select, table, a {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .app-container { max-width: 1120px; padding: 32px 20px 64px; }
+        .seo-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+        @media (min-width: 940px) { .seo-layout.has-sidebar { grid-template-columns: minmax(0, 1fr) 292px; gap: 32px; } }
+        .seo-card { background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 12px; padding: 28px 24px; color: #111111; box-shadow: none; }
+        @media (min-width: 720px) { .seo-card { padding: 36px 40px; } }
+        .seo-sidebar { display: flex; flex-direction: column; gap: 16px; }
+        @media (min-width: 940px) { .seo-sidebar { position: sticky; top: 80px; } }
+        .seo-side-block { background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 12px; padding: 18px; }
+        .seo-side-block.emergency { background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 12px; padding: 18px; }
+        .seo-side-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #757575; margin-bottom: 12px; display: block; }
+        .seo-toc-list { display: flex; flex-direction: column; border-left: 1px solid rgba(0, 0, 0, 0.08); }
+        .seo-toc-link { display: block; padding: 6px 0 6px 12px; font-size: 13.5px; font-weight: 500; color: #615D59; text-decoration: none; border-left: 2px solid transparent; margin-left: -1px; transition: color 0.15s ease, border-color 0.15s ease; }
+        .seo-toc-link:hover { color: #0075DE; border-left-color: #0075DE; }
         .seo-cc-list { display: flex; flex-direction: column; gap: 10px; }
-        .seo-cc-item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 9px; border-bottom: 1px solid #FECACA; }
+        .seo-cc-item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
         .seo-cc-item:last-child { padding-bottom: 0; border-bottom: none; }
-        .seo-cc-op { font-size: 12.5px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
-        .seo-cc-seg { font-size: 11.5px; color: #6B6963; line-height: 1.35; }
-        .seo-cc-phone { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 13.5px; font-weight: 800; color: #B91C1C; text-decoration: none; font-variant-numeric: tabular-nums; }
-        .seo-cc-phone:hover { text-decoration: underline; }
-        .seo-breadcrumb { font-size: 12.5px; color: #6B6963; margin-bottom: 10px; font-weight: 600; }
-        .seo-breadcrumb a { color: #1A1A1A; text-decoration: none; font-weight: 700; }
-        .seo-breadcrumb a:hover { color: #046A38; text-decoration: underline; }
-        .seo-region-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #046A38; background: transparent; padding: 0; border-radius: 0; margin-bottom: 6px; }
-        .seo-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #1A1A1A; margin-bottom: 12px; line-height: 1.18; letter-spacing: -0.025em; }
-        .seo-lead { font-size: 15px; color: #2D2D2A; line-height: 1.68; margin-bottom: 18px; font-weight: 500; }
-        .seo-answer-box { background: #F8FAF9; border: 1px solid #DCE7E1; border-left: 4px solid #046A38; border-radius: 8px; padding: 14px 16px; margin: 14px 0 20px; font-size: 14.5px; line-height: 1.65; color: #1A1A1A; }
-        .seo-answer-box strong { color: #046A38; }
-        /* Unified Horizontal Toll Signboard Tariff Strip (replaces 4 AI dashboard cards) */
-        .seo-facts { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid #E5E7EB; border-top: 3px solid #046A38; border-radius: 8px; background: #FAFAFA; margin-bottom: 24px; overflow: hidden; }
+        .seo-cc-op { font-size: 13px; font-weight: 600; color: #111111; line-height: 1.35; }
+        .seo-cc-seg { font-size: 12px; color: #615D59; line-height: 1.4; }
+        .seo-cc-phone { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: #0075DE; text-decoration: none; font-variant-numeric: tabular-nums; }
+        .seo-cc-phone:hover { color: #097FE8; text-decoration: underline; }
+        .seo-breadcrumb { font-size: 13px; color: #757575; margin-bottom: 12px; font-weight: 500; }
+        .seo-breadcrumb a { color: #615D59; text-decoration: none; font-weight: 500; }
+        .seo-breadcrumb a:hover { color: #000000; text-decoration: underline; }
+        .seo-region-tag { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #615D59; background: #F6F5F4; border: 1px solid rgba(0, 0, 0, 0.08); padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
+        .seo-title { font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; color: #000000; margin-bottom: 12px; line-height: 1.16; letter-spacing: -0.03em; }
+        .seo-lead { font-size: 16px; color: #615D59; line-height: 1.56; margin-bottom: 20px; font-weight: 400; }
+        .seo-answer-box { background: #F2F9FF; border: 1px solid rgba(0, 117, 222, 0.14); border-radius: 8px; padding: 16px 18px; margin: 14px 0 22px; font-size: 15px; line-height: 1.6; color: #111111; }
+        .seo-answer-box strong { color: #000000; font-weight: 600; }
+        /* Clean Notion Key-Metric Strip (4 cells separated by subtle 1px hairlines) */
+        .seo-facts { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 8px; background: #F9F9F8; margin-bottom: 24px; overflow: hidden; }
         @media (min-width: 640px) { .seo-facts { grid-template-columns: repeat(4, 1fr); } }
-        .seo-fact { background: transparent; border: none; border-right: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; border-radius: 0; padding: 14px 15px; }
+        .seo-fact { background: transparent; border: none; border-right: 1px solid rgba(0, 0, 0, 0.08); border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding: 14px 16px; }
         .seo-fact:nth-child(2n) { border-right: none; }
-        @media (min-width: 640px) { .seo-fact { border-bottom: none; border-right: 1px solid #E5E7EB; } .seo-fact:nth-child(2n) { border-right: 1px solid #E5E7EB; } .seo-fact:last-child { border-right: none; } }
-        .seo-fact-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6963; margin-bottom: 5px; }
-        .seo-fact-val { font-size: 17px; font-weight: 800; color: #1A1A1A; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
-        .seo-fact-val.primary { color: #046A38; }
-        .seo-section-title { font-size: 18px; font-weight: 800; color: #1A1A1A; margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid #E5E7EB; letter-spacing: -0.015em; }
+        @media (min-width: 640px) { .seo-fact { border-bottom: none; border-right: 1px solid rgba(0, 0, 0, 0.08); } .seo-fact:nth-child(2n) { border-right: 1px solid rgba(0, 0, 0, 0.08); } .seo-fact:last-child { border-right: none; } }
+        .seo-fact-label { font-size: 11.5px; font-weight: 500; color: #757575; margin-bottom: 4px; }
+        .seo-fact-val { font-size: 17px; font-weight: 700; color: #000000; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+        .seo-fact-val.primary { color: #0075DE; }
+        .seo-section-title { font-size: 20px; font-weight: 700; color: #000000; margin: 32px 0 12px; padding-top: 22px; border-top: 1px solid rgba(0, 0, 0, 0.08); letter-spacing: -0.02em; }
         .seo-section-title.no-rule { border-top: none; padding-top: 0; margin-top: 12px; }
-        .seo-table-wrap { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 0; margin: 12px 0 20px; overflow-x: auto; }
-        .seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        .seo-table th, .seo-table td { border-bottom: 1px solid #F1F5F9; padding: 11px 14px; text-align: left; vertical-align: top; }
+        .seo-table-wrap { background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 8px; padding: 0; margin: 12px 0 22px; overflow-x: auto; }
+        .seo-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .seo-table th, .seo-table td { border-bottom: 1px solid rgba(0, 0, 0, 0.06); padding: 11px 14px; text-align: left; vertical-align: top; }
         .seo-table tr:last-child td { border-bottom: none; }
-        .seo-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6963; font-weight: 800; background: #FAFAFA; border-bottom: 1px solid #E5E7EB; }
-        .seo-table td.num { text-align: right; font-weight: 800; color: #1A1A1A; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .seo-subdesc { display: block; font-size: 11.5px; color: #6B6963; font-weight: 500; margin-top: 2px; }
-        /* Vertical Journey Timeline for Route Breakdown */
-        .seo-timeline { border-left: 2px solid #D1D5DB; margin: 14px 0 22px 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; }
-        .seo-tl-item { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px dashed #E5E7EB; }
+        .seo-table th { font-size: 12px; color: #757575; font-weight: 600; background: #F9F9F8; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+        .seo-table td.num { text-align: right; font-weight: 600; color: #000000; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-subdesc { display: block; font-size: 12px; color: #615D59; font-weight: 400; margin-top: 2px; }
+        /* Clean Vertical Timeline for Route Segments */
+        .seo-timeline { border-left: 1px solid rgba(0, 0, 0, 0.14); margin: 14px 0 24px 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .seo-tl-item { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
         .seo-tl-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .seo-tl-item::before { content: ''; position: absolute; left: -26px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #046A38; }
-        .seo-tl-seg { font-size: 14px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
-        .seo-tl-seg a { color: #1A1A1A; text-decoration: underline; text-decoration-color: #CBD5E1; text-underline-offset: 3px; }
-        .seo-tl-seg a:hover { color: #046A38; text-decoration-color: #046A38; }
-        .seo-tl-meta { font-size: 12px; color: #6B6963; margin-top: 2px; }
-        .seo-tl-price { font-size: 14px; font-weight: 800; color: #046A38; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .seo-prose-box { background: transparent; border: none; border-radius: 0; padding: 0; margin: 10px 0 18px; font-size: 14.5px; line-height: 1.72; color: #2D2D2A; }
+        .seo-tl-item::before { content: ''; position: absolute; left: -25px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF; border: 2px solid #0075DE; }
+        .seo-tl-seg { font-size: 14px; font-weight: 600; color: #111111; line-height: 1.4; }
+        .seo-tl-seg a { color: #111111; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.2); text-underline-offset: 3px; }
+        .seo-tl-seg a:hover { color: #0075DE; text-decoration-color: #0075DE; }
+        .seo-tl-meta { font-size: 12.5px; color: #615D59; margin-top: 2px; }
+        .seo-tl-price { font-size: 14px; font-weight: 600; color: #000000; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-prose-box { background: transparent; border: none; padding: 0; margin: 10px 0 18px; font-size: 15px; line-height: 1.65; color: #31302E; }
         .seo-prose-box p { margin: 0 0 12px; }
         .seo-prose-box p:last-child { margin-bottom: 0; }
         .seo-prose-box ul, .seo-prose-box ol { margin: 8px 0 12px; padding-left: 20px; }
         .seo-prose-box li { margin-bottom: 7px; }
-        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
+        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; }
         @media (min-width: 940px) { .seo-jump-links.mobile-toc-only { display: none; } }
-        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border-radius: 6px; background: #FAFAFA; border: 1px solid #E5E7EB; color: #1A1A1A; text-decoration: none; font-size: 12px; font-weight: 700; }
-        .seo-jump-pill:hover { background: #F0F7F3; border-color: #046A38; color: #046A38; }
-        .seo-callout { border-radius: 8px; padding: 14px 16px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.65; }
-        .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; color: #7F1D1D; }
-        .seo-callout.tip { background: #F0F7F3; border: 1px solid #CDE4D8; border-left: 4px solid #046A38; color: #14532D; }
-        .seo-callout.info { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #0B57D0; color: #1E3A8A; }
-        .seo-callout strong.callout-title { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-        .seo-emergency-hero { display: flex; flex-direction: column; gap: 10px; background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; border-radius: 8px; padding: 16px 18px; margin: 14px 0 20px; }
-        .seo-emergency-num { font-size: 30px; font-weight: 800; color: #991B1B; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-        .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border-radius: 8px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; }
-        .seo-call-btn:hover { background: #991B1B; }
-        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; background: #1A1A1A; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 8px; margin: 10px 0 8px; box-shadow: none; }
-        .seo-cta:hover { background: #046A38; }
-        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 42px; text-align: center; background: #FFFFFF; border: 1px solid #CBD5E1; color: #1A1A1A !important; text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 9px 16px; border-radius: 8px; margin-bottom: 10px; }
-        .seo-cta-secondary:hover { border-color: #1A1A1A; background: #FAFAFA; }
-        .seo-aff-box { background: #FAFAFA; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin: 22px 0; }
+        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 10px; border-radius: 4px; background: #F6F5F4; border: 1px solid rgba(0, 0, 0, 0.08); color: #31302E; text-decoration: none; font-size: 12.5px; font-weight: 500; }
+        .seo-jump-pill:hover { background: #E6F3FE; color: #005BAB; border-color: rgba(0, 117, 222, 0.2); }
+        /* Notion Callout Blocks (restrained neutral paper tint + hairline) */
+        .seo-callout { border-radius: 8px; padding: 14px 16px; margin: 16px 0 20px; font-size: 14px; line-height: 1.6; background: #F9F9F8; border: 1px solid rgba(0, 0, 0, 0.08); color: #31302E; }
+        .seo-callout.warn { border-left: 3px solid #F64932; }
+        .seo-callout.tip { border-left: 3px solid #0075DE; }
+        .seo-callout.info { border-left: 3px solid #0075DE; }
+        .seo-callout strong.callout-title { display: block; font-size: 14px; font-weight: 600; color: #000000; margin-bottom: 4px; }
+        .seo-emergency-hero { display: flex; flex-direction: column; gap: 12px; background: #F9F9F8; border: 1px solid rgba(0, 0, 0, 0.08); border-left: 3px solid #F64932; border-radius: 8px; padding: 18px 20px; margin: 14px 0 22px; }
+        .seo-emergency-num { font-size: 32px; font-weight: 700; color: #000000; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+        /* STRICT NOTION BUTTON SYSTEM: Primary = #0075DE, Secondary = #E6F3FE, Outlined = transparent */
+        .seo-cta, .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; text-align: center; background: #0075DE; color: #FFFFFF !important; text-decoration: none; font-weight: 500; font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; box-shadow: none; transition: background 0.15s ease; }
+        .seo-cta { display: flex; width: 100%; margin: 10px 0 8px; }
+        .seo-cta:hover, .seo-call-btn:hover { background: #097FE8; }
+        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 38px; text-align: center; background: #E6F3FE; border: 1px solid transparent; color: #005BAB !important; text-decoration: none; font-weight: 500; font-size: 14px; padding: 8px 16px; border-radius: 8px; margin-bottom: 10px; transition: background 0.15s ease; }
+        .seo-cta-secondary:hover { background: #D6E8FD; }
+        /* Shopee Affiliate Block: Calm Notion Cards + Secondary Ghost CTA (Zero orange/pink clutter) */
+        .seo-aff-box { background: #F9F9F8; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 12px; padding: 18px; margin: 24px 0; }
         .seo-aff-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-        .seo-aff-title { font-size: 15px; font-weight: 800; color: #1A1A1A; margin: 0; }
-        .seo-aff-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9A3412; }
-        .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .seo-aff-title { font-size: 16px; font-weight: 600; color: #000000; margin: 0; letter-spacing: -0.015em; }
+        .seo-aff-tag { font-size: 11.5px; font-weight: 500; color: #757575; }
+        .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         @media (min-width: 560px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
-        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 13px; }
-        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6B6963; }
-        .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
-        .seo-aff-desc { font-size: 12.5px; color: #4B5563; line-height: 1.5; margin: 0; }
-        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 6px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12.5px; font-weight: 800; margin-top: 2px; }
-        .seo-aff-link:hover { background: #9A3412; }
-        .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #6B6963; line-height: 1.5; }
-        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 20px; }
+        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 8px; padding: 14px; }
+        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 500; color: #757575; }
+        .seo-aff-name { font-size: 14px; font-weight: 600; color: #000000; line-height: 1.35; }
+        .seo-aff-desc { font-size: 13px; color: #615D59; line-height: 1.5; margin: 0; }
+        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 8px; background: #E6F3FE; color: #005BAB !important; text-decoration: none; font-size: 13px; font-weight: 500; margin-top: 2px; transition: background 0.15s ease; }
+        .seo-aff-link:hover { background: #D6E8FD; }
+        .seo-aff-disclosure { margin: 12px 0 0; font-size: 11.5px; color: #757575; line-height: 1.5; }
+        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 22px; }
         @media (min-width: 680px) { .seo-guide-grid { grid-template-columns: repeat(3, 1fr); } }
-        .seo-guide-card { display: block; background: #FAFAFA; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 15px; text-decoration: none; color: #1A1A1A; }
-        .seo-guide-card:hover { background: #F0F7F3; border-color: #046A38; }
-        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 800; color: #1A1A1A; margin-bottom: 5px; }
-        .seo-guide-card span { display: block; font-size: 12.5px; color: #4B5563; line-height: 1.5; }
+        .seo-guide-card { display: block; background: #F9F9F8; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 8px; padding: 16px; text-decoration: none; color: #111111; transition: background 0.15s ease, border-color 0.15s ease; }
+        .seo-guide-card:hover { background: #FFFFFF; border-color: rgba(0, 0, 0, 0.18); }
+        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 600; color: #000000; margin-bottom: 5px; }
+        .seo-guide-card span { display: block; font-size: 13px; color: #615D59; line-height: 1.5; }
+        /* Monochrome Restrained Tags (No rainbow pill clutter) */
         .seo-badge-row { display: inline-flex; gap: 5px; flex-wrap: wrap; }
-        .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #F1F5F9; color: #1E293B; }
-        .seo-mini-badge.ev { background: #ECFDF5; color: #065F46; }
-        .seo-mini-badge.warn { background: #FEF3C7; color: #92400E; }
-        .seo-faq-list { display: flex; flex-direction: column; border-top: 1px solid #E5E7EB; margin: 10px 0 22px; }
-        .seo-faq-details { background: transparent; border: none; border-bottom: 1px solid #E5E7EB; border-radius: 0; padding: 12px 2px; }
-        .seo-faq-summary { font-size: 14px; font-weight: 800; color: #1A1A1A; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+        .seo-mini-badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; background: #F6F5F4; border: 1px solid rgba(0, 0, 0, 0.08); color: #31302E; }
+        .seo-mini-badge.ev { background: #E6F3FE; border-color: rgba(0, 117, 222, 0.16); color: #005BAB; }
+        .seo-mini-badge.warn { background: #F6F5F4; border-color: rgba(0, 0, 0, 0.08); color: #31302E; }
+        .seo-faq-list { display: flex; flex-direction: column; border-top: 1px solid rgba(0, 0, 0, 0.08); margin: 10px 0 22px; }
+        .seo-faq-details { background: transparent; border: none; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding: 14px 2px; }
+        .seo-faq-summary { font-size: 14.5px; font-weight: 600; color: #000000; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
         .seo-faq-summary::-webkit-details-marker { display: none; }
-        .seo-faq-chevron { font-size: 13px; color: #6B6963; flex-shrink: 0; transition: transform 0.2s ease; }
+        .seo-faq-chevron { font-size: 13px; color: #757575; flex-shrink: 0; transition: transform 0.2s ease; }
         .seo-faq-details[open] .seo-faq-chevron { transform: rotate(180deg); }
-        .seo-faq-details .seo-faq-a { font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 8px 0 0; }
-        .seo-map-wrap { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #D1D5DB; background: #F8FAFC; min-height: 290px; }
+        .seo-faq-details .seo-faq-a { font-size: 14px; color: #615D59; line-height: 1.6; margin: 8px 0 0; }
+        .seo-map-wrap { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.1); background: #F9F9F8; min-height: 290px; }
         .seo-map-canvas { width: 100%; height: 320px; position: relative; z-index: 1; }
         @media (min-width: 720px) { .seo-map-canvas { height: 380px; } }
-        .seo-map-caption { margin-top: 8px; font-size: 12px; color: #6B6963; line-height: 1.55; padding: 4px 0; }
-        .seo-filter-input { width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #1A1A1A; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
-        .seo-related { display: flex; flex-direction: column; border-top: 1px solid #E5E7EB; }
-        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 9px 4px; background: transparent; border: none; border-bottom: 1px solid #F1F5F9; border-radius: 0; text-decoration: none; color: #1A1A1A; font-size: 13.5px; font-weight: 700; }
-        .seo-related a:hover { color: #046A38; background: #FAFAFA; }
-        .seo-related span.seo-rel-price { color: #046A38; font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
-        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #1A1A1A; color: #FFFFFF; border-radius: 8px; padding: 16px 18px; margin: 22px 0 8px; }
-        .seo-app-promo strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 3px; }
-        .seo-app-promo span { display: block; font-size: 12.5px; color: #CBD5E1; line-height: 1.45; }
-        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 15px; border-radius: 6px; background: #046A38; color: #FFFFFF !important; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
-        .seo-app-promo a:hover { background: #03542C; }
+        .seo-map-caption { margin-top: 8px; font-size: 12.5px; color: #615D59; line-height: 1.55; padding: 4px 0; }
+        .seo-filter-input { width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, 0.12); background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 400; margin-bottom: 12px; }
+        .seo-filter-input:focus { outline: none; border-color: #0075DE; box-shadow: 0 0 0 3px rgba(0, 117, 222, 0.12); }
+        .seo-related { display: flex; flex-direction: column; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 10px 6px; background: transparent; border: none; border-bottom: 1px solid rgba(0, 0, 0, 0.06); text-decoration: none; color: #111111; font-size: 14px; font-weight: 500; transition: background 0.15s ease; }
+        .seo-related a:hover { background: #F9F9F8; color: #0075DE; }
+        .seo-related span.seo-rel-price { color: #615D59; font-size: 13.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
+        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #F9F9F8; border: 1px solid rgba(0, 0, 0, 0.08); color: #111111; border-radius: 12px; padding: 18px 20px; margin: 24px 0 8px; }
+        .seo-app-promo strong { display: block; font-size: 15px; font-weight: 600; color: #000000; margin-bottom: 3px; }
+        .seo-app-promo span { display: block; font-size: 13px; color: #615D59; line-height: 1.5; }
+        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px 14px; border-radius: 8px; background: #0075DE; color: #FFFFFF !important; text-decoration: none; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+        .seo-app-promo a:hover { background: #097FE8; }
+        .seo-emergency-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #F64932; margin-right: 6px; flex-shrink: 0; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa tarif tol Palembang - Indralaya (Palindra) untuk kendaraan Golongan I?","acceptedAnswer":{"@type":"Answer","text":"Tarif Golongan I (mobil pribadi, sedan, jip, pikap, bus) pada ruas Palembang - Indralaya (Palindra) adalah Rp NaN untuk sekali jalan (Sistem Tertutup)."}},{"@type":"Question","name":"Apakah tol Palembang - Indralaya (Palindra) menggunakan sistem terbuka atau sistem tertutup?","acceptedAnswer":{"@type":"Answer","text":"Ruas Palembang - Indralaya (Palindra) beroperasi dengan Sistem Tertutup. Pastikan menggunakan 1 kartu e-Toll yang sama dari gerbang masuk hingga gerbang keluar agar terhindar dari denda 2x tarif terjauh."}},{"@type":"Question","name":"Gerbang tol apa saja yang ada di ruas Palembang - Indralaya (Palindra)?","acceptedAnswer":{"@type":"Answer","text":"Gerbang utama pada ruas ini meliputi: Palembang, Pamulutan, Indralaya."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://tariftol.monliev.my.id/"},{"@type":"ListItem","position":2,"name":"Direktori Ruas Tol","item":"https://tariftol.monliev.my.id/ruas/"},{"@type":"ListItem","position":3,"name":"Palembang - Indralaya (Palindra)","item":"https://tariftol.monliev.my.id/ruas/palembang-indralaya-palindra.html"}]}</script>
@@ -165,7 +180,7 @@
 
             <div class="web-nav-ctas">
                 <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" class="web-cta-aff" target="_blank" rel="sponsored noopener noreferrer" aria-label="Beli kartu e-Money / e-Toll di Shopee">Beli e-Money</a>
-                <a href="../panduan/darurat-derek-tol.html" class="web-cta-emergency">Darurat 14080</a>
+                <a href="../panduan/darurat-derek-tol.html" class="web-cta-emergency"><span class="seo-emergency-dot" aria-hidden="true"></span>Darurat 14080</a>
             </div>
         </div>
     </header>
@@ -247,7 +262,7 @@
                         var latlngs = (polyPts && polyPts.length >= 2)
                             ? polyPts
                             : pts.map(function(p){ return [p.lat, p.lng]; });
-                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.92, lineJoin: 'round' }).addTo(map);
+                        var poly = L.polyline(latlngs, { color: '#0075DE', weight: 5, opacity: 0.92, lineJoin: 'round' }).addTo(map);
                         var pinIcon = function(bg) {
                             return L.divIcon({
                                 className: '',
@@ -261,13 +276,13 @@
                             var isEnd = idx === pts.length - 1;
                             var marker;
                             if (isStart || isEnd) {
-                                marker = L.marker([p.lat, p.lng], { icon: pinIcon(isStart ? '#0B57D0' : '#047857') }).addTo(map);
+                                marker = L.marker([p.lat, p.lng], { icon: pinIcon(isStart ? '#0075DE' : '#111111') }).addTo(map);
                             } else {
                                 marker = L.circleMarker([p.lat, p.lng], {
                                     radius: 5.5,
                                     color: '#FFFFFF',
                                     weight: 2.2,
-                                    fillColor: '#2563EB',
+                                    fillColor: '#0075DE',
                                     fillOpacity: 1
                                 }).addTo(map);
                             }
@@ -359,22 +374,22 @@
             <tr>
                 <td><strong>KM 20A / 20B &amp; KM 87A / 87B</strong><span class="seo-subdesc">Trans Sumatera (Bakauheni - Palembang, Pekanbaru - Dumai, Medan - Tebing Tinggi)</span></td>
                 <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
-                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Bakauheni-Terbanggi Besar (Bakter), SPBU &amp; SPKLU</span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#31302E;">Bakauheni-Terbanggi Besar (Bakter), SPBU &amp; SPKLU</span></td>
             </tr>
             <tr>
                 <td><strong>KM 163A / 172B &amp; KM 215B</strong><span class="seo-subdesc">Trans Sumatera (Bakauheni - Palembang, Pekanbaru - Dumai, Medan - Tebing Tinggi)</span></td>
                 <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
-                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Terbanggi Besar-Pematang Panggang-Kayu Agung (Terpeka), SPBU &amp; SPKLU</span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#31302E;">Terbanggi Besar-Pematang Panggang-Kayu Agung (Terpeka), SPBU &amp; SPKLU</span></td>
             </tr>
             <tr>
                 <td><strong>KM 277A / 311A</strong><span class="seo-subdesc">Trans Sumatera (Bakauheni - Palembang, Pekanbaru - Dumai, Medan - Tebing Tinggi)</span></td>
                 <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
-                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Terpeka arah Palembang, SPBU &amp; SPKLU</span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#31302E;">Terpeka arah Palembang, SPBU &amp; SPKLU</span></td>
             </tr></tbody>
                 </table>
             </div>
-            <p style="font-size:12.5px; color:#475569; margin:-8px 0 14px;">
-                Ingin tahu beda Tipe A/B/C serta kode Jalur A vs B? Baca <a href="../panduan/rest-area-spklu.html" style="color:#0B57D0;font-weight:800;">Panduan Lengkap Rest Area &amp; SPKLU EV &rarr;</a>
+            <p style="font-size:13px; color:#615D59; margin:-8px 0 16px;">
+                Ingin tahu beda Tipe A/B/C serta kode Jalur A vs B? Baca <a href="../panduan/rest-area-spklu.html" style="color:#0075DE;font-weight:600;">Panduan Lengkap Rest Area &amp; SPKLU EV &rarr;</a>
             </p>
         </section>
             
@@ -446,7 +461,7 @@
         </details></section>
 
             <div class="seo-prose-box">
-                <p style="margin-bottom:0;"><strong>Referensi Sumber:</strong> Data tarif disusun dari publikasi resmi <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer" style="color:#0B57D0;font-weight:800;">BPJT Kementerian PU</a>. Simpan nomor <a href="../panduan/darurat-derek-tol.html" style="color:#B91C1C;font-weight:800;">Darurat &amp; Derek Gratis 14080</a> sebelum melintas.</p>
+                <p style="margin-bottom:0;"><strong>Referensi Sumber:</strong> Data tarif disusun dari publikasi resmi <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer" style="color:#0075DE;font-weight:600;">BPJT Kementerian PU</a>. Simpan nomor <a href="../panduan/darurat-derek-tol.html" style="color:#0075DE;font-weight:600;">Darurat &amp; Derek Gratis 14080</a> sebelum melintas.</p>
             </div>
 
             
@@ -468,7 +483,7 @@
             </div>
             
         <div class="seo-side-block emergency">
-            <span class="seo-side-label" style="color:#991B1B;">Call Center Darurat Ruas Ini</span>
+            <span class="seo-side-label"><span class="seo-emergency-dot" aria-hidden="true"></span>Call Center Darurat Ruas Ini</span>
             <div class="seo-cc-list">
         <div class="seo-cc-item">
             <span class="seo-cc-op">PT Waskita Sriwijaya Tol &amp; Hutama Karya (Sumsel)</span>
@@ -476,7 +491,7 @@
             <a href="tel:08118886600" class="seo-cc-phone">Hubungi 0811-888-6600</a>
             <span class="seo-cc-seg">Alternatif: (0711) 5733-100 (Palindra)</span>
         </div></div>
-            <a href="../panduan/darurat-derek-tol.html" style="display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:#991B1B;text-decoration:none;">Lihat semua kontak BUJT &rarr;</a>
+            <a href="../panduan/darurat-derek-tol.html" style="display:inline-block;margin-top:12px;font-size:12.5px;font-weight:500;color:#0075DE;text-decoration:none;">Lihat semua kontak BUJT &rarr;</a>
         </div>
             <div class="seo-side-block">
                 <span class="seo-side-label">Daftar Isi</span>
