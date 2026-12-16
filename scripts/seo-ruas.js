@@ -4,6 +4,7 @@ const {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderInteractiveOsmMap,
     renderAffiliateBlock,
     renderCorridorRestAreas,
     renderFaqSection
@@ -160,9 +161,30 @@ function buildSegmentConnections(segments, network) {
 }
 
 function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
-    const { baseUrl, sharedCss, siteConfig, affiliates, restAreasData, metadata } = ctx;
+    const { baseUrl, sharedCss, siteConfig, affiliates, restAreasData, metadata, gateCoords, routeGeometries } = ctx;
     const canonical = `${baseUrl}/ruas/${seg.slug}.html`;
     const year = (metadata.lastUpdated || '2026').slice(0, 4);
+
+    const coords = gateCoords || {};
+    const ruasPoints = [];
+    const seenPts = new Set();
+    for (const g of seg.gates || []) {
+        const c = coords[g];
+        if (!c || seenPts.has(g)) continue;
+        seenPts.add(g);
+        ruasPoints.push({ name: g, lat: Number(c.lat.toFixed(5)), lng: Number(c.lng.toFixed(5)) });
+    }
+    const ruasPolyline = routeGeometries && routeGeometries.ruas ? routeGeometries.ruas[seg.slug] : null;
+    const ruasMapHtml = ruasPoints.length >= 2
+        ? renderInteractiveOsmMap({
+            sectionId: 'peta-ruas',
+            heading: `Peta Ruas Tol ${seg.name}`,
+            points: ruasPoints,
+            polyline: ruasPolyline,
+            captionHtml: `<strong>Gerbang pada ruas ini (${ruasPoints.length} titik):</strong> ${ruasPoints.map((p) => escapeHtml(p.name)).join(' &rarr; ')}<br><span style="font-size:11.5px;color:#64748B;">Garis biru = trase jalan tol, titik penanda = gerbang tol (OpenStreetMap).</span>`,
+            fallbackSvg: ''
+        })
+        : '';
 
     const tariffHeadline = seg.kind === 'closed' && seg.minGol1 !== seg.maxGol1
         ? `Rp ${formatIDR(seg.minGol1)} – Rp ${formatIDR(seg.maxGol1)}`
@@ -346,6 +368,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             </div>
 
             <nav class="seo-jump-links" aria-label="Navigasi bagian ruas">
+                ${ruasMapHtml ? '<a class="seo-jump-pill" href="#peta-ruas">Peta Ruas</a>' : ''}
                 <a class="seo-jump-pill" href="#tarif-ruas">Tarif &amp; Gerbang</a>
                 ${connectedSegs.length > 0 ? '<a class="seo-jump-pill" href="#koneksi-ruas">Koneksi Ruas</a>' : ''}
                 ${restAreasHtml ? '<a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
@@ -371,6 +394,8 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                     <div class="seo-fact-val">${seg.gates.length} Gerbang</div>
                 </div>
             </section>
+
+            ${ruasMapHtml}
 
             <h2 id="tarif-ruas" class="seo-section-title">Rincian Tarif &amp; Daftar Gerbang</h2>
             ${tariffTableHtml}

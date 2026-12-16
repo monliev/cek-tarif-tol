@@ -156,6 +156,100 @@ function renderAppPromoCard(prefix) {
         </aside>`;
 }
 
+function renderInteractiveOsmMap({ sectionId = 'peta-rute', heading, points, polyline, captionHtml, fallbackSvg }) {
+    if ((!Array.isArray(points) || points.length === 0) && !fallbackSvg) return '';
+    const mapId = `${sectionId}-canvas`;
+    const pointsAttr = escapeHtml(JSON.stringify(points || []));
+    const polyAttr = Array.isArray(polyline) && polyline.length >= 2 ? escapeHtml(JSON.stringify(polyline)) : '';
+
+    const mapScript = Array.isArray(points) && points.length >= 2 ? `
+            <script>
+            (function(){
+                var el = document.getElementById('${mapId}');
+                if (!el) return;
+                var loaded = false;
+                function initMap() {
+                    if (loaded) return;
+                    loaded = true;
+                    var pts = [];
+                    var polyPts = [];
+                    try { pts = JSON.parse(el.getAttribute('data-points') || '[]'); } catch (e) { return; }
+                    try { polyPts = JSON.parse(el.getAttribute('data-polyline') || '[]'); } catch (e) { polyPts = []; }
+                    if (pts.length < 2) return;
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+                    document.head.appendChild(link);
+                    var script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+                    script.onload = function() {
+                        if (typeof window.L === 'undefined') return;
+                        el.innerHTML = '';
+                        var map = L.map(el, { scrollWheelZoom: false });
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            maxZoom: 18,
+                            attribution: '&copy; OpenStreetMap'
+                        }).addTo(map);
+                        L.control.scale({ imperial: false, maxWidth: 110 }).addTo(map);
+                        var latlngs = (polyPts && polyPts.length >= 2)
+                            ? polyPts
+                            : pts.map(function(p){ return [p.lat, p.lng]; });
+                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.92, lineJoin: 'round' }).addTo(map);
+                        var pinIcon = function(bg) {
+                            return L.divIcon({
+                                className: '',
+                                html: '<div style="width:16px;height:16px;border-radius:50%;background:' + bg + ';border:3px solid #FFFFFF;box-shadow:0 2px 6px rgba(15,23,42,0.35);"></div>',
+                                iconSize: [16, 16],
+                                iconAnchor: [8, 8]
+                            });
+                        };
+                        pts.forEach(function(p, idx){
+                            var isStart = idx === 0;
+                            var isEnd = idx === pts.length - 1;
+                            var marker;
+                            if (isStart || isEnd) {
+                                marker = L.marker([p.lat, p.lng], { icon: pinIcon(isStart ? '#0B57D0' : '#047857') }).addTo(map);
+                            } else {
+                                marker = L.circleMarker([p.lat, p.lng], {
+                                    radius: 5.5,
+                                    color: '#FFFFFF',
+                                    weight: 2.2,
+                                    fillColor: '#2563EB',
+                                    fillOpacity: 1
+                                }).addTo(map);
+                            }
+                            var label = isStart ? 'Masuk: ' + p.name : (isEnd ? 'Keluar: ' + p.name : p.name);
+                            marker.bindTooltip(label, { direction: 'top', offset: [0, -8] });
+                        });
+                        map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 13 });
+                    };
+                    document.head.appendChild(script);
+                }
+                if ('IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function(entries){
+                        if (entries[0] && entries[0].isIntersecting) {
+                            obs.disconnect();
+                            initMap();
+                        }
+                    }, { rootMargin: '240px' });
+                    obs.observe(el);
+                } else {
+                    initMap();
+                }
+            })();
+            </script>` : '';
+
+    return `
+            <section id="${escapeHtml(sectionId)}" class="seo-svg-box" aria-label="${escapeHtml(heading)}">
+                <h2 class="seo-section-title" style="margin-top:4px;">${escapeHtml(heading)}</h2>
+                <div class="seo-map-wrap">
+                    <div id="${mapId}" class="seo-map-canvas" data-points="${pointsAttr}" data-polyline="${polyAttr}">${fallbackSvg || ''}</div>
+                </div>
+                <div class="seo-map-caption">${captionHtml}</div>
+                ${mapScript}
+            </section>`;
+}
+
 function renderAffiliateBlock(affiliates, category, heading, maxItems = 4) {
     if (!affiliates || !Array.isArray(affiliates.products)) return '';
     const matching = affiliates.products
@@ -894,6 +988,7 @@ module.exports = {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderInteractiveOsmMap,
     renderAffiliateBlock,
     renderCorridorRestAreas,
     renderFaqSection,

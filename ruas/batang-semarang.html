@@ -151,6 +151,7 @@
             </div>
 
             <nav class="seo-jump-links" aria-label="Navigasi bagian ruas">
+                <a class="seo-jump-pill" href="#peta-ruas">Peta Ruas</a>
                 <a class="seo-jump-pill" href="#tarif-ruas">Tarif &amp; Gerbang</a>
                 <a class="seo-jump-pill" href="#koneksi-ruas">Koneksi Ruas</a>
                 <a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>
@@ -175,6 +176,91 @@
                     <div class="seo-fact-label">Jumlah Gerbang</div>
                     <div class="seo-fact-val">3 Gerbang</div>
                 </div>
+            </section>
+
+            
+            <section id="peta-ruas" class="seo-svg-box" aria-label="Peta Ruas Tol Batang - Semarang">
+                <h2 class="seo-section-title" style="margin-top:4px;">Peta Ruas Tol Batang - Semarang</h2>
+                <div class="seo-map-wrap">
+                    <div id="peta-ruas-canvas" class="seo-map-canvas" data-points="[{&quot;name&quot;:&quot;Batang/Pasekaran&quot;,&quot;lat&quot;:-6.9255,&quot;lng&quot;:109.7574},{&quot;name&quot;:&quot;Kendal&quot;,&quot;lat&quot;:-6.9901,&quot;lng&quot;:110.1667},{&quot;name&quot;:&quot;Semarang/Kalikangkung&quot;,&quot;lat&quot;:-6.9934,&quot;lng&quot;:110.3168}]" data-polyline="[[-6.9252,109.7579],[-6.9245,109.7619],[-6.9321,109.7655],[-6.9341,109.7729],[-6.9471,109.7791],[-6.9526,109.807],[-6.9448,109.8093],[-6.9447,109.8194],[-6.9694,109.8665],[-6.9712,109.8798],[-6.9782,109.8928],[-6.9795,109.9132],[-6.9734,109.9216],[-6.9677,109.9404],[-6.9689,109.9657],[-6.9747,109.9779],[-6.9783,109.996],[-6.9702,110.0121],[-6.9735,110.0376],[-6.97,110.045],[-6.9702,110.0557],[-6.9725,110.0556],[-6.9765,110.064],[-6.9828,110.0975],[-6.9929,110.1856],[-6.9735,110.254],[-6.9705,110.2833],[-6.9722,110.2788],[-6.9744,110.2798],[-6.9736,110.2541],[-6.9926,110.1894],[-6.9901,110.1667],[-6.9905,110.1618],[-6.9849,110.1584],[-6.9851,110.1476],[-6.9847,110.1581],[-6.9892,110.1632],[-6.9926,110.1884],[-6.9736,110.2537],[-6.9726,110.2772],[-6.9683,110.2854],[-6.9734,110.2981],[-6.9724,110.3126],[-6.9768,110.3308],[-6.983,110.3282],[-6.9883,110.3292],[-6.9948,110.3251],[-6.9981,110.3199],[-6.9956,110.3158]]"></div>
+                </div>
+                <div class="seo-map-caption"><strong>Gerbang pada ruas ini (3 titik):</strong> Batang/Pasekaran &rarr; Kendal &rarr; Semarang/Kalikangkung<br><span style="font-size:11.5px;color:#64748B;">Garis biru = trase jalan tol, titik penanda = gerbang tol (OpenStreetMap).</span></div>
+                
+            <script>
+            (function(){
+                var el = document.getElementById('peta-ruas-canvas');
+                if (!el) return;
+                var loaded = false;
+                function initMap() {
+                    if (loaded) return;
+                    loaded = true;
+                    var pts = [];
+                    var polyPts = [];
+                    try { pts = JSON.parse(el.getAttribute('data-points') || '[]'); } catch (e) { return; }
+                    try { polyPts = JSON.parse(el.getAttribute('data-polyline') || '[]'); } catch (e) { polyPts = []; }
+                    if (pts.length < 2) return;
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+                    document.head.appendChild(link);
+                    var script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+                    script.onload = function() {
+                        if (typeof window.L === 'undefined') return;
+                        el.innerHTML = '';
+                        var map = L.map(el, { scrollWheelZoom: false });
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            maxZoom: 18,
+                            attribution: '&copy; OpenStreetMap'
+                        }).addTo(map);
+                        L.control.scale({ imperial: false, maxWidth: 110 }).addTo(map);
+                        var latlngs = (polyPts && polyPts.length >= 2)
+                            ? polyPts
+                            : pts.map(function(p){ return [p.lat, p.lng]; });
+                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.92, lineJoin: 'round' }).addTo(map);
+                        var pinIcon = function(bg) {
+                            return L.divIcon({
+                                className: '',
+                                html: '<div style="width:16px;height:16px;border-radius:50%;background:' + bg + ';border:3px solid #FFFFFF;box-shadow:0 2px 6px rgba(15,23,42,0.35);"></div>',
+                                iconSize: [16, 16],
+                                iconAnchor: [8, 8]
+                            });
+                        };
+                        pts.forEach(function(p, idx){
+                            var isStart = idx === 0;
+                            var isEnd = idx === pts.length - 1;
+                            var marker;
+                            if (isStart || isEnd) {
+                                marker = L.marker([p.lat, p.lng], { icon: pinIcon(isStart ? '#0B57D0' : '#047857') }).addTo(map);
+                            } else {
+                                marker = L.circleMarker([p.lat, p.lng], {
+                                    radius: 5.5,
+                                    color: '#FFFFFF',
+                                    weight: 2.2,
+                                    fillColor: '#2563EB',
+                                    fillOpacity: 1
+                                }).addTo(map);
+                            }
+                            var label = isStart ? 'Masuk: ' + p.name : (isEnd ? 'Keluar: ' + p.name : p.name);
+                            marker.bindTooltip(label, { direction: 'top', offset: [0, -8] });
+                        });
+                        map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 13 });
+                    };
+                    document.head.appendChild(script);
+                }
+                if ('IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function(entries){
+                        if (entries[0] && entries[0].isIntersecting) {
+                            obs.disconnect();
+                            initMap();
+                        }
+                    }, { rootMargin: '240px' });
+                    obs.observe(el);
+                } else {
+                    initMap();
+                }
+            })();
+            </script>
             </section>
 
             <h2 id="tarif-ruas" class="seo-section-title">Rincian Tarif &amp; Daftar Gerbang</h2>

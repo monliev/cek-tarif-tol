@@ -6,6 +6,7 @@
   "scripts": {
     "sync": "node scripts/sync-assets.js",
     "enrich:geo": "node scripts/enrich-geo.js",
+    "fetch:geo": "node scripts/fetch-route-geometries.js",
     "build:seo": "node scripts/generate-seo-pages.js",
     "check:bpjt": "node scripts/check-bpjt-updates.js",
     "test:accuracy": "node tests/tariff_accuracy.test.js",

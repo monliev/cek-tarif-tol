@@ -151,6 +151,7 @@
             </div>
 
             <nav class="seo-jump-links" aria-label="Navigasi bagian ruas">
+                <a class="seo-jump-pill" href="#peta-ruas">Peta Ruas</a>
                 <a class="seo-jump-pill" href="#tarif-ruas">Tarif &amp; Gerbang</a>
                 <a class="seo-jump-pill" href="#koneksi-ruas">Koneksi Ruas</a>
                 <a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>
@@ -175,6 +176,91 @@
                     <div class="seo-fact-label">Jumlah Gerbang</div>
                     <div class="seo-fact-val">5 Gerbang</div>
                 </div>
+            </section>
+
+            
+            <section id="peta-ruas" class="seo-svg-box" aria-label="Peta Ruas Tol Jakarta - Tangerang">
+                <h2 class="seo-section-title" style="margin-top:4px;">Peta Ruas Tol Jakarta - Tangerang</h2>
+                <div class="seo-map-wrap">
+                    <div id="peta-ruas-canvas" class="seo-map-canvas" data-points="[{&quot;name&quot;:&quot;Tomang&quot;,&quot;lat&quot;:-6.1823,&quot;lng&quot;:106.7942},{&quot;name&quot;:&quot;Karang Tengah&quot;,&quot;lat&quot;:-6.2007,&quot;lng&quot;:106.7166},{&quot;name&quot;:&quot;Tangerang&quot;,&quot;lat&quot;:-6.2208,&quot;lng&quot;:106.6311},{&quot;name&quot;:&quot;Bitung&quot;,&quot;lat&quot;:-6.2248,&quot;lng&quot;:106.5653},{&quot;name&quot;:&quot;Cikupa&quot;,&quot;lat&quot;:-6.2121,&quot;lng&quot;:106.5194}]" data-polyline="[[-6.1819,106.7937],[-6.1849,106.7894],[-6.1856,106.782],[-6.1898,106.7702],[-6.1917,106.7422],[-6.1927,106.7422],[-6.1868,106.7428],[-6.1867,106.7388],[-6.1849,106.7386],[-6.1857,106.731],[-6.1845,106.7287],[-6.1873,106.7242],[-6.1962,106.7239],[-6.1995,106.7213],[-6.1978,106.7187],[-6.2008,106.7168],[-6.1976,106.7186],[-6.1995,106.7213],[-6.2036,106.7185],[-6.2037,106.7087],[-6.2049,106.7079],[-6.2032,106.7051],[-6.2102,106.6944],[-6.2176,106.6683],[-6.2219,106.6405],[-6.2233,106.6385],[-6.2228,106.6353],[-6.2263,106.6382],[-6.2205,106.6332],[-6.2212,106.6314],[-6.2206,106.6331],[-6.2196,106.6323],[-6.2202,106.6361],[-6.2228,106.6389],[-6.2251,106.6119],[-6.2218,106.5665],[-6.219,106.5658],[-6.2181,106.5634],[-6.2219,106.5617],[-6.2257,106.5652],[-6.226,106.5675],[-6.2222,106.5667],[-6.2219,106.5618],[-6.2246,106.5546],[-6.2248,106.5458],[-6.2215,106.5403],[-6.2201,106.5304],[-6.2281,106.5257],[-6.2296,106.5179],[-6.2291,106.517],[-6.229,106.5194],[-6.226,106.5196],[-6.2201,106.5166],[-6.2184,106.5182],[-6.2124,106.5194]]"></div>
+                </div>
+                <div class="seo-map-caption"><strong>Gerbang pada ruas ini (5 titik):</strong> Tomang &rarr; Karang Tengah &rarr; Tangerang &rarr; Bitung &rarr; Cikupa<br><span style="font-size:11.5px;color:#64748B;">Garis biru = trase jalan tol, titik penanda = gerbang tol (OpenStreetMap).</span></div>
+                
+            <script>
+            (function(){
+                var el = document.getElementById('peta-ruas-canvas');
+                if (!el) return;
+                var loaded = false;
+                function initMap() {
+                    if (loaded) return;
+                    loaded = true;
+                    var pts = [];
+                    var polyPts = [];
+                    try { pts = JSON.parse(el.getAttribute('data-points') || '[]'); } catch (e) { return; }
+                    try { polyPts = JSON.parse(el.getAttribute('data-polyline') || '[]'); } catch (e) { polyPts = []; }
+                    if (pts.length < 2) return;
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+                    document.head.appendChild(link);
+                    var script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+                    script.onload = function() {
+                        if (typeof window.L === 'undefined') return;
+                        el.innerHTML = '';
+                        var map = L.map(el, { scrollWheelZoom: false });
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            maxZoom: 18,
+                            attribution: '&copy; OpenStreetMap'
+                        }).addTo(map);
+                        L.control.scale({ imperial: false, maxWidth: 110 }).addTo(map);
+                        var latlngs = (polyPts && polyPts.length >= 2)
+                            ? polyPts
+                            : pts.map(function(p){ return [p.lat, p.lng]; });
+                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.92, lineJoin: 'round' }).addTo(map);
+                        var pinIcon = function(bg) {
+                            return L.divIcon({
+                                className: '',
+                                html: '<div style="width:16px;height:16px;border-radius:50%;background:' + bg + ';border:3px solid #FFFFFF;box-shadow:0 2px 6px rgba(15,23,42,0.35);"></div>',
+                                iconSize: [16, 16],
+                                iconAnchor: [8, 8]
+                            });
+                        };
+                        pts.forEach(function(p, idx){
+                            var isStart = idx === 0;
+                            var isEnd = idx === pts.length - 1;
+                            var marker;
+                            if (isStart || isEnd) {
+                                marker = L.marker([p.lat, p.lng], { icon: pinIcon(isStart ? '#0B57D0' : '#047857') }).addTo(map);
+                            } else {
+                                marker = L.circleMarker([p.lat, p.lng], {
+                                    radius: 5.5,
+                                    color: '#FFFFFF',
+                                    weight: 2.2,
+                                    fillColor: '#2563EB',
+                                    fillOpacity: 1
+                                }).addTo(map);
+                            }
+                            var label = isStart ? 'Masuk: ' + p.name : (isEnd ? 'Keluar: ' + p.name : p.name);
+                            marker.bindTooltip(label, { direction: 'top', offset: [0, -8] });
+                        });
+                        map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 13 });
+                    };
+                    document.head.appendChild(script);
+                }
+                if ('IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function(entries){
+                        if (entries[0] && entries[0].isIntersecting) {
+                            obs.disconnect();
+                            initMap();
+                        }
+                    }, { rootMargin: '240px' });
+                    obs.observe(el);
+                } else {
+                    initMap();
+                }
+            })();
+            </script>
             </section>
 
             <h2 id="tarif-ruas" class="seo-section-title">Rincian Tarif &amp; Daftar Gerbang</h2>

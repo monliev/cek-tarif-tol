@@ -8,6 +8,7 @@ const {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderInteractiveOsmMap,
     renderAffiliateBlock,
     renderCorridorRestAreas,
     renderFaqSection,
@@ -30,6 +31,7 @@ const NETWORK_PATH = path.join(ROOT, 'data', 'toll_network.json');
 const SITE_CONFIG_PATH = path.join(ROOT, 'data', 'site_config.json');
 const REST_AREAS_PATH = path.join(ROOT, 'data', 'rest_areas.json');
 const AFFILIATES_PATH = path.join(ROOT, 'data', 'affiliates.json');
+const GEOMETRIES_PATH = path.join(ROOT, 'data', 'route_geometries.json');
 const RUTE_DIR = path.join(ROOT, 'rute');
 const RUAS_DIR = path.join(ROOT, 'ruas');
 const PANDUAN_DIR = path.join(ROOT, 'panduan');
@@ -39,6 +41,9 @@ const ROBOTS_PATH = path.join(ROOT, 'robots.txt');
 const SITE_CONFIG = JSON.parse(fs.readFileSync(SITE_CONFIG_PATH, 'utf8'));
 const REST_AREAS = JSON.parse(fs.readFileSync(REST_AREAS_PATH, 'utf8'));
 const AFFILIATES = JSON.parse(fs.readFileSync(AFFILIATES_PATH, 'utf8'));
+const ROUTE_GEOMETRIES = fs.existsSync(GEOMETRIES_PATH)
+    ? JSON.parse(fs.readFileSync(GEOMETRIES_PATH, 'utf8'))
+    : { routes: {}, ruas: {} };
 const BASE_URL = (process.env.SITE_URL || SITE_CONFIG.siteUrl || 'https://monliev.github.io/cek-tarif-tol').replace(/\/+$/, '');
 
 const CURATED_ROUTES = [
@@ -344,79 +349,15 @@ function renderRouteMapSection(route, result, network, svgSchematic) {
     if (points.length === 0 && !svgSchematic) return '';
 
     const gateSequence = result.path.map(escapeHtml).join(' &rarr; ');
-    const pointsJsonAttr = escapeHtml(JSON.stringify(points));
-
-    const mapScript = points.length >= 2 ? `
-            <script>
-            (function(){
-                var el = document.getElementById('route-map');
-                if (!el) return;
-                var loaded = false;
-                function initMap() {
-                    if (loaded) return;
-                    loaded = true;
-                    var pts = [];
-                    try { pts = JSON.parse(el.getAttribute('data-points') || '[]'); } catch (e) { return; }
-                    if (pts.length < 2) return;
-                    var link = document.createElement('link');
-                    link.rel = 'stylesheet';
-                    link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
-                    document.head.appendChild(link);
-                    var script = document.createElement('script');
-                    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
-                    script.onload = function() {
-                        if (typeof window.L === 'undefined') return;
-                        el.innerHTML = '';
-                        var map = L.map(el, { scrollWheelZoom: false });
-                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                            maxZoom: 18,
-                            attribution: '&copy; OpenStreetMap'
-                        }).addTo(map);
-                        var latlngs = pts.map(function(p){ return [p.lat, p.lng]; });
-                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.9 }).addTo(map);
-                        pts.forEach(function(p, idx){
-                            var isStart = idx === 0;
-                            var isEnd = idx === pts.length - 1;
-                            var marker = L.circleMarker([p.lat, p.lng], {
-                                radius: (isStart || isEnd) ? 8 : 5,
-                                color: '#FFFFFF',
-                                weight: 2.5,
-                                fillColor: isStart ? '#0B57D0' : (isEnd ? '#047857' : '#3B82F6'),
-                                fillOpacity: 1
-                            }).addTo(map);
-                            var label = isStart ? 'Masuk: ' + p.name : (isEnd ? 'Keluar: ' + p.name : p.name);
-                            marker.bindTooltip(label, { direction: 'top', offset: [0, -6] });
-                        });
-                        map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 13 });
-                    };
-                    document.head.appendChild(script);
-                }
-                if ('IntersectionObserver' in window) {
-                    var obs = new IntersectionObserver(function(entries){
-                        if (entries[0] && entries[0].isIntersecting) {
-                            obs.disconnect();
-                            initMap();
-                        }
-                    }, { rootMargin: '240px' });
-                    obs.observe(el);
-                } else {
-                    initMap();
-                }
-            })();
-            </script>` : '';
-
-    return `
-            <section id="peta-rute" class="seo-svg-box" aria-label="Peta jalur rute tol">
-                <h2 class="seo-section-title" style="margin-top:4px;">Peta &amp; Skema Jalur Tol ${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}</h2>
-                <div class="seo-map-wrap">
-                    <div id="route-map" class="seo-map-canvas" data-points="${pointsJsonAttr}">${svgSchematic || ''}</div>
-                </div>
-                <div class="seo-map-caption">
-                    <strong>Urutan lintasan gerbang (${result.path.length} titik):</strong> ${gateSequence}<br>
-                    <span style="font-size:11.5px;color:#64748B;">Titik biru = gerbang masuk, titik hijau = gerbang keluar, garis biru = lintasan koridor tol (OpenStreetMap).</span>
-                </div>
-                ${mapScript}
-            </section>`;
+    const polyline = ROUTE_GEOMETRIES && ROUTE_GEOMETRIES.routes ? ROUTE_GEOMETRIES.routes[route.slug] : null;
+    return renderInteractiveOsmMap({
+        sectionId: 'peta-rute',
+        heading: `Peta & Skema Jalur Tol ${route.origin} ke ${route.destination}`,
+        points,
+        polyline,
+        captionHtml: `<strong>Urutan lintasan gerbang (${result.path.length} titik):</strong> ${gateSequence}<br><span style="font-size:11.5px;color:#64748B;">Titik biru = gerbang masuk, titik hijau = gerbang keluar, garis biru = trase jalan tol (OpenStreetMap).</span>`,
+        fallbackSvg: svgSchematic
+    });
 }
 
 function sharedSeoCss() {
@@ -886,6 +827,8 @@ function main() {
         affiliates: AFFILIATES,
         restAreasData: REST_AREAS,
         metadata: network.metadata,
+        gateCoords: network.gateCoords || {},
+        routeGeometries: ROUTE_GEOMETRIES,
         routeCount: allComputed.length
     };
 
@@ -919,4 +862,8 @@ function main() {
     console.log(`SEO generation complete: ${allComputed.length} route pages + ${allSegments.length} ruas pages + 4 panduan pages + tentang/kontak + sitemap.xml + robots.txt`);
 }
 
-main();
+if (require.main === module) {
+    main();
+}
+
+module.exports = { CURATED_ROUTES };

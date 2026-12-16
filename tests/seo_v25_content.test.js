@@ -145,7 +145,7 @@ test('sitemap.xml registers rute, ruas, panduan, trust pages and stays consisten
 
 test('Web SEO directories and affiliate data are NOT bundled into Android APK assets', () => {
     const assetsDir = path.join(ROOT, 'app', 'src', 'main', 'assets');
-    for (const webOnly of ['rute', 'ruas', 'panduan', 'tentang.html', 'kontak.html', 'data/affiliates.json', 'data/rest_areas.json']) {
+    for (const webOnly of ['rute', 'ruas', 'panduan', 'tentang.html', 'kontak.html', 'data/affiliates.json', 'data/rest_areas.json', 'data/route_geometries.json']) {
         assert.ok(!fs.existsSync(path.join(assetsDir, webOnly)), `Web-only asset leaked into Android assets: ${webOnly}`);
     }
 });

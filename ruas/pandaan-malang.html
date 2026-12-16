@@ -151,6 +151,7 @@
             </div>
 
             <nav class="seo-jump-links" aria-label="Navigasi bagian ruas">
+                <a class="seo-jump-pill" href="#peta-ruas">Peta Ruas</a>
                 <a class="seo-jump-pill" href="#tarif-ruas">Tarif &amp; Gerbang</a>
                 <a class="seo-jump-pill" href="#koneksi-ruas">Koneksi Ruas</a>
                 <a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>
@@ -175,6 +176,91 @@
                     <div class="seo-fact-label">Jumlah Gerbang</div>
                     <div class="seo-fact-val">6 Gerbang</div>
                 </div>
+            </section>
+
+            
+            <section id="peta-ruas" class="seo-svg-box" aria-label="Peta Ruas Tol Pandaan - Malang">
+                <h2 class="seo-section-title" style="margin-top:4px;">Peta Ruas Tol Pandaan - Malang</h2>
+                <div class="seo-map-wrap">
+                    <div id="peta-ruas-canvas" class="seo-map-canvas" data-points="[{&quot;name&quot;:&quot;Pandaan&quot;,&quot;lat&quot;:-7.6532,&quot;lng&quot;:112.6873},{&quot;name&quot;:&quot;Purwodadi&quot;,&quot;lat&quot;:-7.7989,&quot;lng&quot;:112.7429},{&quot;name&quot;:&quot;Lawang&quot;,&quot;lat&quot;:-7.8366,&quot;lng&quot;:112.6978},{&quot;name&quot;:&quot;Singosari&quot;,&quot;lat&quot;:-7.9056,&quot;lng&quot;:112.6812},{&quot;name&quot;:&quot;Pakis&quot;,&quot;lat&quot;:-7.9571,&quot;lng&quot;:112.6974},{&quot;name&quot;:&quot;Malang&quot;,&quot;lat&quot;:-7.9771,&quot;lng&quot;:112.634}]" data-polyline="[[-7.6535,112.687],[-7.671,112.7027],[-7.7154,112.716],[-7.729,112.7241],[-7.7571,112.7337],[-7.7715,112.7461],[-7.7942,112.7385],[-7.7976,112.7439],[-7.7984,112.7479],[-7.7942,112.7385],[-7.8077,112.7289],[-7.8243,112.702],[-7.8304,112.6974],[-7.8366,112.6976],[-7.8438,112.6979],[-7.8522,112.6942],[-7.8676,112.6814],[-7.8971,112.6648],[-7.8979,112.6698],[-7.9042,112.668],[-7.9104,112.6763],[-7.9094,112.6802],[-7.9129,112.6895],[-7.9167,112.6878],[-7.9192,112.6961],[-7.9246,112.694],[-7.9389,112.697],[-7.9526,112.6901],[-7.9539,112.7009],[-7.9567,112.6963],[-7.969,112.691],[-7.9762,112.68],[-7.9802,112.6782],[-7.9761,112.6718],[-7.9802,112.669],[-7.9792,112.6597],[-7.9815,112.6548],[-7.9735,112.6384],[-7.9777,112.6368],[-7.9767,112.6337]]"></div>
+                </div>
+                <div class="seo-map-caption"><strong>Gerbang pada ruas ini (6 titik):</strong> Pandaan &rarr; Purwodadi &rarr; Lawang &rarr; Singosari &rarr; Pakis &rarr; Malang<br><span style="font-size:11.5px;color:#64748B;">Garis biru = trase jalan tol, titik penanda = gerbang tol (OpenStreetMap).</span></div>
+                
+            <script>
+            (function(){
+                var el = document.getElementById('peta-ruas-canvas');
+                if (!el) return;
+                var loaded = false;
+                function initMap() {
+                    if (loaded) return;
+                    loaded = true;
+                    var pts = [];
+                    var polyPts = [];
+                    try { pts = JSON.parse(el.getAttribute('data-points') || '[]'); } catch (e) { return; }
+                    try { polyPts = JSON.parse(el.getAttribute('data-polyline') || '[]'); } catch (e) { polyPts = []; }
+                    if (pts.length < 2) return;
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+                    document.head.appendChild(link);
+                    var script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+                    script.onload = function() {
+                        if (typeof window.L === 'undefined') return;
+                        el.innerHTML = '';
+                        var map = L.map(el, { scrollWheelZoom: false });
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            maxZoom: 18,
+                            attribution: '&copy; OpenStreetMap'
+                        }).addTo(map);
+                        L.control.scale({ imperial: false, maxWidth: 110 }).addTo(map);
+                        var latlngs = (polyPts && polyPts.length >= 2)
+                            ? polyPts
+                            : pts.map(function(p){ return [p.lat, p.lng]; });
+                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.92, lineJoin: 'round' }).addTo(map);
+                        var pinIcon = function(bg) {
+                            return L.divIcon({
+                                className: '',
+                                html: '<div style="width:16px;height:16px;border-radius:50%;background:' + bg + ';border:3px solid #FFFFFF;box-shadow:0 2px 6px rgba(15,23,42,0.35);"></div>',
+                                iconSize: [16, 16],
+                                iconAnchor: [8, 8]
+                            });
+                        };
+                        pts.forEach(function(p, idx){
+                            var isStart = idx === 0;
+                            var isEnd = idx === pts.length - 1;
+                            var marker;
+                            if (isStart || isEnd) {
+                                marker = L.marker([p.lat, p.lng], { icon: pinIcon(isStart ? '#0B57D0' : '#047857') }).addTo(map);
+                            } else {
+                                marker = L.circleMarker([p.lat, p.lng], {
+                                    radius: 5.5,
+                                    color: '#FFFFFF',
+                                    weight: 2.2,
+                                    fillColor: '#2563EB',
+                                    fillOpacity: 1
+                                }).addTo(map);
+                            }
+                            var label = isStart ? 'Masuk: ' + p.name : (isEnd ? 'Keluar: ' + p.name : p.name);
+                            marker.bindTooltip(label, { direction: 'top', offset: [0, -8] });
+                        });
+                        map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 13 });
+                    };
+                    document.head.appendChild(script);
+                }
+                if ('IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function(entries){
+                        if (entries[0] && entries[0].isIntersecting) {
+                            obs.disconnect();
+                            initMap();
+                        }
+                    }, { rootMargin: '240px' });
+                    obs.observe(el);
+                } else {
+                    initMap();
+                }
+            })();
+            </script>
             </section>
 
             <h2 id="tarif-ruas" class="seo-section-title">Rincian Tarif &amp; Daftar Gerbang</h2>
