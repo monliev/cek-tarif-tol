@@ -157,7 +157,7 @@ test('AndroidManifest.xml and LauncherActivity.java enforce Android 15 insets, s
 test('index.html enforces CSP and privacy.html reflects FileProvider cache & BPJT URL', () => {
     assert.ok(indexHtml.includes('http-equiv="Content-Security-Policy"'), 'Missing Content-Security-Policy meta tag');
     assert.ok(indexHtml.includes("object-src 'none'"), "CSP must include object-src 'none'");
-    assert.ok(indexHtml.includes("connect-src 'self' https://monliev.github.io"), 'CSP must allow OTA fetch origin');
+    assert.ok(indexHtml.includes("connect-src 'self' https://tariftol.monliev.my.id"), 'CSP must allow OTA fetch origin');
 
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
     assert.ok(!privacyHtml.includes('Penyimpanan (Storage/File Access)'), 'privacy.html should not claim external storage permission');

@@ -11,7 +11,7 @@ const DEFAULT_CLASS_KEY = 'tariftol_default_class_v1';
 const DEFAULT_TRIP_KEY = 'tariftol_default_trip_v1';
 const AD_FREE_UNTIL_KEY = 'tariftol_adfree_until_v1';
 const OTA_INTERVAL_MS = 6 * 60 * 60 * 1000;
-const DEFAULT_REMOTE_URL = 'https://monliev.github.io/cek-tarif-tol/data/toll_network.json';
+const DEFAULT_REMOTE_URL = 'https://tariftol.monliev.my.id/data/toll_network.json';
 
 const VEHICLE_CLASSES = {
     'Gol I': {
@@ -1591,7 +1591,7 @@ function renderShareCardDataUrl() {
     const lastUpdated = (graph && graph.metadata && graph.metadata.lastUpdated) || '2026-03-01';
     ctx.fillStyle = '#475569';
     ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Data BPJT per ${lastUpdated} • monliev.github.io/cek-tarif-tol`, pad + 8, height - 56);
+    ctx.fillText(`Data BPJT per ${lastUpdated} • tariftol.monliev.my.id`, pad + 8, height - 56);
 
     return canvas.toDataURL('image/png');
 }

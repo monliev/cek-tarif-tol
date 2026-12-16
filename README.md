@@ -40,4 +40,4 @@ Buat `keystore.properties` (dari `keystore.properties.example`) dan `admob.prope
 
 ## OTA Update & Halaman SEO via GitHub Pages
 
-Aplikasi mengecek pembaruan tarif & banner musiman dari `https://monliev.github.io/cek-tarif-tol/data/toll_network.json`. Aktifkan **GitHub Pages** pada branch `main` (folder `/`) agar OTA dan direktori `rute/` aktif secara publik.
+Aplikasi mengecek pembaruan tarif & banner musiman dari `https://tariftol.monliev.my.id/data/toll_network.json`. Aktifkan **GitHub Pages** pada branch `main` (folder `/`) dengan custom domain `tariftol.monliev.my.id` agar OTA serta direktori `rute/`, `ruas/`, dan `panduan/` aktif secara publik.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://monliev.github.io/cek-tarif-tol/sitemap.xml
+Sitemap: https://tariftol.monliev.my.id/sitemap.xml

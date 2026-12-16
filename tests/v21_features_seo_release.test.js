@@ -285,7 +285,7 @@ test('SEO generator outputs >= 35 route pages, rute/index.html, sitemap.xml, rob
     assert.ok(bali.includes('Rp 14.000'), 'bali-mandara.html must include Rp 14.000');
 
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-    assert.ok(sitemap.includes('https://monliev.github.io/cek-tarif-tol/rute/jakarta-bandung.html'));
+    assert.ok(sitemap.includes('https://tariftol.monliev.my.id/rute/jakarta-bandung.html'));
 });
 
 // --- 6. ANDROID BACK MODAL HANDLER ---
