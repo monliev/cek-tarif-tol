@@ -16,8 +16,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { padding: 14px 16px 36px; background: #F8FAFC; }
-        .app-container { max-width: 920px; }
+        body { padding: 0; background: #F8FAFC; }
+        .app-container { max-width: 920px; padding: 20px 16px 32px; }
         .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; }
         .seo-card { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 24px; padding: 20px 18px; color: #0F172A; }
         .seo-breadcrumb { font-size: 12px; color: #475569; margin-bottom: 12px; font-weight: 600; }
@@ -53,23 +53,14 @@
         .seo-related { display: grid; grid-template-columns: 1fr; gap: 8px; }
         .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; text-decoration: none; color: #0F172A; font-size: 13px; font-weight: 700; }
         .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-related span.price { color: #0842A0; font-weight: 800; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
+        .seo-related span.seo-rel-price { color: #0842A0; font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
         .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
         
-        .seo-top-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-        .seo-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-        .seo-top-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .seo-btn-affiliate { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
-        .seo-btn-affiliate:hover { background: #9A3412; }
-        .seo-btn-emergency { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
-        .seo-btn-emergency:hover { background: #991B1B; }
-        .seo-nav-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-        .seo-nav-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #F4F6F8; border: 1px solid #E2E8F0; color: #0F172A; text-decoration: none; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-        .seo-nav-link:hover { background: #E8F0FE; border-color: #0B57D0; color: #0842A0; }
-        .seo-nav-link.active { background: #0B57D0; border-color: #0B57D0; color: #FFFFFF; }
         .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
         .seo-jump-pill { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 11px; border-radius: 9999px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0842A0; text-decoration: none; font-size: 12px; font-weight: 700; }
         .seo-jump-pill:hover { background: #E8F0FE; border-color: #0B57D0; }
+        .seo-answer-box { background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 4px solid #0B57D0; border-radius: 16px; padding: 14px 16px; margin: 12px 0 16px; font-size: 14px; line-height: 1.65; color: #0F172A; }
+        .seo-answer-box strong { color: #0842A0; }
         .seo-callout { border-radius: 16px; padding: 14px 15px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.6; }
         .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; }
         .seo-callout.tip { background: #ECFDF5; border: 1px solid #A7F3D0; color: #14532D; }
@@ -84,7 +75,7 @@
         .seo-aff-title { font-size: 15px; font-weight: 800; color: #0F172A; margin: 0; }
         .seo-aff-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; padding: 3px 8px; border-radius: 9999px; }
         .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        @media (min-width: 520px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 560px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
         .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px; }
         .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10px; font-weight: 800; color: #0842A0; background: #E8F0FE; padding: 2px 8px; border-radius: 9999px; }
         .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #0F172A; line-height: 1.35; }
@@ -93,55 +84,74 @@
         .seo-aff-link:hover { background: #9A3412; }
         .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #475569; line-height: 1.5; }
         .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 18px; }
+        @media (min-width: 680px) { .seo-guide-grid { grid-template-columns: repeat(3, 1fr); } }
         .seo-guide-card { display: block; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; text-decoration: none; color: #0F172A; }
         .seo-guide-card:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-guide-card strong { display: block; font-size: 15px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
-        .seo-guide-card span { display: block; font-size: 13px; color: #475569; line-height: 1.5; }
+        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
+        .seo-guide-card span { display: block; font-size: 12.5px; color: #475569; line-height: 1.5; }
         .seo-badge-row { display: inline-flex; gap: 4px; flex-wrap: wrap; }
         .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #E8F0FE; color: #0842A0; }
         .seo-mini-badge.ev { background: #ECFDF5; color: #065F46; }
         .seo-mini-badge.warn { background: #FEF3C7; color: #92400E; }
+        .seo-faq-details { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; }
+        .seo-faq-summary { font-size: 13.5px; font-weight: 800; color: #0F172A; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+        .seo-faq-summary::-webkit-details-marker { display: none; }
+        .seo-faq-chevron { font-size: 13px; color: #475569; flex-shrink: 0; transition: transform 0.2s ease; }
+        .seo-faq-details[open] .seo-faq-chevron { transform: rotate(180deg); }
+        .seo-faq-details .seo-faq-a { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F1F5F9; }
+        .seo-map-wrap { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid #CBD5E1; background: #F8FAFC; min-height: 290px; }
+        .seo-map-canvas { width: 100%; height: 320px; position: relative; z-index: 1; }
+        @media (min-width: 720px) { .seo-map-canvas { height: 380px; } }
+        .seo-map-caption { margin-top: 8px; font-size: 12px; color: #475569; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
+        .seo-filter-input { width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
+        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #0B57D0; color: #FFFFFF; border-radius: 18px; padding: 16px 18px; margin: 18px 0 6px; }
+        .seo-app-promo strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+        .seo-app-promo span { display: block; font-size: 12.5px; color: rgba(255,255,255,0.9); line-height: 1.45; }
+        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border-radius: 9999px; background: #FFFFFF; color: #0842A0 !important; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
     
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa tarif tol Merak ke Pasteur untuk Golongan I?","acceptedAnswer":{"@type":"Answer","text":"Total tarif tol dari gerbang Merak menuju Pasteur untuk kendaraan Golongan I (sedan, jip, pikap, minibus, dan bus) adalah Rp 153.000 sekali jalan, atau Rp 306.000 untuk perjalanan pulang-pergi (PP)."}},{"@type":"Question","name":"Berapa jarak tempuh dan estimasi waktu perjalanan tol Merak ke Pasteur?","acceptedAnswer":{"@type":"Answer","text":"Sekitar 365,9 km melalui jalur tol dengan estimasi waktu tempuh normal 4 jam 20 menit s.d. 5 jam 40 menit pada kecepatan rata-rata 65 hingga 85 km/jam."}},{"@type":"Question","name":"Berapa ruas tol yang dilewati dari Merak ke Pasteur?","acceptedAnswer":{"@type":"Answer","text":"Perjalanan ini melintasi 6 ruas tol yang terakumulasi otomatis: Tangerang - Merak (~138,3 km): Rp 58.000, Jakarta - Tangerang (~35,1 km): Rp 8.500, Tol Dalam Kota Jakarta (CTC & Wiyoto Wiyono) (~12,9 km): Rp 11.000, Jakarta - Cikampek (Terintegrasi MBZ) (~84,1 km): Rp 27.000, Cikampek - Purwakarta - Padalarang (Cipularang) (~74,1 km): Rp 45.000, Padalarang - Cileunyi (Padaleunyi) (~21,4 km): Rp 3.500."}},{"@type":"Question","name":"Berapa tarif tol Merak ke Pasteur untuk kendaraan niaga dan truk (Golongan II sampai V)?","acceptedAnswer":{"@type":"Answer","text":"Untuk kendaraan angkutan barang dan truk 2 sampai 3 gandar (Golongan II dan III), tarif sekali jalan adalah Rp 242.500. Sedangkan truk besar 4 dan 5 gandar (Golongan IV dan V) dikenakan tarif Rp 325.500."}},{"@type":"Question","name":"Berapa saldo e-Toll yang disarankan sebelum masuk gerbang Merak?","acceptedAnswer":{"@type":"Answer","text":"Disarankan menyiapkan saldo minimal Rp 190.000 pada kartu Mandiri e-Money, BCA Flazz, BRI Brizzi, atau BNI TapCash agar transaksi di gerbang keluar berjalan lancar dan tidak terkena denda saldo kurang."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://tariftol.monliev.my.id/"},{"@type":"ListItem","position":2,"name":"Rute Populer","item":"https://tariftol.monliev.my.id/rute/"},{"@type":"ListItem","position":3,"name":"Merak ke Bandung (Pasteur)","item":"https://tariftol.monliev.my.id/rute/merak-bandung.html"}]}</script>
 </head>
 <body>
-    <div class="app-container">
-        
-        <header class="seo-top-header">
-            <div class="seo-top-row">
-                <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
-                    <span class="brand-mark" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
-                        </svg>
-                    </span>
-                    <span class="brand-text">
-                        <strong>TarifTol<span class="dot">.</span>id</strong>
-                    </span>
-                </a>
-                <div class="seo-top-actions">
-                    <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" class="seo-btn-affiliate" target="_blank" rel="sponsored noopener noreferrer" aria-label="Beli kartu e-Money / e-Toll di Shopee">Beli e-Money</a>
-                    <a href="../panduan/darurat-derek-tol.html" class="seo-btn-emergency">Darurat 14080</a>
-                </div>
-            </div>
-            <nav class="seo-nav-bar" aria-label="Navigasi situs TarifTol.id">
-                <a href="../index.html" class="seo-nav-link">Kalkulator</a><a href="../rute/index.html" class="seo-nav-link active" aria-current="page">Rute Populer</a><a href="../ruas/index.html" class="seo-nav-link">Ruas Tol</a><a href="../panduan/index.html" class="seo-nav-link">Panduan Tol</a><a href="../panduan/rest-area-spklu.html" class="seo-nav-link">Rest Area &amp; SPKLU</a><a href="../tentang.html" class="seo-nav-link">Tentang</a>
-            </nav>
-        </header>
+    
+    <header class="web-navbar" aria-label="Navigasi situs TarifTol.id">
+        <div class="web-navbar-inner">
+            <a href="../index.html" class="web-brand" aria-label="Beranda TarifTol.id">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="web-brand-copy">
+                    <strong>TarifTol<span class="dot">.</span>id</strong>
+                    <small>Portal Tarif &amp; Panduan Tol Indonesia</small>
+                </span>
+            </a>
 
+            <nav class="web-nav-links" aria-label="Menu utama web">
+                <a href="../index.html" class="web-nav-item">Kalkulator</a><a href="../rute/index.html" class="web-nav-item active" aria-current="page">Rute Populer</a><a href="../ruas/index.html" class="web-nav-item">Ruas Tol</a><a href="../panduan/index.html" class="web-nav-item">Panduan Tol</a><a href="../panduan/rest-area-spklu.html" class="web-nav-item">Rest Area &amp; SPKLU</a><a href="../tentang.html" class="web-nav-item">Tentang</a>
+            </nav>
+
+            <div class="web-nav-ctas">
+                <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" class="web-cta-aff" target="_blank" rel="sponsored noopener noreferrer" aria-label="Beli kartu e-Money / e-Toll di Shopee">Beli e-Money</a>
+                <a href="../panduan/darurat-derek-tol.html" class="web-cta-emergency">Darurat 14080</a>
+            </div>
+        </div>
+    </header>
+    <div class="app-container">
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Rute Populer</a> &rsaquo; Jawa Barat
             </nav>
             <span class="seo-region-tag">Jawa Barat</span>
             <h1 class="seo-title">Tarif Tol Merak ke Bandung (Pasteur)</h1>
-            <p class="seo-lead">
-                Estimasi total tarif tol dari gerbang <strong>Merak</strong> menuju <strong>Pasteur</strong> untuk kendaraan pribadi Golongan I adalah <strong>Rp 153.000</strong> sekali jalan atau <strong>Rp 306.000</strong> pulang-pergi (PP). Perjalanan tol ini melewati <strong>6 ruas</strong> dengan estimasi jarak tempuh sekitar <strong>365,9 km</strong> dan waktu tempuh normal <strong>4 jam 20 menit s.d. 5 jam 40 menit</strong>.
-            </p>
+            <div class="seo-answer-box">
+                Tarif tol <strong>Merak ke Pasteur</strong> terbaru untuk kendaraan Golongan I adalah <strong>Rp 153.000</strong> sekali jalan (atau <strong>Rp 306.000</strong> pulang-pergi 2x). Rute ini melintasi <strong>6 ruas tol</strong> dengan jarak sekitar <strong>365,9 km</strong> dan waktu tempuh normal <strong>4 jam 20 menit s.d. 5 jam 40 menit</strong>. Disarankan saldo e-Toll minimal <strong>Rp 190.000</strong>.
+            </div>
 
             <nav class="seo-jump-links" aria-label="Navigasi cepat halaman rute">
+                <a class="seo-jump-pill" href="#peta-rute">Peta Rute</a>
                 <a class="seo-jump-pill" href="#tarif-golongan">Tarif Gol I–V</a>
                 <a class="seo-jump-pill" href="#rincian-ruas">Rincian Ruas</a>
                 <a class="seo-jump-pill" href="#simulasi-bbm">Simulasi BBM</a>
@@ -170,10 +180,11 @@
             </section>
 
             
-            <section class="seo-svg-box" aria-label="Skema jalur rute tol">
-                <h2 class="seo-section-title" style="margin-top:4px;">Skema Jalur Tol Merak ke Pasteur</h2>
-                
-        <svg viewBox="0 0 600 190" width="100%" height="auto" role="img" aria-label="Skema jalur tol Merak ke Pasteur" style="display:block; background:#F8FAFC; border-radius:16px; border:1px solid #E2E8F0;">
+            <section id="peta-rute" class="seo-svg-box" aria-label="Peta jalur rute tol">
+                <h2 class="seo-section-title" style="margin-top:4px;">Peta &amp; Skema Jalur Tol Merak ke Pasteur</h2>
+                <div class="seo-map-wrap">
+                    <div id="route-map" class="seo-map-canvas" data-points="[{&quot;name&quot;:&quot;Merak&quot;,&quot;lat&quot;:-5.9325,&quot;lng&quot;:106.0005},{&quot;name&quot;:&quot;Cilegon Barat&quot;,&quot;lat&quot;:-5.9985,&quot;lng&quot;:106.0172},{&quot;name&quot;:&quot;Cilegon Timur&quot;,&quot;lat&quot;:-6.0268,&quot;lng&quot;:106.0772},{&quot;name&quot;:&quot;Serang Barat&quot;,&quot;lat&quot;:-6.0919,&quot;lng&quot;:106.1408},{&quot;name&quot;:&quot;Serang Timur&quot;,&quot;lat&quot;:-6.1167,&quot;lng&quot;:106.1835},{&quot;name&quot;:&quot;SS Walantaka&quot;,&quot;lat&quot;:-6.1536,&quot;lng&quot;:106.2116},{&quot;name&quot;:&quot;Ciujung&quot;,&quot;lat&quot;:-6.1432,&quot;lng&quot;:106.283},{&quot;name&quot;:&quot;Cikande&quot;,&quot;lat&quot;:-6.1782,&quot;lng&quot;:106.3514},{&quot;name&quot;:&quot;Balaraja Barat&quot;,&quot;lat&quot;:-6.1972,&quot;lng&quot;:106.4258},{&quot;name&quot;:&quot;Balaraja Timur&quot;,&quot;lat&quot;:-6.2022,&quot;lng&quot;:106.4694},{&quot;name&quot;:&quot;Cikupa&quot;,&quot;lat&quot;:-6.2121,&quot;lng&quot;:106.5194},{&quot;name&quot;:&quot;Tomang&quot;,&quot;lat&quot;:-6.1823,&quot;lng&quot;:106.7942},{&quot;name&quot;:&quot;Cawang&quot;,&quot;lat&quot;:-6.2452,&quot;lng&quot;:106.8732},{&quot;name&quot;:&quot;Jakarta IC&quot;,&quot;lat&quot;:-6.2471,&quot;lng&quot;:106.8794},{&quot;name&quot;:&quot;Pondok Gede&quot;,&quot;lat&quot;:-6.2591,&quot;lng&quot;:106.9255},{&quot;name&quot;:&quot;Cibitung&quot;,&quot;lat&quot;:-6.2719,&quot;lng&quot;:107.0906},{&quot;name&quot;:&quot;Karawang Barat&quot;,&quot;lat&quot;:-6.2723,&quot;lng&quot;:107.2971},{&quot;name&quot;:&quot;Cikampek&quot;,&quot;lat&quot;:-6.4184,&quot;lng&quot;:107.4483},{&quot;name&quot;:&quot;SS Dawuan&quot;,&quot;lat&quot;:-6.4218,&quot;lng&quot;:107.4561},{&quot;name&quot;:&quot;Sadang&quot;,&quot;lat&quot;:-6.4959,&quot;lng&quot;:107.4694},{&quot;name&quot;:&quot;Jatiluhur&quot;,&quot;lat&quot;:-6.5299,&quot;lng&quot;:107.4242},{&quot;name&quot;:&quot;SS Padalarang&quot;,&quot;lat&quot;:-6.8427,&quot;lng&quot;:107.4796},{&quot;name&quot;:&quot;Padalarang&quot;,&quot;lat&quot;:-6.8473,&quot;lng&quot;:107.4735},{&quot;name&quot;:&quot;Baros&quot;,&quot;lat&quot;:-6.8906,&quot;lng&quot;:107.5396},{&quot;name&quot;:&quot;Pasteur&quot;,&quot;lat&quot;:-6.8902,&quot;lng&quot;:107.5809}]">
+        <svg viewBox="0 0 600 190" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Skema jalur tol Merak ke Pasteur" style="display:block; background:#F8FAFC;">
             <circle cx="24" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="168" r="1.1" fill="#CBD5E1"/>
             
                 <path d="M 214.2 44 L 215.1 47.6 Q 216 51.2 219.3 52.7 Q 222.6 54.2 226.1 57.8 Q 229.5 61.3 231.8 62.6 Q 234.1 64 235.6 66.0 Q 237.1 68 241.0 67.5 Q 244.9 66.9 248.6 68.8 Q 252.3 70.7 256.4 71.7 Q 260.4 72.7 262.8 73.0 Q 265.1 73.3 267.9 73.8 Q 270.6 74.4 285.5 72.8 Q 300.4 71.1 304.7 74.5 Q 309 77.9 309.3 78.0 Q 309.6 78.1 312.1 78.8 Q 314.6 79.5 323.6 80.2 Q 332.6 80.8 343.8 80.8 Q 355 80.9 363.2 88.8 Q 371.4 96.7 371.8 96.9 Q 372.2 97.1 372.9 101.2 Q 373.7 105.2 371.3 107.0 Q 368.8 108.8 371.8 125.8 Q 374.8 142.8 374.5 143.1 Q 374.1 143.3 377.7 145.7 Q 381.3 148 383.6 148.0 L 385.8 148" fill="none" stroke="#0B57D0" stroke-opacity="0.16" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
@@ -188,10 +199,70 @@
             <text x="214.2" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#0842A0">Merak</text>
             <text x="385.8" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#047857">Pasteur</text>
             <text x="586" y="22" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#475569">U</text>
-        </svg>
-                <div class="seo-path-note">
-                    <strong>Urutan lintasan gerbang (25 titik):</strong> Merak &rarr; Cilegon Barat &rarr; Cilegon Timur &rarr; Serang Barat &rarr; Serang Timur &rarr; SS Walantaka &rarr; Ciujung &rarr; Cikande &rarr; Balaraja Barat &rarr; Balaraja Timur &rarr; Cikupa &rarr; Tomang &rarr; Cawang &rarr; Jakarta IC &rarr; Pondok Gede &rarr; Cibitung &rarr; Karawang Barat &rarr; Cikampek &rarr; SS Dawuan &rarr; Sadang &rarr; Jatiluhur &rarr; SS Padalarang &rarr; Padalarang &rarr; Baros &rarr; Pasteur
+        </svg></div>
                 </div>
+                <div class="seo-map-caption">
+                    <strong>Urutan lintasan gerbang (25 titik):</strong> Merak &rarr; Cilegon Barat &rarr; Cilegon Timur &rarr; Serang Barat &rarr; Serang Timur &rarr; SS Walantaka &rarr; Ciujung &rarr; Cikande &rarr; Balaraja Barat &rarr; Balaraja Timur &rarr; Cikupa &rarr; Tomang &rarr; Cawang &rarr; Jakarta IC &rarr; Pondok Gede &rarr; Cibitung &rarr; Karawang Barat &rarr; Cikampek &rarr; SS Dawuan &rarr; Sadang &rarr; Jatiluhur &rarr; SS Padalarang &rarr; Padalarang &rarr; Baros &rarr; Pasteur<br>
+                    <span style="font-size:11.5px;color:#64748B;">Titik biru = gerbang masuk, titik hijau = gerbang keluar, garis biru = lintasan koridor tol (OpenStreetMap).</span>
+                </div>
+                
+            <script>
+            (function(){
+                var el = document.getElementById('route-map');
+                if (!el) return;
+                var loaded = false;
+                function initMap() {
+                    if (loaded) return;
+                    loaded = true;
+                    var pts = [];
+                    try { pts = JSON.parse(el.getAttribute('data-points') || '[]'); } catch (e) { return; }
+                    if (pts.length < 2) return;
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+                    document.head.appendChild(link);
+                    var script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+                    script.onload = function() {
+                        if (typeof window.L === 'undefined') return;
+                        el.innerHTML = '';
+                        var map = L.map(el, { scrollWheelZoom: false });
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            maxZoom: 18,
+                            attribution: '&copy; OpenStreetMap'
+                        }).addTo(map);
+                        var latlngs = pts.map(function(p){ return [p.lat, p.lng]; });
+                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.9 }).addTo(map);
+                        pts.forEach(function(p, idx){
+                            var isStart = idx === 0;
+                            var isEnd = idx === pts.length - 1;
+                            var marker = L.circleMarker([p.lat, p.lng], {
+                                radius: (isStart || isEnd) ? 8 : 5,
+                                color: '#FFFFFF',
+                                weight: 2.5,
+                                fillColor: isStart ? '#0B57D0' : (isEnd ? '#047857' : '#3B82F6'),
+                                fillOpacity: 1
+                            }).addTo(map);
+                            var label = isStart ? 'Masuk: ' + p.name : (isEnd ? 'Keluar: ' + p.name : p.name);
+                            marker.bindTooltip(label, { direction: 'top', offset: [0, -6] });
+                        });
+                        map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 13 });
+                    };
+                    document.head.appendChild(script);
+                }
+                if ('IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function(entries){
+                        if (entries[0] && entries[0].isIntersecting) {
+                            obs.disconnect();
+                            initMap();
+                        }
+                    }, { rootMargin: '240px' });
+                    obs.observe(el);
+                } else {
+                    initMap();
+                }
+            })();
+            </script>
             </section>
 
             <h2 id="tarif-golongan" class="seo-section-title">Daftar Tarif Resmi Golongan I sampai V</h2>
@@ -438,30 +509,38 @@
             <p class="seo-aff-disclosure">Sebagian tautan perlengkapan perjalanan di halaman web ini merupakan tautan afiliasi Shopee. Kami dapat memperoleh komisi kecil tanpa biaya tambahan bagi Anda.</p>
         </section>
 
-            <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
-            <section class="seo-faq-list" aria-label="Pertanyaan yang sering diajukan">
-                
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">Berapa tarif tol Merak ke Pasteur untuk Golongan I?</h3>
+            
+        <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
+        <section class="seo-faq-list" aria-label="FAQ">
+        <details class="seo-faq-details" open>
+            <summary class="seo-faq-summary"><span>Berapa tarif tol Merak ke Pasteur untuk Golongan I?</span><span class="seo-faq-chevron" aria-hidden="true">&#9662;</span></summary>
             <p class="seo-faq-a">Total tarif tol dari gerbang Merak menuju Pasteur untuk kendaraan Golongan I (sedan, jip, pikap, minibus, dan bus) adalah Rp 153.000 sekali jalan, atau Rp 306.000 untuk perjalanan pulang-pergi (PP).</p>
-        </article>
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">Berapa jarak tempuh dan estimasi waktu perjalanan tol Merak ke Pasteur?</h3>
+        </details>
+        <details class="seo-faq-details">
+            <summary class="seo-faq-summary"><span>Berapa jarak tempuh dan estimasi waktu perjalanan tol Merak ke Pasteur?</span><span class="seo-faq-chevron" aria-hidden="true">&#9662;</span></summary>
             <p class="seo-faq-a">Sekitar 365,9 km melalui jalur tol dengan estimasi waktu tempuh normal 4 jam 20 menit s.d. 5 jam 40 menit pada kecepatan rata-rata 65 hingga 85 km/jam.</p>
-        </article>
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">Berapa ruas tol yang dilewati dari Merak ke Pasteur?</h3>
+        </details>
+        <details class="seo-faq-details">
+            <summary class="seo-faq-summary"><span>Berapa ruas tol yang dilewati dari Merak ke Pasteur?</span><span class="seo-faq-chevron" aria-hidden="true">&#9662;</span></summary>
             <p class="seo-faq-a">Perjalanan ini melintasi 6 ruas tol yang terakumulasi otomatis: Tangerang - Merak (~138,3 km): Rp 58.000, Jakarta - Tangerang (~35,1 km): Rp 8.500, Tol Dalam Kota Jakarta (CTC &amp; Wiyoto Wiyono) (~12,9 km): Rp 11.000, Jakarta - Cikampek (Terintegrasi MBZ) (~84,1 km): Rp 27.000, Cikampek - Purwakarta - Padalarang (Cipularang) (~74,1 km): Rp 45.000, Padalarang - Cileunyi (Padaleunyi) (~21,4 km): Rp 3.500.</p>
-        </article>
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">Berapa tarif tol Merak ke Pasteur untuk kendaraan niaga dan truk (Golongan II sampai V)?</h3>
+        </details>
+        <details class="seo-faq-details">
+            <summary class="seo-faq-summary"><span>Berapa tarif tol Merak ke Pasteur untuk kendaraan niaga dan truk (Golongan II sampai V)?</span><span class="seo-faq-chevron" aria-hidden="true">&#9662;</span></summary>
             <p class="seo-faq-a">Untuk kendaraan angkutan barang dan truk 2 sampai 3 gandar (Golongan II dan III), tarif sekali jalan adalah Rp 242.500. Sedangkan truk besar 4 dan 5 gandar (Golongan IV dan V) dikenakan tarif Rp 325.500.</p>
-        </article>
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">Berapa saldo e-Toll yang disarankan sebelum masuk gerbang Merak?</h3>
+        </details>
+        <details class="seo-faq-details">
+            <summary class="seo-faq-summary"><span>Berapa saldo e-Toll yang disarankan sebelum masuk gerbang Merak?</span><span class="seo-faq-chevron" aria-hidden="true">&#9662;</span></summary>
             <p class="seo-faq-a">Disarankan menyiapkan saldo minimal Rp 190.000 pada kartu Mandiri e-Money, BCA Flazz, BRI Brizzi, atau BNI TapCash agar transaksi di gerbang keluar berjalan lancar dan tidak terkena denda saldo kurang.</p>
-        </article>
-            </section>
+        </details></section>
+
+            
+        <aside class="seo-app-promo" aria-label="Gunakan kalkulator offline TarifTol.id">
+            <div>
+                <strong>Cek Tarif Tol Tanpa Sinyal di Perjalanan</strong>
+                <span>Buka kalkulator interaktif TarifTol.id untuk hitung lintas semua gerbang, cek saldo e-Toll, dan akses nomor darurat 14080 secara offline.</span>
+            </div>
+            <a href="../index.html">Buka Kalkulator &rarr;</a>
+        </aside>
 
             <p class="data-version-note" style="margin-top: 14px;">
                 Data tarif per 2026-03-10 • BPJT Kementerian PU (bpjt.pu.go.id)
@@ -472,45 +551,50 @@
                 
         <a href="jakarta-bandung.html">
             <span>Jakarta ke Bandung (Pasteur)</span>
-            <span class="price">Rp 75.500</span>
+            <span class="seo-rel-price">Rp 75.500</span>
         </a>
         <a href="jakarta-cileunyi.html">
             <span>Jakarta ke Cileunyi (Bandung Timur)</span>
-            <span class="price">Rp 82.500</span>
+            <span class="seo-rel-price">Rp 82.500</span>
         </a>
         <a href="jakarta-soreang.html">
             <span>Jakarta ke Soreang (Bandung Selatan)</span>
-            <span class="price">Rp 85.500</span>
+            <span class="seo-rel-price">Rp 85.500</span>
         </a>
         <a href="jakarta-sumedang.html">
             <span>Jakarta ke Sumedang (Paseh / Cisumdawu)</span>
-            <span class="price">Rp 134.500</span>
+            <span class="seo-rel-price">Rp 134.500</span>
         </a>
         <a href="jakarta-purwakarta.html">
             <span>Jakarta ke Purwakarta (Sadang)</span>
-            <span class="price">Rp 35.000</span>
+            <span class="seo-rel-price">Rp 35.000</span>
         </a>
             </div>
         </main>
-
-        
-        <footer class="app-footer">
-            <div class="footer-content">
-                <p class="disclaimer">
-                    Sumber tarif resmi: <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer">bpjt.pu.go.id</a>.<br>
-                    Layanan independen, bukan situs resmi BPJT atau operator jalan tol.
-                </p>
-                <div class="legal-links">
-                    <a href="../index.html">Kalkulator</a> &bull;
-                    <a href="../rute/index.html">Semua Rute</a> &bull;
-                    <a href="../ruas/index.html">Direktori Ruas</a> &bull;
-                    <a href="../panduan/index.html">Panduan</a> &bull;
-                    <a href="../tentang.html">Tentang</a> &bull;
-                    <a href="../kontak.html">Kontak</a> &bull;
-                    <a href="../privacy.html">Kebijakan Privasi</a>
-                </div>
-            </div>
-        </footer>
     </div>
+    
+    <footer class="web-footer">
+        <div class="web-footer-inner">
+            <div class="web-footer-brand">
+                <strong>TarifTol<span class="dot">.</span>id</strong>
+                <p>Kalkulator tarif tol lintas ruas dan panduan pengendara independen Indonesia. Sumber tarif resmi: <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer">BPJT Kementerian PU</a>. Bukan situs resmi BPJT atau operator jalan tol.</p>
+            </div>
+            <div class="web-footer-col">
+                <h4>Jelajahi</h4>
+                <a href="../index.html">Kalkulator Tarif Tol</a>
+                <a href="../rute/index.html">Daftar Rute Populer</a>
+                <a href="../ruas/index.html">Direktori Ruas Tol</a>
+                <a href="../panduan/index.html">Panduan Pengendara Tol</a>
+                <a href="../panduan/rest-area-spklu.html">Rest Area &amp; SPKLU EV</a>
+            </div>
+            <div class="web-footer-col">
+                <h4>Bantuan &amp; Legal</h4>
+                <a href="../panduan/darurat-derek-tol.html">Darurat &amp; Derek 14080</a>
+                <a href="../tentang.html">Tentang TarifTol.id</a>
+                <a href="../kontak.html">Kontak &amp; Koreksi Tarif</a>
+                <a href="../privacy.html">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

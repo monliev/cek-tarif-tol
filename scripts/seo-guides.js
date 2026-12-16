@@ -11,20 +11,11 @@ function escapeHtml(str) {
 
 function extraWebSeoCss() {
     return `
-        .seo-top-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-        .seo-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-        .seo-top-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .seo-btn-affiliate { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
-        .seo-btn-affiliate:hover { background: #9A3412; }
-        .seo-btn-emergency { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
-        .seo-btn-emergency:hover { background: #991B1B; }
-        .seo-nav-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-        .seo-nav-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #F4F6F8; border: 1px solid #E2E8F0; color: #0F172A; text-decoration: none; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-        .seo-nav-link:hover { background: #E8F0FE; border-color: #0B57D0; color: #0842A0; }
-        .seo-nav-link.active { background: #0B57D0; border-color: #0B57D0; color: #FFFFFF; }
         .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
         .seo-jump-pill { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 11px; border-radius: 9999px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0842A0; text-decoration: none; font-size: 12px; font-weight: 700; }
         .seo-jump-pill:hover { background: #E8F0FE; border-color: #0B57D0; }
+        .seo-answer-box { background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 4px solid #0B57D0; border-radius: 16px; padding: 14px 16px; margin: 12px 0 16px; font-size: 14px; line-height: 1.65; color: #0F172A; }
+        .seo-answer-box strong { color: #0842A0; }
         .seo-callout { border-radius: 16px; padding: 14px 15px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.6; }
         .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; }
         .seo-callout.tip { background: #ECFDF5; border: 1px solid #A7F3D0; color: #14532D; }
@@ -39,7 +30,7 @@ function extraWebSeoCss() {
         .seo-aff-title { font-size: 15px; font-weight: 800; color: #0F172A; margin: 0; }
         .seo-aff-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; padding: 3px 8px; border-radius: 9999px; }
         .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        @media (min-width: 520px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 560px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
         .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px; }
         .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10px; font-weight: 800; color: #0842A0; background: #E8F0FE; padding: 2px 8px; border-radius: 9999px; }
         .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #0F172A; line-height: 1.35; }
@@ -48,14 +39,30 @@ function extraWebSeoCss() {
         .seo-aff-link:hover { background: #9A3412; }
         .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #475569; line-height: 1.5; }
         .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 18px; }
+        @media (min-width: 680px) { .seo-guide-grid { grid-template-columns: repeat(3, 1fr); } }
         .seo-guide-card { display: block; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; text-decoration: none; color: #0F172A; }
         .seo-guide-card:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-guide-card strong { display: block; font-size: 15px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
-        .seo-guide-card span { display: block; font-size: 13px; color: #475569; line-height: 1.5; }
+        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
+        .seo-guide-card span { display: block; font-size: 12.5px; color: #475569; line-height: 1.5; }
         .seo-badge-row { display: inline-flex; gap: 4px; flex-wrap: wrap; }
         .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #E8F0FE; color: #0842A0; }
         .seo-mini-badge.ev { background: #ECFDF5; color: #065F46; }
         .seo-mini-badge.warn { background: #FEF3C7; color: #92400E; }
+        .seo-faq-details { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; }
+        .seo-faq-summary { font-size: 13.5px; font-weight: 800; color: #0F172A; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+        .seo-faq-summary::-webkit-details-marker { display: none; }
+        .seo-faq-chevron { font-size: 13px; color: #475569; flex-shrink: 0; transition: transform 0.2s ease; }
+        .seo-faq-details[open] .seo-faq-chevron { transform: rotate(180deg); }
+        .seo-faq-details .seo-faq-a { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F1F5F9; }
+        .seo-map-wrap { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid #CBD5E1; background: #F8FAFC; min-height: 290px; }
+        .seo-map-canvas { width: 100%; height: 320px; position: relative; z-index: 1; }
+        @media (min-width: 720px) { .seo-map-canvas { height: 380px; } }
+        .seo-map-caption { margin-top: 8px; font-size: 12px; color: #475569; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
+        .seo-filter-input { width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
+        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #0B57D0; color: #FFFFFF; border-radius: 18px; padding: 16px 18px; margin: 18px 0 6px; }
+        .seo-app-promo strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+        .seo-app-promo span { display: block; font-size: 12.5px; color: rgba(255,255,255,0.9); line-height: 1.45; }
+        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border-radius: 9999px; background: #FFFFFF; color: #0842A0 !important; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
     `;
 }
 
@@ -76,56 +83,77 @@ function renderWebHeader(prefix, activeSection, affiliates, siteConfig) {
     ];
 
     const navHtml = navItems.map((item) => {
-        const cls = item.id === activeSection ? 'seo-nav-link active' : 'seo-nav-link';
+        const cls = item.id === activeSection ? 'web-nav-item active' : 'web-nav-item';
         const current = item.id === activeSection ? ' aria-current="page"' : '';
         return `<a href="${escapeHtml(item.href)}" class="${cls}"${current}>${escapeHtml(item.label)}</a>`;
     }).join('');
 
     return `
-        <header class="seo-top-header">
-            <div class="seo-top-row">
-                <a href="${escapeHtml(p)}index.html" class="seo-brand-link" aria-label="Buka kalkulator ${escapeHtml(siteConfig.brandName)}">
-                    <span class="brand-mark" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
-                        </svg>
-                    </span>
-                    <span class="brand-text">
-                        <strong>TarifTol<span class="dot">.</span>id</strong>
-                    </span>
-                </a>
-                <div class="seo-top-actions">
-                    <a href="${escapeHtml(cta.url)}" class="seo-btn-affiliate" target="_blank" rel="sponsored noopener noreferrer" aria-label="${escapeHtml(cta.ariaLabel)}">${escapeHtml(cta.label)}</a>
-                    <a href="${escapeHtml(p)}panduan/darurat-derek-tol.html" class="seo-btn-emergency">Darurat ${escapeHtml(siteConfig.emergencyPhone || '14080')}</a>
-                </div>
-            </div>
-            <nav class="seo-nav-bar" aria-label="Navigasi situs TarifTol.id">
+    <header class="web-navbar" aria-label="Navigasi situs ${escapeHtml(siteConfig.brandName)}">
+        <div class="web-navbar-inner">
+            <a href="${escapeHtml(p)}index.html" class="web-brand" aria-label="Beranda ${escapeHtml(siteConfig.brandName)}">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="web-brand-copy">
+                    <strong>TarifTol<span class="dot">.</span>id</strong>
+                    <small>Portal Tarif &amp; Panduan Tol Indonesia</small>
+                </span>
+            </a>
+
+            <nav class="web-nav-links" aria-label="Menu utama web">
                 ${navHtml}
             </nav>
-        </header>`;
+
+            <div class="web-nav-ctas">
+                <a href="${escapeHtml(cta.url)}" class="web-cta-aff" target="_blank" rel="sponsored noopener noreferrer" aria-label="${escapeHtml(cta.ariaLabel)}">${escapeHtml(cta.label)}</a>
+                <a href="${escapeHtml(p)}panduan/darurat-derek-tol.html" class="web-cta-emergency">Darurat ${escapeHtml(siteConfig.emergencyPhone || '14080')}</a>
+            </div>
+        </div>
+    </header>`;
 }
 
 function renderWebFooter(prefix, siteConfig) {
     const p = prefix || '';
     const bpjtUrl = siteConfig.bpjtUrl || 'https://bpjt.pu.go.id/info-tarif-dan-golongan/';
     return `
-        <footer class="app-footer">
-            <div class="footer-content">
-                <p class="disclaimer">
-                    Sumber tarif resmi: <a href="${escapeHtml(bpjtUrl)}" target="_blank" rel="noopener noreferrer">bpjt.pu.go.id</a>.<br>
-                    Layanan independen, bukan situs resmi BPJT atau operator jalan tol.
-                </p>
-                <div class="legal-links">
-                    <a href="${escapeHtml(p)}index.html">Kalkulator</a> &bull;
-                    <a href="${escapeHtml(p)}rute/index.html">Semua Rute</a> &bull;
-                    <a href="${escapeHtml(p)}ruas/index.html">Direktori Ruas</a> &bull;
-                    <a href="${escapeHtml(p)}panduan/index.html">Panduan</a> &bull;
-                    <a href="${escapeHtml(p)}tentang.html">Tentang</a> &bull;
-                    <a href="${escapeHtml(p)}kontak.html">Kontak</a> &bull;
-                    <a href="${escapeHtml(p)}privacy.html">Kebijakan Privasi</a>
-                </div>
+    <footer class="web-footer">
+        <div class="web-footer-inner">
+            <div class="web-footer-brand">
+                <strong>TarifTol<span class="dot">.</span>id</strong>
+                <p>Kalkulator tarif tol lintas ruas dan panduan pengendara independen Indonesia. Sumber tarif resmi: <a href="${escapeHtml(bpjtUrl)}" target="_blank" rel="noopener noreferrer">BPJT Kementerian PU</a>. Bukan situs resmi BPJT atau operator jalan tol.</p>
             </div>
-        </footer>`;
+            <div class="web-footer-col">
+                <h4>Jelajahi</h4>
+                <a href="${escapeHtml(p)}index.html">Kalkulator Tarif Tol</a>
+                <a href="${escapeHtml(p)}rute/index.html">Daftar Rute Populer</a>
+                <a href="${escapeHtml(p)}ruas/index.html">Direktori Ruas Tol</a>
+                <a href="${escapeHtml(p)}panduan/index.html">Panduan Pengendara Tol</a>
+                <a href="${escapeHtml(p)}panduan/rest-area-spklu.html">Rest Area &amp; SPKLU EV</a>
+            </div>
+            <div class="web-footer-col">
+                <h4>Bantuan &amp; Legal</h4>
+                <a href="${escapeHtml(p)}panduan/darurat-derek-tol.html">Darurat &amp; Derek 14080</a>
+                <a href="${escapeHtml(p)}tentang.html">Tentang TarifTol.id</a>
+                <a href="${escapeHtml(p)}kontak.html">Kontak &amp; Koreksi Tarif</a>
+                <a href="${escapeHtml(p)}privacy.html">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>`;
+}
+
+function renderAppPromoCard(prefix) {
+    const p = prefix || '';
+    return `
+        <aside class="seo-app-promo" aria-label="Gunakan kalkulator offline TarifTol.id">
+            <div>
+                <strong>Cek Tarif Tol Tanpa Sinyal di Perjalanan</strong>
+                <span>Buka kalkulator interaktif TarifTol.id untuk hitung lintas semua gerbang, cek saldo e-Toll, dan akses nomor darurat 14080 secara offline.</span>
+            </div>
+            <a href="${escapeHtml(p)}index.html">Buka Kalkulator &rarr;</a>
+        </aside>`;
 }
 
 function renderAffiliateBlock(affiliates, category, heading, maxItems = 4) {
@@ -223,13 +251,14 @@ function wrapStaticPage({ title, desc, canonical, prefix, activeSection, sharedC
 ${schemaScripts}
 </head>
 <body>
+    ${renderWebHeader(prefix, activeSection, affiliates, siteConfig)}
     <div class="app-container">
-        ${renderWebHeader(prefix, activeSection, affiliates, siteConfig)}
         <main class="seo-card">
             ${mainHtml}
+            ${renderAppPromoCard(prefix)}
         </main>
-        ${renderWebFooter(prefix, siteConfig)}
     </div>
+    ${renderWebFooter(prefix, siteConfig)}
 </body>
 </html>
 `;
@@ -261,11 +290,11 @@ function makeBreadcrumbSchema(baseUrl, trail) {
 }
 
 function renderFaqSection(items) {
-    const html = items.map((item) => `
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">${escapeHtml(item.q)}</h3>
+    const html = items.map((item, idx) => `
+        <details class="seo-faq-details"${idx === 0 ? ' open' : ''}>
+            <summary class="seo-faq-summary"><span>${escapeHtml(item.q)}</span><span class="seo-faq-chevron" aria-hidden="true">&#9662;</span></summary>
             <p class="seo-faq-a">${escapeHtml(item.a)}</p>
-        </article>`).join('');
+        </details>`).join('');
     return `
         <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
         <section class="seo-faq-list" aria-label="FAQ">${html}</section>`;
@@ -444,9 +473,9 @@ function renderGuidePertamaKali({ baseUrl, sharedCss, siteConfig, affiliates, me
 
         <h2 class="seo-section-title">Panduan Terkait Lainnya</h2>
         <div class="seo-related">
-            <a href="darurat-derek-tol.html"><span>Info Darurat &amp; Derek Gratis Resmi Tol (14080)</span><span class="price">Baca &rarr;</span></a>
-            <a href="rest-area-spklu.html"><span>Panduan Tipe Rest Area (A, B, C) &amp; Lokasi SPKLU EV</span><span class="price">Baca &rarr;</span></a>
-            <a href="../rute/index.html"><span>Daftar Tarif Tol Rute Populer Indonesia</span><span class="price">Lihat &rarr;</span></a>
+            <a href="darurat-derek-tol.html"><span>Info Darurat &amp; Derek Gratis Resmi Tol (14080)</span><span class="seo-rel-price">Baca &rarr;</span></a>
+            <a href="rest-area-spklu.html"><span>Panduan Tipe Rest Area (A, B, C) &amp; Lokasi SPKLU EV</span><span class="seo-rel-price">Baca &rarr;</span></a>
+            <a href="../rute/index.html"><span>Daftar Tarif Tol Rute Populer Indonesia</span><span class="seo-rel-price">Lihat &rarr;</span></a>
         </div>
         <p class="data-version-note" style="margin-top:14px;">Diperbarui ${escapeHtml(metadata.lastUpdated)}</p>
     `;
@@ -612,9 +641,9 @@ function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, m
 
         <h2 class="seo-section-title">Panduan &amp; Alat Lainnya</h2>
         <div class="seo-related">
-            <a href="pertama-kali-masuk-tol.html"><span>Panduan Pertama Kali Masuk Tol (e-Toll &amp; ETLE)</span><span class="price">Baca &rarr;</span></a>
-            <a href="rest-area-spklu.html"><span>Panduan Tipe Rest Area (A, B, C) &amp; Lokasi SPKLU EV</span><span class="price">Baca &rarr;</span></a>
-            <a href="../index.html"><span>Buka Kalkulator Tarif Tol Indonesia</span><span class="price">Hitung &rarr;</span></a>
+            <a href="pertama-kali-masuk-tol.html"><span>Panduan Pertama Kali Masuk Tol (e-Toll &amp; ETLE)</span><span class="seo-rel-price">Baca &rarr;</span></a>
+            <a href="rest-area-spklu.html"><span>Panduan Tipe Rest Area (A, B, C) &amp; Lokasi SPKLU EV</span><span class="seo-rel-price">Baca &rarr;</span></a>
+            <a href="../index.html"><span>Buka Kalkulator Tarif Tol Indonesia</span><span class="seo-rel-price">Hitung &rarr;</span></a>
         </div>
         <p class="data-version-note" style="margin-top:14px;">Diperbarui ${escapeHtml(metadata.lastUpdated)}</p>
     `;
@@ -740,9 +769,9 @@ function renderGuideRestArea({ baseUrl, sharedCss, siteConfig, affiliates, restA
 
         <h2 class="seo-section-title">Panduan Lainnya</h2>
         <div class="seo-related">
-            <a href="pertama-kali-masuk-tol.html"><span>Panduan Pertama Kali Masuk Tol (Tap e-Toll &amp; ETLE)</span><span class="price">Baca &rarr;</span></a>
-            <a href="darurat-derek-tol.html"><span>Info Darurat &amp; Derek Gratis Resmi (14080)</span><span class="price">Baca &rarr;</span></a>
-            <a href="../rute/index.html"><span>Direktori Tarif Rute Tol Populer</span><span class="price">Lihat &rarr;</span></a>
+            <a href="pertama-kali-masuk-tol.html"><span>Panduan Pertama Kali Masuk Tol (Tap e-Toll &amp; ETLE)</span><span class="seo-rel-price">Baca &rarr;</span></a>
+            <a href="darurat-derek-tol.html"><span>Info Darurat &amp; Derek Gratis Resmi (14080)</span><span class="seo-rel-price">Baca &rarr;</span></a>
+            <a href="../rute/index.html"><span>Direktori Tarif Rute Tol Populer</span><span class="seo-rel-price">Lihat &rarr;</span></a>
         </div>
         <p class="data-version-note" style="margin-top:14px;">${escapeHtml(restAreasData.metadata.sourceNote)} • Diperbarui ${escapeHtml(restAreasData.metadata.lastUpdated)}</p>
     `;
@@ -864,8 +893,10 @@ module.exports = {
     extraWebSeoCss,
     renderWebHeader,
     renderWebFooter,
+    renderAppPromoCard,
     renderAffiliateBlock,
     renderCorridorRestAreas,
+    renderFaqSection,
     renderPanduanIndex,
     renderGuidePertamaKali,
     renderGuideDaruratDerek,

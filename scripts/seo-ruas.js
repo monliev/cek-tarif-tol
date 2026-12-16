@@ -3,8 +3,10 @@
 const {
     renderWebHeader,
     renderWebFooter,
+    renderAppPromoCard,
     renderAffiliateBlock,
-    renderCorridorRestAreas
+    renderCorridorRestAreas,
+    renderFaqSection
 } = require('./seo-guides.js');
 
 function escapeHtml(str) {
@@ -187,8 +189,9 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                 <td class="num">Rp ${formatIDR(st.rates['Gol IV'])}</td>
             </tr>`).join('');
         tariffTableHtml = `
+            <input type="search" id="ruas-gate-filter" class="seo-filter-input" placeholder="Cari nama gerbang di ruas ini..." aria-label="Filter nama gerbang tol">
             <div class="seo-table-wrap">
-                <table class="seo-table">
+                <table class="seo-table" id="ruas-tariff-table">
                     <thead>
                         <tr>
                             <th>Gerbang (dari ${escapeHtml(originLabel)})</th>
@@ -199,7 +202,21 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                     </thead>
                     <tbody>${rows}</tbody>
                 </table>
-            </div>`;
+            </div>
+            <script>
+            (function(){
+                var inp = document.getElementById('ruas-gate-filter');
+                var tbl = document.getElementById('ruas-tariff-table');
+                if (!inp || !tbl) return;
+                inp.addEventListener('input', function(){
+                    var q = (inp.value || '').toLowerCase().trim();
+                    var trs = tbl.querySelectorAll('tbody tr');
+                    for (var i = 0; i < trs.length; i++) {
+                        trs[i].style.display = !q || trs[i].textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+                    }
+                });
+            })();
+            </script>`;
     } else if (seg.fullRates) {
         const classes = [
             { key: 'Gol I', desc: 'Sedan, Jip, Pikap, Minibus, Bus' },
@@ -240,7 +257,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                 ${connectedSegs.slice(0, 8).map((c) => `
                     <a href="${escapeHtml(c.slug)}.html">
                         <span>${escapeHtml(c.name)}</span>
-                        <span class="price">${c.totalKm > 0 ? `~${formatKm(c.totalKm)} km` : escapeHtml(c.region)}</span>
+                        <span class="seo-rel-price">${c.totalKm > 0 ? `~${formatKm(c.totalKm)} km` : escapeHtml(c.region)}</span>
                     </a>`).join('')}
             </div>`
         : '';
@@ -252,7 +269,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                 ${matchingRoutes.slice(0, 6).map((item) => `
                     <a href="../rute/${escapeHtml(item.route.slug)}.html">
                         <span>Tarif Tol ${escapeHtml(item.route.title)}</span>
-                        <span class="price">Rp ${formatIDR(item.result.totalRates['Gol I'])}</span>
+                        <span class="seo-rel-price">Rp ${formatIDR(item.result.totalRates['Gol I'])}</span>
                     </a>`).join('')}
             </div>`
         : '';
@@ -292,11 +309,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
         ]
     };
 
-    const faqHtml = faqs.map((f) => `
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">${escapeHtml(f.q)}</h3>
-            <p class="seo-faq-a">${escapeHtml(f.a)}</p>
-        </article>`).join('');
+    const faqSectionHtml = renderFaqSection(faqs);
 
     return `<!DOCTYPE html>
 <html lang="id">
@@ -320,18 +333,17 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 </head>
 <body>
+    ${renderWebHeader('../', 'ruas', affiliates, siteConfig)}
     <div class="app-container">
-        ${renderWebHeader('../', 'ruas', affiliates, siteConfig)}
-
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Ruas Tol</a> &rsaquo; ${escapeHtml(seg.region)}
             </nav>
             <span class="seo-region-tag">${escapeHtml(seg.region)}</span>
             <h1 class="seo-title">Jalan Tol ${escapeHtml(seg.name)}</h1>
-            <p class="seo-lead">
-                Profil ruas jalan tol <strong>${escapeHtml(seg.name)}</strong> di wilayah <strong>${escapeHtml(seg.region)}</strong> (${escapeHtml(seg.systemLabel)}). ${seg.totalKm > 0 ? `Panjang koridor ini sekitar <strong>${formatKm(seg.totalKm)} km</strong> dengan ` : 'Memiliki '}<strong>${seg.gates.length} titik gerbang</strong> dan tarif Golongan I <strong>${tariffHeadline}</strong>.
-            </p>
+            <div class="seo-answer-box">
+                Tarif tol <strong>${escapeHtml(seg.name)}</strong> (${escapeHtml(seg.region)}) terbaru untuk kendaraan Golongan I adalah <strong>${tariffHeadline}</strong> dengan sistem transaksi <strong>${escapeHtml(seg.systemLabel)}</strong>${seg.totalKm > 0 ? ` sepanjang sekitar <strong>${formatKm(seg.totalKm)} km</strong>` : ''}, mencakup <strong>${seg.gates.length} gerbang</strong>.
+            </div>
 
             <nav class="seo-jump-links" aria-label="Navigasi bagian ruas">
                 <a class="seo-jump-pill" href="#tarif-ruas">Tarif &amp; Gerbang</a>
@@ -375,20 +387,17 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             ${matchingRoutesHtml}
             ${affiliateHtml}
 
-            <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
-            <section class="seo-faq-list" aria-label="FAQ ruas tol">
-                ${faqHtml}
-            </section>
+            ${faqSectionHtml}
 
             <div class="seo-prose-box">
                 <p style="margin-bottom:0;"><strong>Referensi Sumber:</strong> Data tarif disusun dari publikasi resmi <a href="${escapeHtml(siteConfig.bpjtUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0B57D0;font-weight:800;">BPJT Kementerian PU</a>. Simpan nomor <a href="../panduan/darurat-derek-tol.html" style="color:#B91C1C;font-weight:800;">Darurat &amp; Derek Gratis 14080</a> sebelum melintas.</p>
             </div>
 
+            ${renderAppPromoCard('../')}
             <p class="data-version-note" style="margin-top:14px;">Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}</p>
         </main>
-
-        ${renderWebFooter('../', siteConfig)}
     </div>
+    ${renderWebFooter('../', siteConfig)}
 </body>
 </html>
 `;
@@ -412,7 +421,7 @@ function renderRuasDirectoryPage(segments, ctx) {
             return `
             <a href="${escapeHtml(seg.slug)}.html">
                 <span>${escapeHtml(seg.name)}${escapeHtml(kmInfo)}</span>
-                <span class="price">${priceLabel}</span>
+                <span class="seo-rel-price">${priceLabel}</span>
             </a>`;
         }).join('');
         return `
@@ -446,9 +455,8 @@ function renderRuasDirectoryPage(segments, ctx) {
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 </head>
 <body>
+    ${renderWebHeader('../', 'ruas', affiliates, siteConfig)}
     <div class="app-container">
-        ${renderWebHeader('../', 'ruas', affiliates, siteConfig)}
-
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; Direktori Ruas Tol
@@ -462,9 +470,8 @@ function renderRuasDirectoryPage(segments, ctx) {
             ${sectionsHtml}
             <p class="data-version-note" style="margin-top:18px;">Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}</p>
         </main>
-
-        ${renderWebFooter('../', siteConfig)}
     </div>
+    ${renderWebFooter('../', siteConfig)}
 </body>
 </html>
 `;

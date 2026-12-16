@@ -7,8 +7,10 @@ const {
     extraWebSeoCss,
     renderWebHeader,
     renderWebFooter,
+    renderAppPromoCard,
     renderAffiliateBlock,
     renderCorridorRestAreas,
+    renderFaqSection,
     renderPanduanIndex,
     renderGuidePertamaKali,
     renderGuideDaruratDerek,
@@ -302,13 +304,16 @@ function renderRouteSvg(route, result, network) {
 
     const startPt = proj[0];
     const endPt = proj[proj.length - 1];
-    const startLabelY = startPt.y > 54 ? startPt.y - 16 : startPt.y + 22;
-    const endLabelY = endPt.y > 54 ? endPt.y - 16 : endPt.y + 22;
-    const startAnchor = startPt.x < 140 ? 'start' : (startPt.x > width - 140 ? 'end' : 'middle');
-    const endAnchor = endPt.x > width - 140 ? 'end' : (endPt.x < 140 ? 'start' : 'middle');
+    const isMostlyVertical = spanLat > spanLng * 1.15;
+    const startLabelX = isMostlyVertical ? startPt.x + 14 : startPt.x;
+    const endLabelX = isMostlyVertical ? endPt.x + 14 : endPt.x;
+    const startLabelY = isMostlyVertical ? startPt.y + 4 : (startPt.y > 54 ? startPt.y - 16 : startPt.y + 22);
+    const endLabelY = isMostlyVertical ? endPt.y + 4 : (endPt.y > 54 ? endPt.y - 16 : endPt.y + 22);
+    const startAnchor = isMostlyVertical ? 'start' : (startPt.x < 140 ? 'start' : (startPt.x > width - 140 ? 'end' : 'middle'));
+    const endAnchor = isMostlyVertical ? 'start' : (endPt.x > width - 140 ? 'end' : (endPt.x < 140 ? 'start' : 'middle'));
 
     return `
-        <svg viewBox="0 0 ${width} ${height}" width="100%" height="auto" role="img" aria-label="Skema jalur tol ${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}" style="display:block; background:#F8FAFC; border-radius:16px; border:1px solid #E2E8F0;">
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Skema jalur tol ${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}" style="display:block; background:#F8FAFC;">
             ${gridDots.join('')}
             ${proj.length >= 2 ? `
                 <path d="${pathD}" fill="none" stroke="#0B57D0" stroke-opacity="0.16" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
@@ -320,16 +325,104 @@ function renderRouteSvg(route, result, network) {
             <circle cx="${startPt.x}" cy="${startPt.y}" r="6.5" fill="#0B57D0" stroke="#FFFFFF" stroke-width="2.2"/>
             <circle cx="${endPt.x}" cy="${endPt.y}" r="9" fill="#047857" fill-opacity="0.2"/>
             <circle cx="${endPt.x}" cy="${endPt.y}" r="6.5" fill="#047857" stroke="#FFFFFF" stroke-width="2.2"/>
-            <text x="${startPt.x}" y="${startLabelY}" text-anchor="${startAnchor}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#0842A0">${escapeHtml(startPt.name)}</text>
-            ${proj.length > 1 ? `<text x="${endPt.x}" y="${endLabelY}" text-anchor="${endAnchor}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#047857">${escapeHtml(endPt.name)}</text>` : ''}
+            <text x="${startLabelX}" y="${startLabelY}" text-anchor="${startAnchor}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#0842A0">${escapeHtml(startPt.name)}</text>
+            ${proj.length > 1 ? `<text x="${endLabelX}" y="${endLabelY}" text-anchor="${endAnchor}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#047857">${escapeHtml(endPt.name)}</text>` : ''}
             <text x="${width - 14}" y="22" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#475569">U</text>
         </svg>`;
 }
 
+function renderRouteMapSection(route, result, network, svgSchematic) {
+    const coords = network.gateCoords || {};
+    const points = [];
+    const seen = new Set();
+    for (const gate of result.path || []) {
+        const c = coords[gate];
+        if (!c || seen.has(gate)) continue;
+        seen.add(gate);
+        points.push({ name: gate, lat: Number(c.lat.toFixed(5)), lng: Number(c.lng.toFixed(5)) });
+    }
+    if (points.length === 0 && !svgSchematic) return '';
+
+    const gateSequence = result.path.map(escapeHtml).join(' &rarr; ');
+    const pointsJsonAttr = escapeHtml(JSON.stringify(points));
+
+    const mapScript = points.length >= 2 ? `
+            <script>
+            (function(){
+                var el = document.getElementById('route-map');
+                if (!el) return;
+                var loaded = false;
+                function initMap() {
+                    if (loaded) return;
+                    loaded = true;
+                    var pts = [];
+                    try { pts = JSON.parse(el.getAttribute('data-points') || '[]'); } catch (e) { return; }
+                    if (pts.length < 2) return;
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+                    document.head.appendChild(link);
+                    var script = document.createElement('script');
+                    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+                    script.onload = function() {
+                        if (typeof window.L === 'undefined') return;
+                        el.innerHTML = '';
+                        var map = L.map(el, { scrollWheelZoom: false });
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            maxZoom: 18,
+                            attribution: '&copy; OpenStreetMap'
+                        }).addTo(map);
+                        var latlngs = pts.map(function(p){ return [p.lat, p.lng]; });
+                        var poly = L.polyline(latlngs, { color: '#0B57D0', weight: 5, opacity: 0.9 }).addTo(map);
+                        pts.forEach(function(p, idx){
+                            var isStart = idx === 0;
+                            var isEnd = idx === pts.length - 1;
+                            var marker = L.circleMarker([p.lat, p.lng], {
+                                radius: (isStart || isEnd) ? 8 : 5,
+                                color: '#FFFFFF',
+                                weight: 2.5,
+                                fillColor: isStart ? '#0B57D0' : (isEnd ? '#047857' : '#3B82F6'),
+                                fillOpacity: 1
+                            }).addTo(map);
+                            var label = isStart ? 'Masuk: ' + p.name : (isEnd ? 'Keluar: ' + p.name : p.name);
+                            marker.bindTooltip(label, { direction: 'top', offset: [0, -6] });
+                        });
+                        map.fitBounds(poly.getBounds(), { padding: [36, 36], maxZoom: 13 });
+                    };
+                    document.head.appendChild(script);
+                }
+                if ('IntersectionObserver' in window) {
+                    var obs = new IntersectionObserver(function(entries){
+                        if (entries[0] && entries[0].isIntersecting) {
+                            obs.disconnect();
+                            initMap();
+                        }
+                    }, { rootMargin: '240px' });
+                    obs.observe(el);
+                } else {
+                    initMap();
+                }
+            })();
+            </script>` : '';
+
+    return `
+            <section id="peta-rute" class="seo-svg-box" aria-label="Peta jalur rute tol">
+                <h2 class="seo-section-title" style="margin-top:4px;">Peta &amp; Skema Jalur Tol ${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}</h2>
+                <div class="seo-map-wrap">
+                    <div id="route-map" class="seo-map-canvas" data-points="${pointsJsonAttr}">${svgSchematic || ''}</div>
+                </div>
+                <div class="seo-map-caption">
+                    <strong>Urutan lintasan gerbang (${result.path.length} titik):</strong> ${gateSequence}<br>
+                    <span style="font-size:11.5px;color:#64748B;">Titik biru = gerbang masuk, titik hijau = gerbang keluar, garis biru = lintasan koridor tol (OpenStreetMap).</span>
+                </div>
+                ${mapScript}
+            </section>`;
+}
+
 function sharedSeoCss() {
     return `
-        body { padding: 14px 16px 36px; background: #F8FAFC; }
-        .app-container { max-width: 920px; }
+        body { padding: 0; background: #F8FAFC; }
+        .app-container { max-width: 920px; padding: 20px 16px 32px; }
         .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; }
         .seo-card { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 24px; padding: 20px 18px; color: #0F172A; }
         .seo-breadcrumb { font-size: 12px; color: #475569; margin-bottom: 12px; font-weight: 600; }
@@ -365,7 +458,7 @@ function sharedSeoCss() {
         .seo-related { display: grid; grid-template-columns: 1fr; gap: 8px; }
         .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; text-decoration: none; color: #0F172A; font-size: 13px; font-weight: 700; }
         .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-related span.price { color: #0842A0; font-weight: 800; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
+        .seo-related span.seo-rel-price { color: #0842A0; font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
         .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
         ${extraWebSeoCss()}
     `;
@@ -479,17 +572,12 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
     const relatedHtml = related.map((item) => `
         <a href="${escapeHtml(item.route.slug)}.html">
             <span>${escapeHtml(item.route.title)}</span>
-            <span class="price">Rp ${formatIDR(item.result.totalRates['Gol I'])}</span>
+            <span class="seo-rel-price">Rp ${formatIDR(item.result.totalRates['Gol I'])}</span>
         </a>`).join('');
 
-    const faqHtml = faqs.map((item) => `
-        <article class="seo-faq-item">
-            <h3 class="seo-faq-q">${escapeHtml(item.q)}</h3>
-            <p class="seo-faq-a">${escapeHtml(item.a)}</p>
-        </article>`).join('');
-
+    const faqSectionHtml = renderFaqSection(faqs);
     const svgSchematic = renderRouteSvg(route, result, network);
-    const gateSequence = result.path.map(escapeHtml).join(' &rarr; ');
+    const mapSectionHtml = renderRouteMapSection(route, result, network, svgSchematic);
     const segmentNames = result.breakdown.map((b) => b.segment);
     const restAreasHtml = renderCorridorRestAreas(REST_AREAS, segmentNames, '../');
     const affiliateHtml = renderAffiliateBlock(AFFILIATES, 'roadtrip', 'Perlengkapan Perjalanan Tol untuk Rute Ini', 4);
@@ -516,20 +604,20 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 </head>
 <body>
+    ${renderWebHeader('../', 'rute', AFFILIATES, SITE_CONFIG)}
     <div class="app-container">
-        ${renderWebHeader('../', 'rute', AFFILIATES, SITE_CONFIG)}
-
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Rute Populer</a> &rsaquo; ${escapeHtml(route.region)}
             </nav>
             <span class="seo-region-tag">${escapeHtml(route.region)}</span>
             <h1 class="seo-title">Tarif Tol ${escapeHtml(route.title)}</h1>
-            <p class="seo-lead">
-                Estimasi total tarif tol dari gerbang <strong>${escapeHtml(route.origin)}</strong> menuju <strong>${escapeHtml(route.destination)}</strong> untuk kendaraan pribadi Golongan I adalah <strong>Rp ${gol1}</strong> sekali jalan atau <strong>Rp ${gol1PP}</strong> pulang-pergi (PP). Perjalanan tol ini melewati <strong>${result.breakdown.length} ruas</strong> dengan estimasi jarak tempuh ${metrics.totalKm > 0 ? `sekitar <strong>${formatKm(metrics.totalKm)} km</strong>` : 'antar gerbang tol'} dan waktu tempuh normal <strong>${escapeHtml(metrics.durationText)}</strong>.
-            </p>
+            <div class="seo-answer-box">
+                Tarif tol <strong>${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}</strong> terbaru untuk kendaraan Golongan I adalah <strong>Rp ${gol1}</strong> sekali jalan (atau <strong>Rp ${gol1PP}</strong> pulang-pergi 2x). Rute ini melintasi <strong>${result.breakdown.length} ruas tol</strong>${metrics.totalKm > 0 ? ` dengan jarak sekitar <strong>${formatKm(metrics.totalKm)} km</strong>` : ''} dan waktu tempuh normal <strong>${escapeHtml(metrics.durationText)}</strong>. Disarankan saldo e-Toll minimal <strong>Rp ${formatIDR(metrics.recommendedBalance)}</strong>.
+            </div>
 
             <nav class="seo-jump-links" aria-label="Navigasi cepat halaman rute">
+                ${mapSectionHtml ? '<a class="seo-jump-pill" href="#peta-rute">Peta Rute</a>' : ''}
                 <a class="seo-jump-pill" href="#tarif-golongan">Tarif Gol I–V</a>
                 <a class="seo-jump-pill" href="#rincian-ruas">Rincian Ruas</a>
                 <a class="seo-jump-pill" href="#simulasi-bbm">Simulasi BBM</a>
@@ -557,14 +645,7 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
                 </div>
             </section>
 
-            ${svgSchematic ? `
-            <section class="seo-svg-box" aria-label="Skema jalur rute tol">
-                <h2 class="seo-section-title" style="margin-top:4px;">Skema Jalur Tol ${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}</h2>
-                ${svgSchematic}
-                <div class="seo-path-note">
-                    <strong>Urutan lintasan gerbang (${result.path.length} titik):</strong> ${gateSequence}
-                </div>
-            </section>` : ''}
+            ${mapSectionHtml}
 
             <h2 id="tarif-golongan" class="seo-section-title">Daftar Tarif Resmi Golongan I sampai V</h2>
             <div class="seo-table-wrap">
@@ -640,10 +721,9 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
 
             ${affiliateHtml}
 
-            <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
-            <section class="seo-faq-list" aria-label="Pertanyaan yang sering diajukan">
-                ${faqHtml}
-            </section>
+            ${faqSectionHtml}
+
+            ${renderAppPromoCard('../')}
 
             <p class="data-version-note" style="margin-top: 14px;">
                 Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}
@@ -654,9 +734,8 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
                 ${relatedHtml}
             </div>
         </main>
-
-        ${renderWebFooter('../', SITE_CONFIG)}
     </div>
+    ${renderWebFooter('../', SITE_CONFIG)}
 </body>
 </html>
 `;
@@ -678,7 +757,7 @@ function renderDirectoryPage(allComputed, network) {
             return `
             <a href="${escapeHtml(item.route.slug)}.html">
                 <span>${escapeHtml(item.route.title)}${escapeHtml(kmText)}</span>
-                <span class="price">Rp ${formatIDR(item.result.totalRates['Gol I'])}</span>
+                <span class="seo-rel-price">Rp ${formatIDR(item.result.totalRates['Gol I'])}</span>
             </a>`;
         }).join('');
         return `
@@ -702,15 +781,14 @@ function renderDirectoryPage(allComputed, network) {
     <style>${sharedSeoCss()}</style>
 </head>
 <body>
+    ${renderWebHeader('../', 'rute', AFFILIATES, SITE_CONFIG)}
     <div class="app-container">
-        ${renderWebHeader('../', 'rute', AFFILIATES, SITE_CONFIG)}
-
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; Rute Populer
             </nav>
             <h1 class="seo-title">Daftar Tarif Tol Rute Populer (${allComputed.length} Rute)</h1>
-            <p class="seo-lead">Pilih rute perjalanan di bawah untuk membuka tabel lengkap Golongan I sampai V, skema jalur tol, rincian biaya per ruas, estimasi jarak tempuh kilometer, titik Rest Area &amp; SPKLU EV, serta simulasi biaya BBM perjalanan Anda.</p>
+            <p class="seo-lead">Pilih rute perjalanan di bawah untuk membuka tabel lengkap Golongan I sampai V, peta jalur tol interaktif, rincian biaya per ruas, estimasi jarak tempuh kilometer, titik Rest Area &amp; SPKLU EV, serta simulasi biaya BBM perjalanan Anda.</p>
             <a class="seo-cta" href="../index.html">Buka Kalkulator Semua Gerbang</a>
             <div class="seo-guide-grid">
                 <a href="../panduan/pertama-kali-masuk-tol.html" class="seo-guide-card">
@@ -734,9 +812,8 @@ function renderDirectoryPage(allComputed, network) {
                 Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}
             </p>
         </main>
-
-        ${renderWebFooter('../', SITE_CONFIG)}
     </div>
+    ${renderWebFooter('../', SITE_CONFIG)}
 </body>
 </html>
 `;
