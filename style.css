@@ -2018,12 +2018,12 @@ html:not(.is-android-app) body.has-web-portal #splash-screen {
 
 html:not(.is-android-app) body.has-web-portal {
     padding: 0;
-    background: #F8FAFC;
+    background: #FFFFFF;
 }
 
 html:not(.is-android-app) body.has-web-portal .app-container {
     max-width: 1120px;
-    padding: 20px 20px 36px;
+    padding: 24px 20px 44px;
 }
 
 .web-navbar {
@@ -2097,8 +2097,8 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     align-items: center;
     min-height: 34px;
     padding: 5px 10px;
-    border-radius: var(--radius-full);
-    color: var(--text-main);
+    border-radius: 6px;
+    color: #1A1A1A;
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 700;
@@ -2106,12 +2106,12 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 }
 
 .web-nav-item:hover {
-    background: var(--primary-soft);
-    color: var(--primary-dark);
+    background: #F0F7F3;
+    color: #046A38;
 }
 
 .web-nav-item.active {
-    background: var(--primary-color);
+    background: #046A38;
     color: #FFFFFF;
 }
 
@@ -2128,7 +2128,7 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     justify-content: center;
     min-height: 34px;
     padding: 5px 11px;
-    border-radius: var(--radius-full);
+    border-radius: 6px;
     background: #C2410C;
     color: #FFFFFF !important;
     text-decoration: none;
@@ -2147,7 +2147,7 @@ html:not(.is-android-app) body.has-web-portal .app-container {
     justify-content: center;
     min-height: 34px;
     padding: 5px 11px;
-    border-radius: var(--radius-full);
+    border-radius: 6px;
     background: #B91C1C;
     color: #FFFFFF !important;
     text-decoration: none;
@@ -2161,9 +2161,10 @@ html:not(.is-android-app) body.has-web-portal .app-container {
 }
 
 .web-hero {
-    background: #0B57D0;
+    background: #046A38;
     color: #FFFFFF;
-    padding: 28px 20px;
+    padding: 26px 20px;
+    border-bottom: 3px solid #03542C;
 }
 
 .web-hero-inner {

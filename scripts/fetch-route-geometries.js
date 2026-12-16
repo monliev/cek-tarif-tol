@@ -38,15 +38,9 @@ function downsample(coords, maxPoints = 90) {
 
 async function fetchOsrmPolyline(points, timeoutMs = 12000) {
     if (!Array.isArray(points) || points.length < 2) return null;
-    // OSRM handles up to ~25 waypoints cleanly; sample waypoints if very long
-    let waypoints = points;
-    if (points.length > 20) {
-        waypoints = [];
-        const step = (points.length - 1) / 19;
-        for (let i = 0; i < 20; i++) {
-            waypoints.push(points[Math.round(i * step)]);
-        }
-    }
+    // Route strictly origin -> destination so OSRM stays on the main toll carriageway
+    // instead of exiting & re-entering intermediate off-highway exit ramps (which caused zig-zag spikes).
+    const waypoints = [points[0], points[points.length - 1]];
     const coordStr = waypoints.map((p) => `${p.lng.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
     const url = `${OSRM_BASE}/${coordStr}?overview=simplified&geometries=geojson&steps=false`;
 

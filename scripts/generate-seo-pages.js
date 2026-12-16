@@ -8,6 +8,7 @@ const {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderCallCentersSidebarBox,
     renderInteractiveOsmMap,
     renderAffiliateBlock,
     renderCorridorRestAreas,
@@ -31,6 +32,7 @@ const NETWORK_PATH = path.join(ROOT, 'data', 'toll_network.json');
 const SITE_CONFIG_PATH = path.join(ROOT, 'data', 'site_config.json');
 const REST_AREAS_PATH = path.join(ROOT, 'data', 'rest_areas.json');
 const AFFILIATES_PATH = path.join(ROOT, 'data', 'affiliates.json');
+const CALL_CENTERS_PATH = path.join(ROOT, 'data', 'call_centers.json');
 const GEOMETRIES_PATH = path.join(ROOT, 'data', 'route_geometries.json');
 const RUTE_DIR = path.join(ROOT, 'rute');
 const RUAS_DIR = path.join(ROOT, 'ruas');
@@ -41,6 +43,7 @@ const ROBOTS_PATH = path.join(ROOT, 'robots.txt');
 const SITE_CONFIG = JSON.parse(fs.readFileSync(SITE_CONFIG_PATH, 'utf8'));
 const REST_AREAS = JSON.parse(fs.readFileSync(REST_AREAS_PATH, 'utf8'));
 const AFFILIATES = JSON.parse(fs.readFileSync(AFFILIATES_PATH, 'utf8'));
+const CALL_CENTERS = JSON.parse(fs.readFileSync(CALL_CENTERS_PATH, 'utf8'));
 const ROUTE_GEOMETRIES = fs.existsSync(GEOMETRIES_PATH)
     ? JSON.parse(fs.readFileSync(GEOMETRIES_PATH, 'utf8'))
     : { routes: {}, ruas: {} };
@@ -361,48 +364,7 @@ function renderRouteMapSection(route, result, network, svgSchematic) {
 }
 
 function sharedSeoCss() {
-    return `
-        body { padding: 0; background: #F8FAFC; }
-        .app-container { max-width: 920px; padding: 20px 16px 32px; }
-        .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; }
-        .seo-card { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 24px; padding: 20px 18px; color: #0F172A; }
-        .seo-breadcrumb { font-size: 12px; color: #475569; margin-bottom: 12px; font-weight: 600; }
-        .seo-breadcrumb a { color: #0B57D0; text-decoration: none; font-weight: 800; }
-        .seo-title { font-size: 21px; font-weight: 800; color: #0F172A; margin-bottom: 8px; line-height: 1.25; letter-spacing: -0.02em; }
-        .seo-lead { font-size: 14px; color: #0F172A; line-height: 1.6; margin-bottom: 16px; font-weight: 500; }
-        .seo-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
-        .seo-fact { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 11px 12px; }
-        .seo-fact-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 4px; }
-        .seo-fact-val { font-size: 15px; font-weight: 800; color: #0F172A; font-variant-numeric: tabular-nums; }
-        .seo-fact-val.primary { color: #0B57D0; }
-        .seo-svg-box { margin: 14px 0 18px; }
-        .seo-path-note { margin-top: 8px; font-size: 12px; color: #475569; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
-        .seo-table-wrap { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 8px 14px; margin: 12px 0 18px; overflow-x: auto; }
-        .seo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .seo-table th, .seo-table td { border-bottom: 1px solid #E2E8F0; padding: 10px 6px; text-align: left; vertical-align: top; }
-        .seo-table tr:last-child td { border-bottom: none; }
-        .seo-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; font-weight: 800; }
-        .seo-table td.num { text-align: right; font-weight: 800; color: #0F172A; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .seo-subdesc { display: block; font-size: 11px; color: #475569; font-weight: 500; margin-top: 2px; }
-        .seo-prose-box { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; margin: 12px 0 18px; font-size: 13.5px; line-height: 1.65; color: #0F172A; }
-        .seo-prose-box p { margin: 0 0 10px; }
-        .seo-prose-box p:last-child { margin-bottom: 0; }
-        .seo-prose-box ul { margin: 8px 0 0; padding-left: 18px; }
-        .seo-prose-box li { margin-bottom: 6px; }
-        .seo-faq-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 18px; }
-        .seo-faq-item { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; }
-        .seo-faq-q { font-size: 13.5px; font-weight: 800; color: #0F172A; margin-bottom: 5px; }
-        .seo-faq-a { font-size: 13px; color: #475569; line-height: 1.55; margin: 0; }
-        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #0B57D0; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 15px; padding: 12px 18px; border-radius: 9999px; margin: 16px 0 10px; box-shadow: 0 10px 22px -6px rgba(11, 87, 208, 0.25); }
-        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #0F172A; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 9999px; margin-bottom: 14px; }
-        .seo-section-title { font-size: 16px; font-weight: 800; color: #0F172A; margin: 20px 0 10px; letter-spacing: -0.01em; }
-        .seo-related { display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; text-decoration: none; color: #0F172A; font-size: 13px; font-weight: 700; }
-        .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-related span.seo-rel-price { color: #0842A0; font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
-        .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
-        ${extraWebSeoCss()}
-    `;
+    return extraWebSeoCss();
 }
 
 function buildFaqItems(route, result, metrics) {
@@ -498,15 +460,15 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
         const kmText = segKm > 0 ? ` • ~${formatKm(segKm)} km` : '';
         const ruasSlug = segmentSlugMap && segmentSlugMap.get(item.segment);
         const segLabelHtml = ruasSlug
-            ? `<a href="../ruas/${escapeHtml(ruasSlug)}.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">${escapeHtml(item.segment)}</a>`
+            ? `<a href="../ruas/${escapeHtml(ruasSlug)}.html">${escapeHtml(item.segment)}</a>`
             : escapeHtml(item.segment);
         return `
-        <div class="breakdown-row">
+        <div class="seo-tl-item">
             <div>
-                <div class="breakdown-segment">${segLabelHtml}</div>
-                <div class="breakdown-gates">${escapeHtml(gateText)}${escapeHtml(kmText)}</div>
+                <div class="seo-tl-seg">${segLabelHtml}</div>
+                <div class="seo-tl-meta">${escapeHtml(gateText)}${escapeHtml(kmText)}</div>
             </div>
-            <div class="breakdown-price">Rp ${formatIDR(item.rates['Gol I'])}</div>
+            <div class="seo-tl-price">Rp ${formatIDR(item.rates['Gol I'])}</div>
         </div>`;
     }).join('');
 
@@ -522,6 +484,7 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
     const segmentNames = result.breakdown.map((b) => b.segment);
     const restAreasHtml = renderCorridorRestAreas(REST_AREAS, segmentNames, '../');
     const affiliateHtml = renderAffiliateBlock(AFFILIATES, 'roadtrip', 'Perlengkapan Perjalanan Tol untuk Rute Ini', 4);
+    const callCentersHtml = renderCallCentersSidebarBox(CALL_CENTERS, segmentNames, '../');
 
     return `<!DOCTYPE html>
 <html lang="id">
@@ -547,6 +510,7 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
 <body>
     ${renderWebHeader('../', 'rute', AFFILIATES, SITE_CONFIG)}
     <div class="app-container">
+      <div class="seo-layout has-sidebar">
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Rute Populer</a> &rsaquo; ${escapeHtml(route.region)}
@@ -557,13 +521,12 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
                 Tarif tol <strong>${escapeHtml(route.origin)} ke ${escapeHtml(route.destination)}</strong> terbaru untuk kendaraan Golongan I adalah <strong>Rp ${gol1}</strong> sekali jalan (atau <strong>Rp ${gol1PP}</strong> pulang-pergi 2x). Rute ini melintasi <strong>${result.breakdown.length} ruas tol</strong>${metrics.totalKm > 0 ? ` dengan jarak sekitar <strong>${formatKm(metrics.totalKm)} km</strong>` : ''} dan waktu tempuh normal <strong>${escapeHtml(metrics.durationText)}</strong>. Disarankan saldo e-Toll minimal <strong>Rp ${formatIDR(metrics.recommendedBalance)}</strong>.
             </div>
 
-            <nav class="seo-jump-links" aria-label="Navigasi cepat halaman rute">
+            <nav class="seo-jump-links mobile-toc-only" aria-label="Navigasi cepat halaman rute">
                 ${mapSectionHtml ? '<a class="seo-jump-pill" href="#peta-rute">Peta Rute</a>' : ''}
                 <a class="seo-jump-pill" href="#tarif-golongan">Tarif Gol I–V</a>
                 <a class="seo-jump-pill" href="#rincian-ruas">Rincian Ruas</a>
                 <a class="seo-jump-pill" href="#simulasi-bbm">Simulasi BBM</a>
                 ${restAreasHtml ? '<a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
-                <a class="seo-jump-pill" href="#perlengkapan">Perlengkapan</a>
                 <a class="seo-jump-pill" href="#faq">FAQ</a>
             </nav>
 
@@ -603,8 +566,8 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
                 </table>
             </div>
 
-            <div id="rincian-ruas" class="route-breakdown" style="background:#FFFFFF; margin-top: 0;">
-                <div class="breakdown-title">Rincian Per Ruas (${result.breakdown.length} ruas • Gol I)</div>
+            <h2 id="rincian-ruas" class="seo-section-title">Rincian Per Ruas (${result.breakdown.length} Ruas • Gol I)</h2>
+            <div class="seo-timeline">
                 ${breakdownHtml}
             </div>
 
@@ -675,6 +638,28 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
                 ${relatedHtml}
             </div>
         </main>
+
+        <aside class="seo-sidebar" aria-label="Navigasi dan kontak darurat rute">
+            <div class="seo-side-block">
+                <span class="seo-side-label">Hitung Ulang Rute</span>
+                <a class="seo-cta" href="${escapeHtml(calcLink)}">Buka di Kalkulator</a>
+                <a class="seo-cta-secondary" href="${escapeHtml(calcPPLink)}">Mode Pulang-Pergi (2x)</a>
+            </div>
+            ${callCentersHtml}
+            <div class="seo-side-block">
+                <span class="seo-side-label">Daftar Isi</span>
+                <nav class="seo-toc-list" aria-label="Daftar isi halaman rute">
+                    ${mapSectionHtml ? '<a class="seo-toc-link" href="#peta-rute">Peta &amp; Skema Jalur</a>' : ''}
+                    <a class="seo-toc-link" href="#tarif-golongan">Tarif Golongan I–V</a>
+                    <a class="seo-toc-link" href="#rincian-ruas">Rincian Per Ruas</a>
+                    <a class="seo-toc-link" href="#simulasi-bbm">Simulasi Tol + BBM</a>
+                    ${restAreasHtml ? '<a class="seo-toc-link" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
+                    <a class="seo-toc-link" href="#perlengkapan">Perlengkapan Perjalanan</a>
+                    <a class="seo-toc-link" href="#faq">Pertanyaan Umum (FAQ)</a>
+                </nav>
+            </div>
+        </aside>
+      </div>
     </div>
     ${renderWebFooter('../', SITE_CONFIG)}
 </body>
@@ -826,6 +811,7 @@ function main() {
         siteConfig: SITE_CONFIG,
         affiliates: AFFILIATES,
         restAreasData: REST_AREAS,
+        callCentersData: CALL_CENTERS,
         metadata: network.metadata,
         gateCoords: network.gateCoords || {},
         routeGeometries: ROUTE_GEOMETRIES,

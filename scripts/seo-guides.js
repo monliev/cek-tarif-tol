@@ -11,58 +11,129 @@ function escapeHtml(str) {
 
 function extraWebSeoCss() {
     return `
-        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
-        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 11px; border-radius: 9999px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0842A0; text-decoration: none; font-size: 12px; font-weight: 700; }
-        .seo-jump-pill:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-answer-box { background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 4px solid #0B57D0; border-radius: 16px; padding: 14px 16px; margin: 12px 0 16px; font-size: 14px; line-height: 1.65; color: #0F172A; }
-        .seo-answer-box strong { color: #0842A0; }
-        .seo-callout { border-radius: 16px; padding: 14px 15px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.6; }
-        .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; }
-        .seo-callout.tip { background: #ECFDF5; border: 1px solid #A7F3D0; color: #14532D; }
-        .seo-callout.info { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; }
+        /* Editorial Highway Design System (inspired by design/read-DESIGN.md + Indonesian Toll Signage) */
+        body { padding: 0; background: #FFFFFF; color: #1A1A1A; }
+        .app-container { max-width: 1120px; padding: 28px 20px 48px; }
+        .seo-layout { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+        @media (min-width: 940px) { .seo-layout.has-sidebar { grid-template-columns: minmax(0, 1fr) 296px; gap: 40px; } }
+        .seo-card { background: transparent; border: none; border-radius: 0; padding: 0; color: #1A1A1A; }
+        .seo-sidebar { display: flex; flex-direction: column; gap: 20px; }
+        @media (min-width: 940px) { .seo-sidebar { position: sticky; top: 76px; } }
+        .seo-side-block { border-top: 2px solid #1A1A1A; padding-top: 12px; }
+        .seo-side-block.emergency { border-top-color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-top: 3px solid #B91C1C; border-radius: 8px; padding: 14px; }
+        .seo-side-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #6B6963; margin-bottom: 10px; display: block; }
+        .seo-toc-list { display: flex; flex-direction: column; border-left: 1px solid #E5E7EB; }
+        .seo-toc-link { display: block; padding: 6px 0 6px 12px; font-size: 13px; font-weight: 600; color: #4B5563; text-decoration: none; border-left: 2px solid transparent; margin-left: -1px; }
+        .seo-toc-link:hover { color: #046A38; border-left-color: #046A38; }
+        .seo-cc-list { display: flex; flex-direction: column; gap: 10px; }
+        .seo-cc-item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 9px; border-bottom: 1px solid #FECACA; }
+        .seo-cc-item:last-child { padding-bottom: 0; border-bottom: none; }
+        .seo-cc-op { font-size: 12.5px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
+        .seo-cc-seg { font-size: 11.5px; color: #6B6963; line-height: 1.35; }
+        .seo-cc-phone { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 13.5px; font-weight: 800; color: #B91C1C; text-decoration: none; font-variant-numeric: tabular-nums; }
+        .seo-cc-phone:hover { text-decoration: underline; }
+        .seo-breadcrumb { font-size: 12.5px; color: #6B6963; margin-bottom: 10px; font-weight: 600; }
+        .seo-breadcrumb a { color: #1A1A1A; text-decoration: none; font-weight: 700; }
+        .seo-breadcrumb a:hover { color: #046A38; text-decoration: underline; }
+        .seo-region-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #046A38; background: transparent; padding: 0; border-radius: 0; margin-bottom: 6px; }
+        .seo-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #1A1A1A; margin-bottom: 12px; line-height: 1.18; letter-spacing: -0.025em; }
+        .seo-lead { font-size: 15px; color: #2D2D2A; line-height: 1.68; margin-bottom: 18px; font-weight: 500; }
+        .seo-answer-box { background: #F8FAF9; border: 1px solid #DCE7E1; border-left: 4px solid #046A38; border-radius: 8px; padding: 14px 16px; margin: 14px 0 20px; font-size: 14.5px; line-height: 1.65; color: #1A1A1A; }
+        .seo-answer-box strong { color: #046A38; }
+        /* Unified Horizontal Toll Signboard Tariff Strip (replaces 4 AI dashboard cards) */
+        .seo-facts { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid #E5E7EB; border-top: 3px solid #046A38; border-radius: 8px; background: #FAFAFA; margin-bottom: 24px; overflow: hidden; }
+        @media (min-width: 640px) { .seo-facts { grid-template-columns: repeat(4, 1fr); } }
+        .seo-fact { background: transparent; border: none; border-right: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; border-radius: 0; padding: 14px 15px; }
+        .seo-fact:nth-child(2n) { border-right: none; }
+        @media (min-width: 640px) { .seo-fact { border-bottom: none; border-right: 1px solid #E5E7EB; } .seo-fact:nth-child(2n) { border-right: 1px solid #E5E7EB; } .seo-fact:last-child { border-right: none; } }
+        .seo-fact-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6963; margin-bottom: 5px; }
+        .seo-fact-val { font-size: 17px; font-weight: 800; color: #1A1A1A; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+        .seo-fact-val.primary { color: #046A38; }
+        .seo-section-title { font-size: 18px; font-weight: 800; color: #1A1A1A; margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid #E5E7EB; letter-spacing: -0.015em; }
+        .seo-section-title.no-rule { border-top: none; padding-top: 0; margin-top: 12px; }
+        .seo-table-wrap { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 0; margin: 12px 0 20px; overflow-x: auto; }
+        .seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .seo-table th, .seo-table td { border-bottom: 1px solid #F1F5F9; padding: 11px 14px; text-align: left; vertical-align: top; }
+        .seo-table tr:last-child td { border-bottom: none; }
+        .seo-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6963; font-weight: 800; background: #FAFAFA; border-bottom: 1px solid #E5E7EB; }
+        .seo-table td.num { text-align: right; font-weight: 800; color: #1A1A1A; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-subdesc { display: block; font-size: 11.5px; color: #6B6963; font-weight: 500; margin-top: 2px; }
+        /* Vertical Journey Timeline for Route Breakdown */
+        .seo-timeline { border-left: 2px solid #D1D5DB; margin: 14px 0 22px 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; }
+        .seo-tl-item { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px dashed #E5E7EB; }
+        .seo-tl-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .seo-tl-item::before { content: ''; position: absolute; left: -26px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #046A38; }
+        .seo-tl-seg { font-size: 14px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
+        .seo-tl-seg a { color: #1A1A1A; text-decoration: underline; text-decoration-color: #CBD5E1; text-underline-offset: 3px; }
+        .seo-tl-seg a:hover { color: #046A38; text-decoration-color: #046A38; }
+        .seo-tl-meta { font-size: 12px; color: #6B6963; margin-top: 2px; }
+        .seo-tl-price { font-size: 14px; font-weight: 800; color: #046A38; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-prose-box { background: transparent; border: none; border-radius: 0; padding: 0; margin: 10px 0 18px; font-size: 14.5px; line-height: 1.72; color: #2D2D2A; }
+        .seo-prose-box p { margin: 0 0 12px; }
+        .seo-prose-box p:last-child { margin-bottom: 0; }
+        .seo-prose-box ul, .seo-prose-box ol { margin: 8px 0 12px; padding-left: 20px; }
+        .seo-prose-box li { margin-bottom: 7px; }
+        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
+        @media (min-width: 940px) { .seo-jump-links.mobile-toc-only { display: none; } }
+        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border-radius: 6px; background: #FAFAFA; border: 1px solid #E5E7EB; color: #1A1A1A; text-decoration: none; font-size: 12px; font-weight: 700; }
+        .seo-jump-pill:hover { background: #F0F7F3; border-color: #046A38; color: #046A38; }
+        .seo-callout { border-radius: 8px; padding: 14px 16px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.65; }
+        .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; color: #7F1D1D; }
+        .seo-callout.tip { background: #F0F7F3; border: 1px solid #CDE4D8; border-left: 4px solid #046A38; color: #14532D; }
+        .seo-callout.info { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #0B57D0; color: #1E3A8A; }
         .seo-callout strong.callout-title { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-        .seo-emergency-hero { display: flex; flex-direction: column; gap: 10px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: 18px; padding: 16px; margin: 12px 0 18px; }
-        .seo-emergency-num { font-size: 28px; font-weight: 800; color: #991B1B; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-        .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; }
+        .seo-emergency-hero { display: flex; flex-direction: column; gap: 10px; background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; border-radius: 8px; padding: 16px 18px; margin: 14px 0 20px; }
+        .seo-emergency-num { font-size: 30px; font-weight: 800; color: #991B1B; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border-radius: 8px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; }
         .seo-call-btn:hover { background: #991B1B; }
-        .seo-aff-box { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 15px; margin: 18px 0; }
-        .seo-aff-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-        .seo-aff-title { font-size: 15px; font-weight: 800; color: #0F172A; margin: 0; }
-        .seo-aff-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; padding: 3px 8px; border-radius: 9999px; }
+        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; background: #1A1A1A; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 8px; margin: 10px 0 8px; box-shadow: none; }
+        .seo-cta:hover { background: #046A38; }
+        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 42px; text-align: center; background: #FFFFFF; border: 1px solid #CBD5E1; color: #1A1A1A !important; text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 9px 16px; border-radius: 8px; margin-bottom: 10px; }
+        .seo-cta-secondary:hover { border-color: #1A1A1A; background: #FAFAFA; }
+        .seo-aff-box { background: #FAFAFA; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin: 22px 0; }
+        .seo-aff-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .seo-aff-title { font-size: 15px; font-weight: 800; color: #1A1A1A; margin: 0; }
+        .seo-aff-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9A3412; }
         .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         @media (min-width: 560px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
-        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px; }
-        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10px; font-weight: 800; color: #0842A0; background: #E8F0FE; padding: 2px 8px; border-radius: 9999px; }
-        .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #0F172A; line-height: 1.35; }
-        .seo-aff-desc { font-size: 12px; color: #475569; line-height: 1.5; margin: 0; }
-        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 13px; }
+        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6B6963; }
+        .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
+        .seo-aff-desc { font-size: 12.5px; color: #4B5563; line-height: 1.5; margin: 0; }
+        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 6px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12.5px; font-weight: 800; margin-top: 2px; }
         .seo-aff-link:hover { background: #9A3412; }
-        .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #475569; line-height: 1.5; }
-        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 18px; }
+        .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #6B6963; line-height: 1.5; }
+        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 20px; }
         @media (min-width: 680px) { .seo-guide-grid { grid-template-columns: repeat(3, 1fr); } }
-        .seo-guide-card { display: block; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; text-decoration: none; color: #0F172A; }
-        .seo-guide-card:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
-        .seo-guide-card span { display: block; font-size: 12.5px; color: #475569; line-height: 1.5; }
-        .seo-badge-row { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-        .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #E8F0FE; color: #0842A0; }
+        .seo-guide-card { display: block; background: #FAFAFA; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 15px; text-decoration: none; color: #1A1A1A; }
+        .seo-guide-card:hover { background: #F0F7F3; border-color: #046A38; }
+        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 800; color: #1A1A1A; margin-bottom: 5px; }
+        .seo-guide-card span { display: block; font-size: 12.5px; color: #4B5563; line-height: 1.5; }
+        .seo-badge-row { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+        .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #F1F5F9; color: #1E293B; }
         .seo-mini-badge.ev { background: #ECFDF5; color: #065F46; }
         .seo-mini-badge.warn { background: #FEF3C7; color: #92400E; }
-        .seo-faq-details { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; }
-        .seo-faq-summary { font-size: 13.5px; font-weight: 800; color: #0F172A; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+        .seo-faq-list { display: flex; flex-direction: column; border-top: 1px solid #E5E7EB; margin: 10px 0 22px; }
+        .seo-faq-details { background: transparent; border: none; border-bottom: 1px solid #E5E7EB; border-radius: 0; padding: 12px 2px; }
+        .seo-faq-summary { font-size: 14px; font-weight: 800; color: #1A1A1A; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
         .seo-faq-summary::-webkit-details-marker { display: none; }
-        .seo-faq-chevron { font-size: 13px; color: #475569; flex-shrink: 0; transition: transform 0.2s ease; }
+        .seo-faq-chevron { font-size: 13px; color: #6B6963; flex-shrink: 0; transition: transform 0.2s ease; }
         .seo-faq-details[open] .seo-faq-chevron { transform: rotate(180deg); }
-        .seo-faq-details .seo-faq-a { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F1F5F9; }
-        .seo-map-wrap { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid #CBD5E1; background: #F8FAFC; min-height: 290px; }
+        .seo-faq-details .seo-faq-a { font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 8px 0 0; }
+        .seo-map-wrap { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #D1D5DB; background: #F8FAFC; min-height: 290px; }
         .seo-map-canvas { width: 100%; height: 320px; position: relative; z-index: 1; }
         @media (min-width: 720px) { .seo-map-canvas { height: 380px; } }
-        .seo-map-caption { margin-top: 8px; font-size: 12px; color: #475569; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
-        .seo-filter-input { width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
-        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #0B57D0; color: #FFFFFF; border-radius: 18px; padding: 16px 18px; margin: 18px 0 6px; }
+        .seo-map-caption { margin-top: 8px; font-size: 12px; color: #6B6963; line-height: 1.55; padding: 4px 0; }
+        .seo-filter-input { width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #1A1A1A; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
+        .seo-related { display: flex; flex-direction: column; border-top: 1px solid #E5E7EB; }
+        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 9px 4px; background: transparent; border: none; border-bottom: 1px solid #F1F5F9; border-radius: 0; text-decoration: none; color: #1A1A1A; font-size: 13.5px; font-weight: 700; }
+        .seo-related a:hover { color: #046A38; background: #FAFAFA; }
+        .seo-related span.seo-rel-price { color: #046A38; font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
+        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #1A1A1A; color: #FFFFFF; border-radius: 8px; padding: 16px 18px; margin: 22px 0 8px; }
         .seo-app-promo strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 3px; }
-        .seo-app-promo span { display: block; font-size: 12.5px; color: rgba(255,255,255,0.9); line-height: 1.45; }
-        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border-radius: 9999px; background: #FFFFFF; color: #0842A0 !important; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
+        .seo-app-promo span { display: block; font-size: 12.5px; color: #CBD5E1; line-height: 1.45; }
+        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 15px; border-radius: 6px; background: #046A38; color: #FFFFFF !important; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
+        .seo-app-promo a:hover { background: #03542C; }
     `;
 }
 
@@ -154,6 +225,36 @@ function renderAppPromoCard(prefix) {
             </div>
             <a href="${escapeHtml(p)}index.html">Buka Kalkulator &rarr;</a>
         </aside>`;
+}
+
+function renderCallCentersSidebarBox(callCentersData, segmentNames, prefix) {
+    if (!callCentersData || !Array.isArray(callCentersData.operators)) return '';
+    const matched = [];
+    const seen = new Set();
+    for (const op of callCentersData.operators) {
+        const hits = (op.matchSegments || []).some((kw) =>
+            (segmentNames || []).some((seg) => String(seg).toLowerCase().includes(kw.toLowerCase()))
+        );
+        if (hits && !seen.has(op.id)) {
+            seen.add(op.id);
+            matched.push(op);
+        }
+    }
+    const list = matched.length > 0 ? matched.slice(0, 4) : [callCentersData.operators[0]];
+    const itemsHtml = list.map((op) => `
+        <div class="seo-cc-item">
+            <span class="seo-cc-op">${escapeHtml(op.operator)}</span>
+            <span class="seo-cc-seg">${escapeHtml(op.segmentsLabel)}</span>
+            <a href="tel:${escapeHtml(op.tel)}" class="seo-cc-phone">Hubungi ${escapeHtml(op.phone)}</a>
+            ${op.altPhone ? `<span class="seo-cc-seg">Alternatif: ${escapeHtml(op.altPhone)}</span>` : ''}
+        </div>`).join('');
+
+    return `
+        <div class="seo-side-block emergency">
+            <span class="seo-side-label" style="color:#991B1B;">Call Center Darurat Ruas Ini</span>
+            <div class="seo-cc-list">${itemsHtml}</div>
+            <a href="${escapeHtml(prefix)}panduan/darurat-derek-tol.html" style="display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:#991B1B;text-decoration:none;">Lihat semua kontak BUJT &rarr;</a>
+        </div>`;
 }
 
 function renderInteractiveOsmMap({ sectionId = 'peta-rute', heading, points, polyline, captionHtml, fallbackSvg }) {
@@ -588,7 +689,7 @@ function renderGuidePertamaKali({ baseUrl, sharedCss, siteConfig, affiliates, me
     });
 }
 
-function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, metadata }) {
+function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, callCentersData, metadata }) {
     const canonical = `${baseUrl}/panduan/darurat-derek-tol.html`;
     const faqs = [
         {
@@ -597,11 +698,15 @@ function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, m
         },
         {
             q: 'Nomor apa yang harus dihubungi pertama kali jika mogok di tol Trans Jawa atau Jabodetabek?',
-            a: 'Hubungi One Call Center Jasa Marga di 14080 (aktif 24 jam). Sebutkan nama ruas tol, posisi patok kilometer (misal KM 57), arah jalur (Jalur A atau Jalur B), nomor polisi, dan kendala kendaraan.'
+            a: 'Untuk ruas Jasa Marga hubungi One Call Center 14080 (24 jam). Untuk ruas non-Jasa Marga seperti Cipali (0260-7600-600), Tangerang-Merak (0800-1777-879), atau Trans Sumatera Hutama Karya (150700), hubungi call center BUJT pengelola ruas terkait sesuai tabel di halaman ini.'
         },
         {
             q: 'Bagaimana jika ada mobil derek datang duluan padahal saya belum menelepon 14080?',
             a: 'Waspadai derek liar. Jangan langsung setuju diderek. Tanyakan identitas petugas, konfirmasi nomor lambung armada ke Call Center 14080 atau operator ruas setempat, dan tolak dengan tegas jika mereka memaksa tanpa surat tugas/tarif resmi.'
+        },
+        {
+            q: 'Bagaimana jika kehabisan BBM di tengah jalan tol jauh dari rest area?',
+            a: 'Tepikan kendaraan di bahu jalan kiri dengan aman, nyalakan hazard dan pasang segitiga pengaman, lalu hubungi Pertamina Delivery Service 135 atau Call Center pengelola ruas tol setempat.'
         }
     ];
 
@@ -611,80 +716,94 @@ function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, m
         { name: 'Info Darurat & Derek Tol Resmi', path: '/panduan/darurat-derek-tol.html' }
     ]);
 
+    const nationalRows = ((callCentersData && callCentersData.national) || []).map((n) => `
+        <tr>
+            <td><strong>${escapeHtml(n.name)}</strong><span class="seo-subdesc">${escapeHtml(n.note)}</span></td>
+            <td class="num"><a href="tel:${escapeHtml(n.tel)}" style="color:#B91C1C;text-decoration:none;">${escapeHtml(n.phone)}</a></td>
+        </tr>`).join('');
+
+    const operatorRows = ((callCentersData && callCentersData.operators) || []).map((op) => `
+        <tr>
+            <td><strong>${escapeHtml(op.operator)}</strong><span class="seo-subdesc">${escapeHtml(op.region)}</span></td>
+            <td>${escapeHtml(op.segmentsLabel)}</td>
+            <td class="num"><a href="tel:${escapeHtml(op.tel)}" style="color:#B91C1C;text-decoration:none;">${escapeHtml(op.phone)}</a>${op.altPhone ? `<span class="seo-subdesc">${escapeHtml(op.altPhone)}</span>` : ''}</td>
+        </tr>`).join('');
+
     const mainHtml = `
         <nav class="seo-breadcrumb" aria-label="Breadcrumb">
             <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Panduan</a> &rsaquo; Darurat &amp; Derek Tol
         </nav>
-        <span class="seo-region-tag" style="background:#FEE2E2;color:#991B1B;">Bantuan Darurat 24 Jam</span>
-        <h1 class="seo-title">Info Darurat &amp; Derek Tol Resmi: Call Center 14080 &amp; Cara Bedakan Derek Liar</h1>
+        <span class="seo-region-tag" style="color:#B91C1C;">Bantuan Darurat 24 Jam</span>
+        <h1 class="seo-title">Info Darurat &amp; Call Center Derek Tol Resmi per Ruas BUJT</h1>
         <p class="seo-lead">
-            Simpan halaman ini sebelum bepergian. Jika mengalami mogok, ban pecah, kehabisan BBM, atau kecelakaan di jalan tol, gunakan kontak resmi operator dan pahami hak layanan <strong>derek gratis resmi</strong> agar tidak terjebak pungutan derek liar.
+            Setiap ruas jalan tol di Indonesia dikelola oleh Badan Usaha Jalan Tol (BUJT) yang berbeda. Simpan daftar nomor call center resmi tiap ruas ini agar cepat mendapat layanan <strong>derek gratis resmi</strong> dan terhindar dari derek liar.
         </p>
 
         <section class="seo-emergency-hero" aria-label="Panggilan Cepat 14080">
             <div>
-                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#991B1B;">One Call Center Jasa Marga (24 Jam)</div>
+                <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#991B1B;">One Call Center Jasa Marga (24 Jam) &bull; Trans Sumatera: 150700</div>
                 <div class="seo-emergency-num">14080</div>
-                <p style="font-size:13px;color:#7F1D1D;margin:4px 0 0;line-height:1.5;">
-                    Siapkan info: <strong>Nama Ruas Tol</strong>, <strong>Patok KM</strong> (papan putih/hijau di pinggir jalan), dan <strong>Arah Jalur (A / B)</strong>.
+                <p style="font-size:13.5px;color:#7F1D1D;margin:4px 0 0;line-height:1.5;">
+                    Siapkan 3 info saat menelepon: <strong>Nama Ruas Tol</strong>, <strong>Patok KM</strong> (papan putih/hijau di pinggir jalan), dan <strong>Arah Jalur (A / B)</strong>.
                 </p>
             </div>
-            <a href="tel:14080" class="seo-call-btn">Hubungi 14080 Sekarang</a>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="tel:14080" class="seo-call-btn">Hubungi 14080 (Jasa Marga)</a>
+                <a href="tel:150700" class="seo-call-btn" style="background:#1A1A1A;">Hubungi 150700 (Trans Sumatera)</a>
+            </div>
         </section>
 
         <nav class="seo-jump-links" aria-label="Navigasi bagian darurat">
-            <a class="seo-jump-pill" href="#kontak-operator">Daftar Kontak Operator</a>
+            <a class="seo-jump-pill" href="#kontak-operator">Call Center per Ruas BUJT</a>
+            <a class="seo-jump-pill" href="#kontak-nasional">Darurat Nasional &amp; BBM 135</a>
             <a class="seo-jump-pill" href="#derek-resmi-vs-liar">Derek Resmi vs Liar</a>
             <a class="seo-jump-pill" href="#prosedur-aman">Prosedur Aman Bahu Jalan</a>
             <a class="seo-jump-pill" href="#faq">FAQ</a>
         </nav>
 
-        <h2 id="kontak-operator" class="seo-section-title">1. Daftar Kontak Call Center Operator Tol &amp; Darurat Nasional</h2>
+        <h2 id="kontak-operator" class="seo-section-title">1. Daftar Call Center Resmi per Ruas &amp; Pengelola (BUJT)</h2>
+        <input type="search" id="cc-filter-input" class="seo-filter-input" placeholder="Cari ruas atau operator (contoh: Cipali, Merak, Terpeka, Solo, Palindra)..." aria-label="Cari nomor call center ruas tol">
+        <div class="seo-table-wrap">
+            <table class="seo-table" id="cc-operator-table">
+                <thead>
+                    <tr>
+                        <th>Pengelola (BUJT)</th>
+                        <th>Cakupan Ruas Tol</th>
+                        <th style="text-align:right;">Call Center</th>
+                    </tr>
+                </thead>
+                <tbody>${operatorRows}</tbody>
+            </table>
+        </div>
+        <script>
+        (function(){
+            var inp = document.getElementById('cc-filter-input');
+            var tbl = document.getElementById('cc-operator-table');
+            if (!inp || !tbl) return;
+            inp.addEventListener('input', function(){
+                var q = (inp.value || '').toLowerCase().trim();
+                var trs = tbl.querySelectorAll('tbody tr');
+                for (var i = 0; i < trs.length; i++) {
+                    trs[i].style.display = !q || trs[i].textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+                }
+            });
+        })();
+        </script>
+
+        <h2 id="kontak-nasional" class="seo-section-title">2. Nomor Darurat Nasional, BBM 135 &amp; Pengaduan BPJT</h2>
         <div class="seo-table-wrap">
             <table class="seo-table">
                 <thead>
                     <tr>
-                        <th>Operator / Layanan</th>
-                        <th>Cakupan Utama</th>
-                        <th style="text-align:right;">Kontak</th>
+                        <th>Layanan Darurat</th>
+                        <th style="text-align:right;">Nomor</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Jasa Marga</strong></td>
-                        <td>Jagorawi, Dalam Kota, JORR, Japek, Cipularang, Padaleunyi, sebagian besar Trans Jawa, Bali Mandara, Belmera, Balsam</td>
-                        <td class="num"><a href="tel:14080" style="color:#B91C1C;">14080</a></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Hutama Karya (JTTS)</strong></td>
-                        <td>Trans Sumatera (Bakauheni–Palembang, Pekanbaru–Dumai, Binjai–Langsa, Bengkulu, Sigli–Banda Aceh) &amp; JORR S / ATP</td>
-                        <td class="num"><a href="tel:02129200073" style="color:#0842A0;">021-2920-0073</a></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Astra Infra Toll Road</strong></td>
-                        <td>Tangerang–Merak, Cikopo–Palimanan (Cipali), Jombang–Mojokerto, Semarang–Solo</td>
-                        <td class="num"><a href="tel:02607600600" style="color:#0842A0;">0260-7600-600</a><span class="seo-subdesc">Cipali / 0254-207878 (Tamer)</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Citra Marga (CMNP)</strong></td>
-                        <td>Tol Wiyoto Wiyono (Cawang–Tanjung Priok–Pluit), Desari, Cisumdawu</td>
-                        <td class="num"><a href="tel:02165306930" style="color:#0842A0;">021-6530-6930</a></td>
-                    </tr>
-                    <tr>
-                        <td><strong>NTMC / Polisi (Kecelakaan)</strong></td>
-                        <td>Laporan kecelakaan &amp; keamanan lalu lintas nasional</td>
-                        <td class="num"><a href="tel:110" style="color:#B91C1C;">110</a> / 1-500-669</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Ambulans / Medis</strong></td>
-                        <td>Kegawatdaruratan medis (PSC Kemenkes)</td>
-                        <td class="num"><a href="tel:119" style="color:#B91C1C;">119</a></td>
-                    </tr>
-                </tbody>
+                <tbody>${nationalRows}</tbody>
             </table>
         </div>
 
-        <h2 id="derek-resmi-vs-liar" class="seo-section-title">2. Cara Membedakan Derek Gratis Resmi vs Derek Liar</h2>
+        <h2 id="derek-resmi-vs-liar" class="seo-section-title">3. Cara Membedakan Derek Gratis Resmi vs Derek Liar</h2>
         <div class="seo-table-wrap">
             <table class="seo-table">
                 <thead>
@@ -707,7 +826,7 @@ function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, m
                     </tr>
                     <tr>
                         <td><strong>Cara Kedatangan</strong></td>
-                        <td>Datang setelah terhubung lewat Call Center 14080 / petugas patroli tol, petugas berseragam &amp; membawa surat tugas.</td>
+                        <td>Datang setelah terhubung lewat Call Center resmi / petugas patroli tol, petugas berseragam &amp; membawa surat tugas.</td>
                         <td>Sering tiba-tiba muncul sendiri di bahu jalan lalu mendesak cepat-cepat menaikkan mobil sebelum petugas resmi datang.</td>
                     </tr>
                 </tbody>
@@ -716,16 +835,16 @@ function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, m
 
         <div class="seo-callout warn">
             <strong class="callout-title">Hak Anda Saat Didatangi Derek Tidak Resmi</strong>
-            Anda berhak menolak derek yang tidak terkonfirmasi oleh Call Center 14080. Jika merasa diintimidasi di bahu jalan, tetap berada di tempat aman, kunci pintu kendaraan, rekam pelat nomornya, dan segera hubungi <strong>14080</strong> atau <strong>Polisi 110</strong>.
+            Anda berhak menolak derek yang tidak terkonfirmasi oleh Call Center pengelola tol. Jika merasa diintimidasi di bahu jalan, tetap berada di tempat aman, kunci pintu kendaraan, rekam pelat nomornya, dan segera hubungi <strong>14080</strong>, <strong>150700</strong>, atau <strong>Polisi 110</strong>.
         </div>
 
-        <h2 id="prosedur-aman" class="seo-section-title">3. Prosedur Aman Saat Kendaraan Mogok di Jalan Tol</h2>
+        <h2 id="prosedur-aman" class="seo-section-title">4. Prosedur Aman Saat Kendaraan Mogok di Jalan Tol</h2>
         <div class="seo-prose-box">
-            <ol style="padding-left:18px;margin:0;">
-                <li style="margin-bottom:8px;"><strong>Nyalakan lampu hazard</strong> dan tepikan kendaraan sepenuhnya ke bahu jalan kiri (jangan menyisakan bodi mobil di lajur 1).</li>
-                <li style="margin-bottom:8px;"><strong>Pasang segitiga pengaman reflektif</strong> sekitar 30–50 meter di belakang kendaraan agar pengemudi lain sempat menghindar.</li>
-                <li style="margin-bottom:8px;"><strong>Evakuasi penumpang ke balik pagar pembatas (guardrail):</strong> Jangan berdiri di belakang mobil atau duduk di dalam kabin karena risiko tabrak belakang di bahu jalan sangat tinggi.</li>
-                <li style="margin-bottom:0;"><strong>Catat Patok KM &amp; hubungi 14080:</strong> Lihat papan patok kilometer di pinggir jalan (misal <code>KM 102+400 A</code>) agar armada patroli dan derek resmi cepat menemukan lokasi Anda.</li>
+            <ol>
+                <li><strong>Nyalakan lampu hazard</strong> dan tepikan kendaraan sepenuhnya ke bahu jalan kiri (jangan menyisakan bodi mobil di lajur 1).</li>
+                <li><strong>Pasang segitiga pengaman reflektif</strong> sekitar 30–50 meter di belakang kendaraan agar pengemudi lain sempat menghindar.</li>
+                <li><strong>Evakuasi penumpang ke balik pagar pembatas (guardrail):</strong> Jangan berdiri di belakang mobil atau duduk di dalam kabin karena risiko tabrak belakang di bahu jalan sangat tinggi.</li>
+                <li><strong>Catat Patok KM &amp; hubungi Call Center ruas:</strong> Lihat papan patok kilometer di pinggir jalan (misal <code>KM 102+400 A</code>) agar armada patroli dan derek resmi cepat menemukan lokasi Anda.</li>
             </ol>
         </div>
 
@@ -743,8 +862,8 @@ function renderGuideDaruratDerek({ baseUrl, sharedCss, siteConfig, affiliates, m
     `;
 
     return wrapStaticPage({
-        title: 'Info Darurat & Derek Tol Resmi 14080: Kontak Operator & Ciri Derek Liar | TarifTol.id',
-        desc: 'Nomor Call Center tol resmi 14080, kontak Hutama Karya & Astra Tol, prosedur aman mogok di jalan tol, serta cara membedakan derek gratis resmi vs derek liar.',
+        title: 'Daftar Call Center Jalan Tol per Ruas (BUJT) & Derek Gratis Resmi 14080 | TarifTol.id',
+        desc: 'Daftar lengkap nomor Call Center resmi tiap ruas jalan tol Indonesia (Jasa Marga 14080, Hutama Karya 150700, Astra Tol Cipali, Merak, Trans Jawa), Pertamina 135, dan cara bedakan derek resmi vs derek liar.',
         canonical,
         prefix: '../',
         activeSection: 'panduan',
@@ -988,6 +1107,7 @@ module.exports = {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderCallCentersSidebarBox,
     renderInteractiveOsmMap,
     renderAffiliateBlock,
     renderCorridorRestAreas,

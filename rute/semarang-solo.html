@@ -16,99 +16,129 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { padding: 0; background: #F8FAFC; }
-        .app-container { max-width: 920px; padding: 20px 16px 32px; }
-        .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; }
-        .seo-card { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 24px; padding: 20px 18px; color: #0F172A; }
-        .seo-breadcrumb { font-size: 12px; color: #475569; margin-bottom: 12px; font-weight: 600; }
-        .seo-breadcrumb a { color: #0B57D0; text-decoration: none; font-weight: 800; }
-        .seo-title { font-size: 21px; font-weight: 800; color: #0F172A; margin-bottom: 8px; line-height: 1.25; letter-spacing: -0.02em; }
-        .seo-lead { font-size: 14px; color: #0F172A; line-height: 1.6; margin-bottom: 16px; font-weight: 500; }
-        .seo-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
-        .seo-fact { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 11px 12px; }
-        .seo-fact-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 4px; }
-        .seo-fact-val { font-size: 15px; font-weight: 800; color: #0F172A; font-variant-numeric: tabular-nums; }
-        .seo-fact-val.primary { color: #0B57D0; }
-        .seo-svg-box { margin: 14px 0 18px; }
-        .seo-path-note { margin-top: 8px; font-size: 12px; color: #475569; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
-        .seo-table-wrap { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 8px 14px; margin: 12px 0 18px; overflow-x: auto; }
-        .seo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .seo-table th, .seo-table td { border-bottom: 1px solid #E2E8F0; padding: 10px 6px; text-align: left; vertical-align: top; }
+        /* Editorial Highway Design System (inspired by design/read-DESIGN.md + Indonesian Toll Signage) */
+        body { padding: 0; background: #FFFFFF; color: #1A1A1A; }
+        .app-container { max-width: 1120px; padding: 28px 20px 48px; }
+        .seo-layout { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+        @media (min-width: 940px) { .seo-layout.has-sidebar { grid-template-columns: minmax(0, 1fr) 296px; gap: 40px; } }
+        .seo-card { background: transparent; border: none; border-radius: 0; padding: 0; color: #1A1A1A; }
+        .seo-sidebar { display: flex; flex-direction: column; gap: 20px; }
+        @media (min-width: 940px) { .seo-sidebar { position: sticky; top: 76px; } }
+        .seo-side-block { border-top: 2px solid #1A1A1A; padding-top: 12px; }
+        .seo-side-block.emergency { border-top-color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-top: 3px solid #B91C1C; border-radius: 8px; padding: 14px; }
+        .seo-side-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #6B6963; margin-bottom: 10px; display: block; }
+        .seo-toc-list { display: flex; flex-direction: column; border-left: 1px solid #E5E7EB; }
+        .seo-toc-link { display: block; padding: 6px 0 6px 12px; font-size: 13px; font-weight: 600; color: #4B5563; text-decoration: none; border-left: 2px solid transparent; margin-left: -1px; }
+        .seo-toc-link:hover { color: #046A38; border-left-color: #046A38; }
+        .seo-cc-list { display: flex; flex-direction: column; gap: 10px; }
+        .seo-cc-item { display: flex; flex-direction: column; gap: 2px; padding-bottom: 9px; border-bottom: 1px solid #FECACA; }
+        .seo-cc-item:last-child { padding-bottom: 0; border-bottom: none; }
+        .seo-cc-op { font-size: 12.5px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
+        .seo-cc-seg { font-size: 11.5px; color: #6B6963; line-height: 1.35; }
+        .seo-cc-phone { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 13.5px; font-weight: 800; color: #B91C1C; text-decoration: none; font-variant-numeric: tabular-nums; }
+        .seo-cc-phone:hover { text-decoration: underline; }
+        .seo-breadcrumb { font-size: 12.5px; color: #6B6963; margin-bottom: 10px; font-weight: 600; }
+        .seo-breadcrumb a { color: #1A1A1A; text-decoration: none; font-weight: 700; }
+        .seo-breadcrumb a:hover { color: #046A38; text-decoration: underline; }
+        .seo-region-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #046A38; background: transparent; padding: 0; border-radius: 0; margin-bottom: 6px; }
+        .seo-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #1A1A1A; margin-bottom: 12px; line-height: 1.18; letter-spacing: -0.025em; }
+        .seo-lead { font-size: 15px; color: #2D2D2A; line-height: 1.68; margin-bottom: 18px; font-weight: 500; }
+        .seo-answer-box { background: #F8FAF9; border: 1px solid #DCE7E1; border-left: 4px solid #046A38; border-radius: 8px; padding: 14px 16px; margin: 14px 0 20px; font-size: 14.5px; line-height: 1.65; color: #1A1A1A; }
+        .seo-answer-box strong { color: #046A38; }
+        /* Unified Horizontal Toll Signboard Tariff Strip (replaces 4 AI dashboard cards) */
+        .seo-facts { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid #E5E7EB; border-top: 3px solid #046A38; border-radius: 8px; background: #FAFAFA; margin-bottom: 24px; overflow: hidden; }
+        @media (min-width: 640px) { .seo-facts { grid-template-columns: repeat(4, 1fr); } }
+        .seo-fact { background: transparent; border: none; border-right: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; border-radius: 0; padding: 14px 15px; }
+        .seo-fact:nth-child(2n) { border-right: none; }
+        @media (min-width: 640px) { .seo-fact { border-bottom: none; border-right: 1px solid #E5E7EB; } .seo-fact:nth-child(2n) { border-right: 1px solid #E5E7EB; } .seo-fact:last-child { border-right: none; } }
+        .seo-fact-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6963; margin-bottom: 5px; }
+        .seo-fact-val { font-size: 17px; font-weight: 800; color: #1A1A1A; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+        .seo-fact-val.primary { color: #046A38; }
+        .seo-section-title { font-size: 18px; font-weight: 800; color: #1A1A1A; margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid #E5E7EB; letter-spacing: -0.015em; }
+        .seo-section-title.no-rule { border-top: none; padding-top: 0; margin-top: 12px; }
+        .seo-table-wrap { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 0; margin: 12px 0 20px; overflow-x: auto; }
+        .seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .seo-table th, .seo-table td { border-bottom: 1px solid #F1F5F9; padding: 11px 14px; text-align: left; vertical-align: top; }
         .seo-table tr:last-child td { border-bottom: none; }
-        .seo-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; font-weight: 800; }
-        .seo-table td.num { text-align: right; font-weight: 800; color: #0F172A; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .seo-subdesc { display: block; font-size: 11px; color: #475569; font-weight: 500; margin-top: 2px; }
-        .seo-prose-box { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; margin: 12px 0 18px; font-size: 13.5px; line-height: 1.65; color: #0F172A; }
-        .seo-prose-box p { margin: 0 0 10px; }
+        .seo-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6963; font-weight: 800; background: #FAFAFA; border-bottom: 1px solid #E5E7EB; }
+        .seo-table td.num { text-align: right; font-weight: 800; color: #1A1A1A; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-subdesc { display: block; font-size: 11.5px; color: #6B6963; font-weight: 500; margin-top: 2px; }
+        /* Vertical Journey Timeline for Route Breakdown */
+        .seo-timeline { border-left: 2px solid #D1D5DB; margin: 14px 0 22px 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 14px; }
+        .seo-tl-item { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px dashed #E5E7EB; }
+        .seo-tl-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .seo-tl-item::before { content: ''; position: absolute; left: -26px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #046A38; }
+        .seo-tl-seg { font-size: 14px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
+        .seo-tl-seg a { color: #1A1A1A; text-decoration: underline; text-decoration-color: #CBD5E1; text-underline-offset: 3px; }
+        .seo-tl-seg a:hover { color: #046A38; text-decoration-color: #046A38; }
+        .seo-tl-meta { font-size: 12px; color: #6B6963; margin-top: 2px; }
+        .seo-tl-price { font-size: 14px; font-weight: 800; color: #046A38; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .seo-prose-box { background: transparent; border: none; border-radius: 0; padding: 0; margin: 10px 0 18px; font-size: 14.5px; line-height: 1.72; color: #2D2D2A; }
+        .seo-prose-box p { margin: 0 0 12px; }
         .seo-prose-box p:last-child { margin-bottom: 0; }
-        .seo-prose-box ul { margin: 8px 0 0; padding-left: 18px; }
-        .seo-prose-box li { margin-bottom: 6px; }
-        .seo-faq-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 18px; }
-        .seo-faq-item { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; }
-        .seo-faq-q { font-size: 13.5px; font-weight: 800; color: #0F172A; margin-bottom: 5px; }
-        .seo-faq-a { font-size: 13px; color: #475569; line-height: 1.55; margin: 0; }
-        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #0B57D0; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 15px; padding: 12px 18px; border-radius: 9999px; margin: 16px 0 10px; box-shadow: 0 10px 22px -6px rgba(11, 87, 208, 0.25); }
-        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; background: #0F172A; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 9999px; margin-bottom: 14px; }
-        .seo-section-title { font-size: 16px; font-weight: 800; color: #0F172A; margin: 20px 0 10px; letter-spacing: -0.01em; }
-        .seo-related { display: grid; grid-template-columns: 1fr; gap: 8px; }
-        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; text-decoration: none; color: #0F172A; font-size: 13px; font-weight: 700; }
-        .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-related span.seo-rel-price { color: #0842A0; font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
-        .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
-        
-        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
-        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 11px; border-radius: 9999px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0842A0; text-decoration: none; font-size: 12px; font-weight: 700; }
-        .seo-jump-pill:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-answer-box { background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 4px solid #0B57D0; border-radius: 16px; padding: 14px 16px; margin: 12px 0 16px; font-size: 14px; line-height: 1.65; color: #0F172A; }
-        .seo-answer-box strong { color: #0842A0; }
-        .seo-callout { border-radius: 16px; padding: 14px 15px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.6; }
-        .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; }
-        .seo-callout.tip { background: #ECFDF5; border: 1px solid #A7F3D0; color: #14532D; }
-        .seo-callout.info { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; }
+        .seo-prose-box ul, .seo-prose-box ol { margin: 8px 0 12px; padding-left: 20px; }
+        .seo-prose-box li { margin-bottom: 7px; }
+        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
+        @media (min-width: 940px) { .seo-jump-links.mobile-toc-only { display: none; } }
+        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border-radius: 6px; background: #FAFAFA; border: 1px solid #E5E7EB; color: #1A1A1A; text-decoration: none; font-size: 12px; font-weight: 700; }
+        .seo-jump-pill:hover { background: #F0F7F3; border-color: #046A38; color: #046A38; }
+        .seo-callout { border-radius: 8px; padding: 14px 16px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.65; }
+        .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; color: #7F1D1D; }
+        .seo-callout.tip { background: #F0F7F3; border: 1px solid #CDE4D8; border-left: 4px solid #046A38; color: #14532D; }
+        .seo-callout.info { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #0B57D0; color: #1E3A8A; }
         .seo-callout strong.callout-title { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-        .seo-emergency-hero { display: flex; flex-direction: column; gap: 10px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: 18px; padding: 16px; margin: 12px 0 18px; }
-        .seo-emergency-num { font-size: 28px; font-weight: 800; color: #991B1B; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-        .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; }
+        .seo-emergency-hero { display: flex; flex-direction: column; gap: 10px; background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid #B91C1C; border-radius: 8px; padding: 16px 18px; margin: 14px 0 20px; }
+        .seo-emergency-num { font-size: 30px; font-weight: 800; color: #991B1B; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border-radius: 8px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; }
         .seo-call-btn:hover { background: #991B1B; }
-        .seo-aff-box { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 15px; margin: 18px 0; }
-        .seo-aff-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-        .seo-aff-title { font-size: 15px; font-weight: 800; color: #0F172A; margin: 0; }
-        .seo-aff-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; padding: 3px 8px; border-radius: 9999px; }
+        .seo-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; background: #1A1A1A; color: #FFFFFF !important; text-decoration: none; font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 8px; margin: 10px 0 8px; box-shadow: none; }
+        .seo-cta:hover { background: #046A38; }
+        .seo-cta-secondary { display: flex; align-items: center; justify-content: center; min-height: 42px; text-align: center; background: #FFFFFF; border: 1px solid #CBD5E1; color: #1A1A1A !important; text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 9px 16px; border-radius: 8px; margin-bottom: 10px; }
+        .seo-cta-secondary:hover { border-color: #1A1A1A; background: #FAFAFA; }
+        .seo-aff-box { background: #FAFAFA; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin: 22px 0; }
+        .seo-aff-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .seo-aff-title { font-size: 15px; font-weight: 800; color: #1A1A1A; margin: 0; }
+        .seo-aff-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9A3412; }
         .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         @media (min-width: 560px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
-        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px; }
-        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10px; font-weight: 800; color: #0842A0; background: #E8F0FE; padding: 2px 8px; border-radius: 9999px; }
-        .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #0F172A; line-height: 1.35; }
-        .seo-aff-desc { font-size: 12px; color: #475569; line-height: 1.5; margin: 0; }
-        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 13px; }
+        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6B6963; }
+        .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #1A1A1A; line-height: 1.35; }
+        .seo-aff-desc { font-size: 12.5px; color: #4B5563; line-height: 1.5; margin: 0; }
+        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 6px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12.5px; font-weight: 800; margin-top: 2px; }
         .seo-aff-link:hover { background: #9A3412; }
-        .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #475569; line-height: 1.5; }
-        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 18px; }
+        .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #6B6963; line-height: 1.5; }
+        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 20px; }
         @media (min-width: 680px) { .seo-guide-grid { grid-template-columns: repeat(3, 1fr); } }
-        .seo-guide-card { display: block; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; text-decoration: none; color: #0F172A; }
-        .seo-guide-card:hover { background: #E8F0FE; border-color: #0B57D0; }
-        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
-        .seo-guide-card span { display: block; font-size: 12.5px; color: #475569; line-height: 1.5; }
-        .seo-badge-row { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-        .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #E8F0FE; color: #0842A0; }
+        .seo-guide-card { display: block; background: #FAFAFA; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 15px; text-decoration: none; color: #1A1A1A; }
+        .seo-guide-card:hover { background: #F0F7F3; border-color: #046A38; }
+        .seo-guide-card strong { display: block; font-size: 14.5px; font-weight: 800; color: #1A1A1A; margin-bottom: 5px; }
+        .seo-guide-card span { display: block; font-size: 12.5px; color: #4B5563; line-height: 1.5; }
+        .seo-badge-row { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+        .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #F1F5F9; color: #1E293B; }
         .seo-mini-badge.ev { background: #ECFDF5; color: #065F46; }
         .seo-mini-badge.warn { background: #FEF3C7; color: #92400E; }
-        .seo-faq-details { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; }
-        .seo-faq-summary { font-size: 13.5px; font-weight: 800; color: #0F172A; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+        .seo-faq-list { display: flex; flex-direction: column; border-top: 1px solid #E5E7EB; margin: 10px 0 22px; }
+        .seo-faq-details { background: transparent; border: none; border-bottom: 1px solid #E5E7EB; border-radius: 0; padding: 12px 2px; }
+        .seo-faq-summary { font-size: 14px; font-weight: 800; color: #1A1A1A; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
         .seo-faq-summary::-webkit-details-marker { display: none; }
-        .seo-faq-chevron { font-size: 13px; color: #475569; flex-shrink: 0; transition: transform 0.2s ease; }
+        .seo-faq-chevron { font-size: 13px; color: #6B6963; flex-shrink: 0; transition: transform 0.2s ease; }
         .seo-faq-details[open] .seo-faq-chevron { transform: rotate(180deg); }
-        .seo-faq-details .seo-faq-a { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F1F5F9; }
-        .seo-map-wrap { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid #CBD5E1; background: #F8FAFC; min-height: 290px; }
+        .seo-faq-details .seo-faq-a { font-size: 13.5px; color: #4B5563; line-height: 1.65; margin: 8px 0 0; }
+        .seo-map-wrap { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #D1D5DB; background: #F8FAFC; min-height: 290px; }
         .seo-map-canvas { width: 100%; height: 320px; position: relative; z-index: 1; }
         @media (min-width: 720px) { .seo-map-canvas { height: 380px; } }
-        .seo-map-caption { margin-top: 8px; font-size: 12px; color: #475569; line-height: 1.5; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
-        .seo-filter-input { width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
-        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #0B57D0; color: #FFFFFF; border-radius: 18px; padding: 16px 18px; margin: 18px 0 6px; }
+        .seo-map-caption { margin-top: 8px; font-size: 12px; color: #6B6963; line-height: 1.55; padding: 4px 0; }
+        .seo-filter-input { width: 100%; min-height: 42px; padding: 9px 13px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #1A1A1A; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
+        .seo-related { display: flex; flex-direction: column; border-top: 1px solid #E5E7EB; }
+        .seo-related a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 9px 4px; background: transparent; border: none; border-bottom: 1px solid #F1F5F9; border-radius: 0; text-decoration: none; color: #1A1A1A; font-size: 13.5px; font-weight: 700; }
+        .seo-related a:hover { color: #046A38; background: #FAFAFA; }
+        .seo-related span.seo-rel-price { color: #046A38; font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; margin-left: 10px; font-variant-numeric: tabular-nums; }
+        .seo-app-promo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #1A1A1A; color: #FFFFFF; border-radius: 8px; padding: 16px 18px; margin: 22px 0 8px; }
         .seo-app-promo strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 3px; }
-        .seo-app-promo span { display: block; font-size: 12.5px; color: rgba(255,255,255,0.9); line-height: 1.45; }
-        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border-radius: 9999px; background: #FFFFFF; color: #0842A0 !important; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
-    
+        .seo-app-promo span { display: block; font-size: 12.5px; color: #CBD5E1; line-height: 1.45; }
+        .seo-app-promo a { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 15px; border-radius: 6px; background: #046A38; color: #FFFFFF !important; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
+        .seo-app-promo a:hover { background: #03542C; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa tarif tol Banyumanik ke Kartasura untuk Golongan I?","acceptedAnswer":{"@type":"Answer","text":"Total tarif tol dari gerbang Banyumanik menuju Kartasura untuk kendaraan Golongan I (sedan, jip, pikap, minibus, dan bus) adalah Rp 92.000 sekali jalan, atau Rp 184.000 untuk perjalanan pulang-pergi (PP)."}},{"@type":"Question","name":"Berapa jarak tempuh dan estimasi waktu perjalanan tol Banyumanik ke Kartasura?","acceptedAnswer":{"@type":"Answer","text":"Sekitar 155,4 km melalui jalur tol dengan estimasi waktu tempuh normal 1 jam 50 menit s.d. 2 jam 25 menit pada kecepatan rata-rata 65 hingga 85 km/jam."}},{"@type":"Question","name":"Berapa ruas tol yang dilewati dari Banyumanik ke Kartasura?","acceptedAnswer":{"@type":"Answer","text":"Perjalanan ini melintasi 1 ruas tol yang terakumulasi otomatis: Semarang - Solo (~155,4 km): Rp 92.000."}},{"@type":"Question","name":"Berapa tarif tol Banyumanik ke Kartasura untuk kendaraan niaga dan truk (Golongan II sampai V)?","acceptedAnswer":{"@type":"Answer","text":"Untuk kendaraan angkutan barang dan truk 2 sampai 3 gandar (Golongan II dan III), tarif sekali jalan adalah Rp 138.500. Sedangkan truk besar 4 dan 5 gandar (Golongan IV dan V) dikenakan tarif Rp 184.500."}},{"@type":"Question","name":"Berapa saldo e-Toll yang disarankan sebelum masuk gerbang Banyumanik?","acceptedAnswer":{"@type":"Answer","text":"Disarankan menyiapkan saldo minimal Rp 120.000 pada kartu Mandiri e-Money, BCA Flazz, BRI Brizzi, atau BNI TapCash agar transaksi di gerbang keluar berjalan lancar dan tidak terkena denda saldo kurang."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://tariftol.monliev.my.id/"},{"@type":"ListItem","position":2,"name":"Rute Populer","item":"https://tariftol.monliev.my.id/rute/"},{"@type":"ListItem","position":3,"name":"Semarang (Banyumanik) ke Solo","item":"https://tariftol.monliev.my.id/rute/semarang-solo.html"}]}</script>
@@ -140,6 +170,7 @@
         </div>
     </header>
     <div class="app-container">
+      <div class="seo-layout has-sidebar">
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Rute Populer</a> &rsaquo; Trans Jawa
@@ -150,13 +181,12 @@
                 Tarif tol <strong>Banyumanik ke Kartasura</strong> terbaru untuk kendaraan Golongan I adalah <strong>Rp 92.000</strong> sekali jalan (atau <strong>Rp 184.000</strong> pulang-pergi 2x). Rute ini melintasi <strong>1 ruas tol</strong> dengan jarak sekitar <strong>155,4 km</strong> dan waktu tempuh normal <strong>1 jam 50 menit s.d. 2 jam 25 menit</strong>. Disarankan saldo e-Toll minimal <strong>Rp 120.000</strong>.
             </div>
 
-            <nav class="seo-jump-links" aria-label="Navigasi cepat halaman rute">
+            <nav class="seo-jump-links mobile-toc-only" aria-label="Navigasi cepat halaman rute">
                 <a class="seo-jump-pill" href="#peta-rute">Peta Rute</a>
                 <a class="seo-jump-pill" href="#tarif-golongan">Tarif Gol I–V</a>
                 <a class="seo-jump-pill" href="#rincian-ruas">Rincian Ruas</a>
                 <a class="seo-jump-pill" href="#simulasi-bbm">Simulasi BBM</a>
                 <a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>
-                <a class="seo-jump-pill" href="#perlengkapan">Perlengkapan</a>
                 <a class="seo-jump-pill" href="#faq">FAQ</a>
             </nav>
 
@@ -183,7 +213,7 @@
             <section id="peta-rute" class="seo-svg-box" aria-label="Peta &amp; Skema Jalur Tol Banyumanik ke Kartasura">
                 <h2 class="seo-section-title" style="margin-top:4px;">Peta &amp; Skema Jalur Tol Banyumanik ke Kartasura</h2>
                 <div class="seo-map-wrap">
-                    <div id="peta-rute-canvas" class="seo-map-canvas" data-points="[{&quot;name&quot;:&quot;Banyumanik&quot;,&quot;lat&quot;:-7.0607,&quot;lng&quot;:110.4189},{&quot;name&quot;:&quot;Ungaran&quot;,&quot;lat&quot;:-7.1446,&quot;lng&quot;:110.4255},{&quot;name&quot;:&quot;Bawen&quot;,&quot;lat&quot;:-7.2384,&quot;lng&quot;:110.4549},{&quot;name&quot;:&quot;Salatiga&quot;,&quot;lat&quot;:-7.3303,&quot;lng&quot;:110.4995},{&quot;name&quot;:&quot;Boyolali&quot;,&quot;lat&quot;:-7.5249,&quot;lng&quot;:110.6393},{&quot;name&quot;:&quot;Kartasura&quot;,&quot;lat&quot;:-7.5413,&quot;lng&quot;:110.7289}]" data-polyline="[[-7.0609,110.4188],[-7.0709,110.4364],[-7.1052,110.4188],[-7.1436,110.4264],[-7.1363,110.4187],[-7.136,110.4275],[-7.1593,110.4287],[-7.1571,110.4242],[-7.1446,110.4255],[-7.1355,110.4185],[-7.1379,110.4051],[-7.1755,110.417],[-7.1857,110.4274],[-7.2035,110.4235],[-7.2475,110.4348],[-7.2605,110.4517],[-7.2886,110.4643],[-7.2963,110.4758],[-7.3505,110.4774],[-7.3658,110.4911],[-7.3619,110.5324],[-7.355,110.537],[-7.3223,110.5296],[-7.3098,110.5124],[-7.2695,110.4844],[-7.2554,110.4595],[-7.2384,110.4549],[-7.2497,110.436],[-7.2606,110.4518],[-7.2917,110.4668],[-7.3004,110.4851],[-7.3299,110.4996],[-7.3365,110.4981],[-7.3464,110.5117],[-7.4072,110.5157],[-7.4609,110.5492],[-7.4707,110.5625],[-7.5119,110.5823],[-7.5192,110.5968],[-7.536,110.6022],[-7.5346,110.6872],[-7.5371,110.6979],[-7.5514,110.7066],[-7.5285,110.7138],[-7.5223,110.7024],[-7.5249,110.6393],[-7.5282,110.6298],[-7.5374,110.6355],[-7.5345,110.6866],[-7.5466,110.7282],[-7.5413,110.7291]]">
+                    <div id="peta-rute-canvas" class="seo-map-canvas" data-points="[{&quot;name&quot;:&quot;Banyumanik&quot;,&quot;lat&quot;:-7.0607,&quot;lng&quot;:110.4189},{&quot;name&quot;:&quot;Ungaran&quot;,&quot;lat&quot;:-7.1446,&quot;lng&quot;:110.4255},{&quot;name&quot;:&quot;Bawen&quot;,&quot;lat&quot;:-7.2384,&quot;lng&quot;:110.4549},{&quot;name&quot;:&quot;Salatiga&quot;,&quot;lat&quot;:-7.3303,&quot;lng&quot;:110.4995},{&quot;name&quot;:&quot;Boyolali&quot;,&quot;lat&quot;:-7.5249,&quot;lng&quot;:110.6393},{&quot;name&quot;:&quot;Kartasura&quot;,&quot;lat&quot;:-7.5413,&quot;lng&quot;:110.7289}]" data-polyline="[[-7.0609,110.4188],[-7.0617,110.427],[-7.0714,110.4364],[-7.1048,110.4189],[-7.1382,110.4257],[-7.1661,110.4233],[-7.1836,110.4449],[-7.2348,110.4548],[-7.2446,110.4487],[-7.2494,110.4359],[-7.2605,110.4517],[-7.2886,110.4643],[-7.296,110.4757],[-7.3507,110.4775],[-7.3657,110.4906],[-7.3646,110.514],[-7.4007,110.5131],[-7.4457,110.5384],[-7.4703,110.5622],[-7.5026,110.5764],[-7.5124,110.5828],[-7.5189,110.5966],[-7.5362,110.6026],[-7.5345,110.6866],[-7.5466,110.7282],[-7.5413,110.7291]]">
         <svg viewBox="0 0 600 190" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Skema jalur tol Banyumanik ke Kartasura" style="display:block; background:#F8FAFC;">
             <circle cx="24" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="24" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="48" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="72" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="96" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="120" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="144" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="168" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="192" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="216" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="240" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="264" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="288" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="312" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="336" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="360" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="384" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="408" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="432" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="456" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="480" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="504" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="528" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="552" cy="168" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="24" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="48" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="72" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="96" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="120" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="144" r="1.1" fill="#CBD5E1"/><circle cx="576" cy="168" r="1.1" fill="#CBD5E1"/>
             
@@ -320,15 +350,15 @@
                 </table>
             </div>
 
-            <div id="rincian-ruas" class="route-breakdown" style="background:#FFFFFF; margin-top: 0;">
-                <div class="breakdown-title">Rincian Per Ruas (1 ruas • Gol I)</div>
+            <h2 id="rincian-ruas" class="seo-section-title">Rincian Per Ruas (1 Ruas • Gol I)</h2>
+            <div class="seo-timeline">
                 
-        <div class="breakdown-row">
+        <div class="seo-tl-item">
             <div>
-                <div class="breakdown-segment"><a href="../ruas/semarang-solo.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Semarang - Solo</a></div>
-                <div class="breakdown-gates">Banyumanik -&gt; Kartasura • ~155,4 km</div>
+                <div class="seo-tl-seg"><a href="../ruas/semarang-solo.html">Semarang - Solo</a></div>
+                <div class="seo-tl-meta">Banyumanik -&gt; Kartasura • ~155,4 km</div>
             </div>
-            <div class="breakdown-price">Rp 92.000</div>
+            <div class="seo-tl-price">Rp 92.000</div>
         </div>
             </div>
 
@@ -536,6 +566,39 @@
         </a>
             </div>
         </main>
+
+        <aside class="seo-sidebar" aria-label="Navigasi dan kontak darurat rute">
+            <div class="seo-side-block">
+                <span class="seo-side-label">Hitung Ulang Rute</span>
+                <a class="seo-cta" href="../index.html?origin=Banyumanik&amp;destination=Kartasura">Buka di Kalkulator</a>
+                <a class="seo-cta-secondary" href="../index.html?origin=Banyumanik&amp;destination=Kartasura&amp;trip=pp">Mode Pulang-Pergi (2x)</a>
+            </div>
+            
+        <div class="seo-side-block emergency">
+            <span class="seo-side-label" style="color:#991B1B;">Call Center Darurat Ruas Ini</span>
+            <div class="seo-cc-list">
+        <div class="seo-cc-item">
+            <span class="seo-cc-op">PT Trans Marga Jateng (Semarang–Solo)</span>
+            <span class="seo-cc-seg">Semarang – Solo</span>
+            <a href="tel:1500088" class="seo-cc-phone">Hubungi 1500-088</a>
+            <span class="seo-cc-seg">Alternatif: 0858-0001-6080</span>
+        </div></div>
+            <a href="../panduan/darurat-derek-tol.html" style="display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:#991B1B;text-decoration:none;">Lihat semua kontak BUJT &rarr;</a>
+        </div>
+            <div class="seo-side-block">
+                <span class="seo-side-label">Daftar Isi</span>
+                <nav class="seo-toc-list" aria-label="Daftar isi halaman rute">
+                    <a class="seo-toc-link" href="#peta-rute">Peta &amp; Skema Jalur</a>
+                    <a class="seo-toc-link" href="#tarif-golongan">Tarif Golongan I–V</a>
+                    <a class="seo-toc-link" href="#rincian-ruas">Rincian Per Ruas</a>
+                    <a class="seo-toc-link" href="#simulasi-bbm">Simulasi Tol + BBM</a>
+                    <a class="seo-toc-link" href="#rest-area">Rest Area &amp; SPKLU</a>
+                    <a class="seo-toc-link" href="#perlengkapan">Perlengkapan Perjalanan</a>
+                    <a class="seo-toc-link" href="#faq">Pertanyaan Umum (FAQ)</a>
+                </nav>
+            </div>
+        </aside>
+      </div>
     </div>
     
     <footer class="web-footer">

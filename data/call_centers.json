@@ -1,0 +1,231 @@
+{
+  "metadata": {
+    "lastUpdated": "2026-12-16",
+    "source": "Kompilasi Call Center Resmi BUJT, Jasa Marga, Hutama Karya, Astra Infra, CMNP & BPJT Kementerian PU"
+  },
+  "national": [
+    { "name": "Jasa Marga One Call Center (24 Jam)", "phone": "14080", "tel": "14080", "note": "Derek resmi gratis ke exit terdekat (ruas Jasa Marga)" },
+    { "name": "Hutama Karya Call Center (Trans Sumatera)", "phone": "150700", "tel": "150700", "note": "Layanan darurat 24 jam Jalan Tol Trans Sumatera (JTTS)" },
+    { "name": "Kepolisian / PJR (Kecelakaan)", "phone": "110", "tel": "110", "note": "Laporan kecelakaan & keamanan jalan tol" },
+    { "name": "Ambulans / Darurat Medis (PSC)", "phone": "119", "tel": "119", "note": "Bantuan kegawatdaruratan medis 24 jam" },
+    { "name": "Pertamina Delivery Service (Habis BBM)", "phone": "135", "tel": "135", "note": "Layanan pengantaran BBM darurat saat tangki kosong di tol" },
+    { "name": "Pemadam Kebakaran / Basarnas", "phone": "113 / 115", "tel": "113", "note": "Kebakaran kendaraan (113) & SAR (115)" },
+    { "name": "Contact Center Kementerian PU / WA BPJT", "phone": "158 / 0813-8600-0653", "tel": "158", "note": "Pengaduan resmi layanan jalan tol (WA khusus pesan teks)" }
+  ],
+  "operators": [
+    {
+      "id": "jasamarga-core",
+      "operator": "PT Jasa Marga (Persero) Tbk",
+      "region": "Jabodetabek & Jawa Barat",
+      "segmentsLabel": "Jagorawi, Dalam Kota, Soedijatmo (Bandara), JORR, Jakarta–Tangerang, Jakarta–Cikampek (MBZ), Cipularang, Padaleunyi, BORR",
+      "phone": "14080",
+      "tel": "14080",
+      "altPhone": "021-22093333 (JORR)",
+      "matchSegments": ["Jagorawi", "Dalam Kota", "Soedijatmo", "JORR", "Jakarta - Tangerang", "Jakarta - Cikampek", "Cipularang", "Padaleunyi", "BORR", "Sentul", "Soroja", "Cijago", "Serpong"]
+    },
+    {
+      "id": "tangerang-merak",
+      "operator": "Astra Infra Toll Road Tangerang–Merak",
+      "region": "Banten",
+      "segmentsLabel": "Tangerang – Merak",
+      "phone": "0800-1777-879",
+      "tel": "08001777879",
+      "altPhone": "(0254) 207878",
+      "matchSegments": ["Tangerang - Merak"]
+    },
+    {
+      "id": "serang-panimbang",
+      "operator": "PT Wijaya Karya Serang Panimbang",
+      "region": "Banten",
+      "segmentsLabel": "Serang – Panimbang",
+      "phone": "0811-8668-885",
+      "tel": "08118668885",
+      "matchSegments": ["Serang - Panimbang"]
+    },
+    {
+      "id": "cipali",
+      "operator": "Astra Infra Toll Road Cikopo–Palimanan",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Cikampek – Palimanan (Cipali)",
+      "phone": "(0260) 7600-600",
+      "tel": "02607600600",
+      "matchSegments": ["Cipali", "Cikampek - Palimanan"]
+    },
+    {
+      "id": "palikanci",
+      "operator": "PT Jasa Marga (Palikanci)",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Palimanan – Kanci (Palikanci)",
+      "phone": "14080",
+      "tel": "14080",
+      "altPhone": "(0231) 484268",
+      "matchSegments": ["Palikanci", "Palimanan - Kanci"]
+    },
+    {
+      "id": "kanci-pejagan",
+      "operator": "PT Semesta Marga Raya (Kanci–Pejagan)",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Kanci – Pejagan",
+      "phone": "(0231) 8638-809",
+      "tel": "02318638809",
+      "matchSegments": ["Kanci - Pejagan"]
+    },
+    {
+      "id": "pejagan-pemalang",
+      "operator": "PT Pejagan Pemalang Toll Road",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Pejagan – Pemalang",
+      "phone": "(0283) 4511-000",
+      "tel": "02834511000",
+      "matchSegments": ["Pejagan - Pemalang"]
+    },
+    {
+      "id": "pemalang-batang",
+      "operator": "PT Pemalang Batang Tol Road",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Pemalang – Batang",
+      "phone": "0800-1404-041",
+      "tel": "08001404041",
+      "matchSegments": ["Pemalang - Batang"]
+    },
+    {
+      "id": "batang-semarang",
+      "operator": "PT Jasamarga Semarang Batang",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Batang – Semarang & Semarang Seksi ABC",
+      "phone": "14080",
+      "tel": "14080",
+      "altPhone": "(024) 7607-777 (Seksi ABC)",
+      "matchSegments": ["Batang - Semarang", "Semarang Seksi", "Semarang - Demak"]
+    },
+    {
+      "id": "semarang-solo",
+      "operator": "PT Trans Marga Jateng (Semarang–Solo)",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Semarang – Solo",
+      "phone": "1500-088",
+      "tel": "1500088",
+      "altPhone": "0858-0001-6080",
+      "matchSegments": ["Semarang - Solo", "Solo - Yogyakarta"]
+    },
+    {
+      "id": "solo-ngawi-kertosono",
+      "operator": "PT Jasamarga Solo Ngawi / Ngawi Kertosono",
+      "region": "Trans Jawa",
+      "segmentsLabel": "Solo – Ngawi & Ngawi – Kertosono",
+      "phone": "14080",
+      "tel": "14080",
+      "altPhone": "0811-3782-403",
+      "matchSegments": ["Solo - Ngawi", "Ngawi - Kertosono"]
+    },
+    {
+      "id": "kertosono-mojokerto",
+      "operator": "Astra Infra Toll Road Jombang–Mojokerto",
+      "region": "Jawa Timur",
+      "segmentsLabel": "Kertosono – Mojokerto (Jomo)",
+      "phone": "(0321) 888-123",
+      "tel": "0321888123",
+      "matchSegments": ["Kertosono - Mojokerto"]
+    },
+    {
+      "id": "surabaya-mojokerto",
+      "operator": "PT Jasamarga Surabaya Mojokerto",
+      "region": "Jawa Timur",
+      "segmentsLabel": "Surabaya – Mojokerto (Sumo)",
+      "phone": "0822-1182-6677",
+      "tel": "082211826677",
+      "altPhone": "14080",
+      "matchSegments": ["Surabaya - Mojokerto", "KLBM"]
+    },
+    {
+      "id": "surabaya-gempol-malang",
+      "operator": "PT Jasa Marga (Surgem / Pandaan–Malang)",
+      "region": "Jawa Timur",
+      "segmentsLabel": "Surabaya – Gempol, Gempol – Pandaan, Pandaan – Malang, Waru – Juanda",
+      "phone": "14080",
+      "tel": "14080",
+      "altPhone": "(031) 7878-080",
+      "matchSegments": ["Surabaya - Gempol", "Gempol - Pandaan", "Pandaan - Malang", "Juanda", "Surabaya - Gresik"]
+    },
+    {
+      "id": "gempol-pasuruan-probolinggo",
+      "operator": "PT Jasamarga Gempol Pasuruan & Trans Jawa Paspro",
+      "region": "Jawa Timur",
+      "segmentsLabel": "Gempol – Pasuruan & Pasuruan – Probolinggo",
+      "phone": "(0343) 6431-177",
+      "tel": "03436431177",
+      "altPhone": "(0335) 8111-777 (Paspro)",
+      "matchSegments": ["Gempol - Pasuruan", "Pasuruan - Probolinggo"]
+    },
+    {
+      "id": "cmnp-desari-cisumdawu",
+      "operator": "PT Citra Marga Nusaphala Persada (CMNP)",
+      "region": "Jabodetabek & Jawa Barat",
+      "segmentsLabel": "Depok – Antasari (Desari), Cisumdawu, Wiyoto Wiyono",
+      "phone": "(021) 2780-8888",
+      "tel": "02127808888",
+      "altPhone": "(021) 6530-6930",
+      "matchSegments": ["Desari", "Depok - Antasari", "Cisumdawu"]
+    },
+    {
+      "id": "cimanggis-cibitung-cilincing",
+      "operator": "PT Cimanggis Cibitung & PT Cibitung Tanjung Priok",
+      "region": "Jabodetabek",
+      "segmentsLabel": "Cimanggis – Cibitung & Cibitung – Cilincing",
+      "phone": "(021) 2994-1002",
+      "tel": "02129941002",
+      "altPhone": "(021) 8922-9717 (Cibitung–Cilincing)",
+      "matchSegments": ["Cimanggis - Cibitung", "Cibitung - Cilincing", "Becakayu"]
+    },
+    {
+      "id": "hk-bakter-terpeka",
+      "operator": "PT Hutama Karya (Bakauheni–Terbanggi–Kayu Agung)",
+      "region": "Trans Sumatera",
+      "segmentsLabel": "Bakauheni – Terbanggi Besar & Terbanggi Besar – Kayu Agung",
+      "phone": "150700",
+      "tel": "150700",
+      "altPhone": "0811-277-000 / (0721) 5618-009",
+      "matchSegments": ["Bakauheni", "Terbanggi Besar"]
+    },
+    {
+      "id": "kapalbetung-palindra",
+      "operator": "PT Waskita Sriwijaya Tol & Hutama Karya (Sumsel)",
+      "region": "Trans Sumatera",
+      "segmentsLabel": "Kayu Agung – Palembang – Betung & Palembang – Indralaya",
+      "phone": "0811-888-6600",
+      "tel": "08118886600",
+      "altPhone": "(0711) 5733-100 (Palindra)",
+      "matchSegments": ["Kayu Agung - Palembang", "Palembang - Indralaya"]
+    },
+    {
+      "id": "pekanbaru-bengkulu-aceh",
+      "operator": "PT Hutama Karya (Riau, Bengkulu, Aceh)",
+      "region": "Trans Sumatera",
+      "segmentsLabel": "Pekanbaru – Dumai, Pekanbaru – Bangkinang, Bengkulu – Taba Penanjung, Sigli – Banda Aceh",
+      "phone": "150700",
+      "tel": "150700",
+      "altPhone": "0821-7008-8880 (Permai)",
+      "matchSegments": ["Pekanbaru", "Bengkulu", "Sigli"]
+    },
+    {
+      "id": "sumut-medan",
+      "operator": "Jasa Marga & Hutama Karya (Sumatera Utara)",
+      "region": "Trans Sumatera",
+      "segmentsLabel": "Belmera, Medan – Kualanamu – Tebing Tinggi, Medan – Binjai, Binjai – Langsa, Indrapura – Kisaran",
+      "phone": "150700",
+      "tel": "150700",
+      "altPhone": "0811-6285-555 (MKTT) / (061) 6611-701",
+      "matchSegments": ["Belawan", "Medan", "Binjai", "Kuala Tanjung", "Indrapura"]
+    },
+    {
+      "id": "bali-kalimantan-sulawesi",
+      "operator": "PT Jasa Marga (Bali, Kalimantan, Sulawesi) & PT BMN",
+      "region": "Bali, Kalimantan & Sulawesi",
+      "segmentsLabel": "Bali Mandara, Balikpapan – Samarinda (Balsam), Manado – Bitung, Tol Makassar",
+      "phone": "14080",
+      "tel": "14080",
+      "altPhone": "(0411) 449-911 (Makassar)",
+      "matchSegments": ["Bali Mandara", "Balikpapan", "Manado", "Makassar", "Ujung Pandang"]
+    }
+  ]
+}

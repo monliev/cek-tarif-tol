@@ -4,6 +4,7 @@ const {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderCallCentersSidebarBox,
     renderInteractiveOsmMap,
     renderAffiliateBlock,
     renderCorridorRestAreas,
@@ -161,7 +162,8 @@ function buildSegmentConnections(segments, network) {
 }
 
 function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
-    const { baseUrl, sharedCss, siteConfig, affiliates, restAreasData, metadata, gateCoords, routeGeometries } = ctx;
+    const { baseUrl, sharedCss, siteConfig, affiliates, restAreasData, callCentersData, metadata, gateCoords, routeGeometries } = ctx;
+    const callCentersHtml = renderCallCentersSidebarBox(callCentersData, [seg.name], '../');
     const canonical = `${baseUrl}/ruas/${seg.slug}.html`;
     const year = (metadata.lastUpdated || '2026').slice(0, 4);
 
@@ -357,6 +359,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
 <body>
     ${renderWebHeader('../', 'ruas', affiliates, siteConfig)}
     <div class="app-container">
+      <div class="seo-layout has-sidebar">
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Ruas Tol</a> &rsaquo; ${escapeHtml(seg.region)}
@@ -367,12 +370,11 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                 Tarif tol <strong>${escapeHtml(seg.name)}</strong> (${escapeHtml(seg.region)}) terbaru untuk kendaraan Golongan I adalah <strong>${tariffHeadline}</strong> dengan sistem transaksi <strong>${escapeHtml(seg.systemLabel)}</strong>${seg.totalKm > 0 ? ` sepanjang sekitar <strong>${formatKm(seg.totalKm)} km</strong>` : ''}, mencakup <strong>${seg.gates.length} gerbang</strong>.
             </div>
 
-            <nav class="seo-jump-links" aria-label="Navigasi bagian ruas">
+            <nav class="seo-jump-links mobile-toc-only" aria-label="Navigasi bagian ruas">
                 ${ruasMapHtml ? '<a class="seo-jump-pill" href="#peta-ruas">Peta Ruas</a>' : ''}
                 <a class="seo-jump-pill" href="#tarif-ruas">Tarif &amp; Gerbang</a>
                 ${connectedSegs.length > 0 ? '<a class="seo-jump-pill" href="#koneksi-ruas">Koneksi Ruas</a>' : ''}
                 ${restAreasHtml ? '<a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
-                <a class="seo-jump-pill" href="#perlengkapan">Perlengkapan</a>
                 <a class="seo-jump-pill" href="#faq">FAQ</a>
             </nav>
 
@@ -421,6 +423,27 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             ${renderAppPromoCard('../')}
             <p class="data-version-note" style="margin-top:14px;">Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}</p>
         </main>
+
+        <aside class="seo-sidebar" aria-label="Navigasi dan call center ruas">
+            <div class="seo-side-block">
+                <span class="seo-side-label">Kalkulator Ruas</span>
+                <a class="seo-cta" href="${escapeHtml(calcLink)}">Hitung Tarif Ruas Ini</a>
+                <a class="seo-cta-secondary" href="index.html">Semua 70 Ruas Tol</a>
+            </div>
+            ${callCentersHtml}
+            <div class="seo-side-block">
+                <span class="seo-side-label">Daftar Isi</span>
+                <nav class="seo-toc-list" aria-label="Daftar isi profil ruas">
+                    ${ruasMapHtml ? '<a class="seo-toc-link" href="#peta-ruas">Peta Ruas Tol</a>' : ''}
+                    <a class="seo-toc-link" href="#tarif-ruas">Rincian Tarif &amp; Gerbang</a>
+                    ${restAreasHtml ? '<a class="seo-toc-link" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
+                    ${connectedSegs.length > 0 ? '<a class="seo-toc-link" href="#koneksi-ruas">Koneksi Ruas Terhubung</a>' : ''}
+                    <a class="seo-toc-link" href="#perlengkapan">Perlengkapan</a>
+                    <a class="seo-toc-link" href="#faq">Pertanyaan Umum (FAQ)</a>
+                </nav>
+            </div>
+        </aside>
+      </div>
     </div>
     ${renderWebFooter('../', siteConfig)}
 </body>
