@@ -192,5 +192,15 @@ test('Calculator HTML and app.js support distance metrics, e-Toll balance check,
         'LauncherActivity.java must open tel: links via Intent.ACTION_DIAL without CALL_PHONE permission');
 });
 
+test('Generated ruas and rute HTML pages contain zero Rp NaN placeholders', () => {
+    for (const dir of ['ruas', 'rute']) {
+        const files = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html'));
+        for (const f of files) {
+            const html = fs.readFileSync(path.join(ROOT, dir, f), 'utf8');
+            assert.ok(!html.includes('Rp NaN') && !html.includes('Rp&nbsp;NaN'), `Found Rp NaN in ${dir}/${f}`);
+        }
+    }
+});
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

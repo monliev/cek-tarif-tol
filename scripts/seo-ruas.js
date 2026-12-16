@@ -21,7 +21,23 @@ function escapeHtml(str) {
 }
 
 function formatIDR(num) {
-    return new Intl.NumberFormat('id-ID').format(Math.round(num));
+    const val = Number(num);
+    return new Intl.NumberFormat('id-ID').format(Math.round(Number.isFinite(val) ? val : 0));
+}
+
+const GOL_KEY_MAP = {
+    'Gol I': 'gol1',
+    'Gol II': 'gol2',
+    'Gol III': 'gol3',
+    'Gol IV': 'gol4',
+    'Gol V': 'gol5'
+};
+
+function getRate(rates, label) {
+    if (!rates) return 0;
+    const mapped = GOL_KEY_MAP[label];
+    const v = rates[label] !== undefined ? rates[label] : (mapped ? rates[mapped] : undefined);
+    return typeof v === 'number' && Number.isFinite(v) ? v : 0;
 }
 
 function formatKm(km) {
@@ -61,8 +77,8 @@ function collectAllSegments(network) {
         const last = stops[stops.length - 1];
         const first = stops[0];
         const totalKm = last && typeof last.km === 'number' ? Math.max(0, last.km - (first.km || 0)) : 0;
-        const maxGol1 = last && last.rates ? last.rates['Gol I'] : 0;
-        const minGol1 = stops.length > 1 && stops[1].rates ? stops[1].rates['Gol I'] : maxGol1;
+        const maxGol1 = getRate(last && last.rates, 'Gol I');
+        const minGol1 = stops.length > 1 ? getRate(stops[1].rates, 'Gol I') : maxGol1;
 
         segments.push({
             kind: 'closed',
@@ -93,8 +109,8 @@ function collectAllSegments(network) {
             originGate: seg.from || '',
             destGate: seg.to || '',
             totalKm: typeof seg.km === 'number' ? Math.round(seg.km * 10) / 10 : 0,
-            minGol1: seg.rates ? seg.rates['Gol I'] : 0,
-            maxGol1: seg.rates ? seg.rates['Gol I'] : 0,
+            minGol1: getRate(seg.rates, 'Gol I'),
+            maxGol1: getRate(seg.rates, 'Gol I'),
             fullRates: seg.rates || null,
             stops: []
         });
@@ -112,8 +128,8 @@ function collectAllSegments(network) {
             originGate: gates[0] || '',
             destGate: gates[gates.length - 1] || gates[0] || '',
             totalKm: typeof seg.km === 'number' ? Math.round(seg.km * 10) / 10 : 0,
-            minGol1: seg.rates ? seg.rates['Gol I'] : 0,
-            maxGol1: seg.rates ? seg.rates['Gol I'] : 0,
+            minGol1: getRate(seg.rates, 'Gol I'),
+            maxGol1: getRate(seg.rates, 'Gol I'),
             fullRates: seg.rates || null,
             stops: []
         });
@@ -208,9 +224,9 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
         const rows = seg.stops.slice(1).map((st) => `
             <tr>
                 <td><strong>${escapeHtml(st.gate)}</strong>${typeof st.km === 'number' ? `<span class="seo-subdesc">~${formatKm(st.km)} km dari ${escapeHtml(originLabel)}</span>` : ''}</td>
-                <td class="num">Rp ${formatIDR(st.rates['Gol I'])}</td>
-                <td class="num">Rp ${formatIDR(st.rates['Gol II'])}</td>
-                <td class="num">Rp ${formatIDR(st.rates['Gol IV'])}</td>
+                <td class="num">Rp ${formatIDR(getRate(st.rates, 'Gol I'))}</td>
+                <td class="num">Rp ${formatIDR(getRate(st.rates, 'Gol II'))}</td>
+                <td class="num">Rp ${formatIDR(getRate(st.rates, 'Gol IV'))}</td>
             </tr>`).join('');
         tariffTableHtml = `
             <input type="search" id="ruas-gate-filter" class="seo-filter-input" placeholder="Cari nama gerbang di ruas ini..." aria-label="Filter nama gerbang tol">
@@ -249,12 +265,15 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             { key: 'Gol IV', desc: 'Truk 4 gandar' },
             { key: 'Gol V', desc: 'Truk 5 gandar atau lebih' }
         ];
-        const rows = classes.map((c) => `
+        const rows = classes.map((c) => {
+            const rate = getRate(seg.fullRates, c.key);
+            return `
             <tr>
                 <td><strong>${c.key}</strong><span class="seo-subdesc">${c.desc}</span></td>
-                <td class="num">Rp ${formatIDR(seg.fullRates[c.key])}</td>
-                <td class="num">Rp ${formatIDR(seg.fullRates[c.key] * 2)}</td>
-            </tr>`).join('');
+                <td class="num">Rp ${formatIDR(rate)}</td>
+                <td class="num">Rp ${formatIDR(rate * 2)}</td>
+            </tr>`;
+        }).join('');
         tariffTableHtml = `
             <div class="seo-table-wrap">
                 <table class="seo-table">

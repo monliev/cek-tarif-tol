@@ -2183,6 +2183,12 @@ html:not(.is-android-app) body.has-web-portal .empty-state {
     gap: 2px;
     overflow-x: auto;
     max-width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.web-nav-links::-webkit-scrollbar {
+    display: none;
 }
 
 .web-nav-item {
