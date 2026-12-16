@@ -498,8 +498,14 @@ function closeOnboardingOverlay() {
     syncNativeBannerVisibility();
 }
 
+function isAndroidAppEnv() {
+    if (typeof window !== 'undefined' && window.Android) return true;
+    if (typeof location !== 'undefined' && location && location.hostname === 'appassets.androidplatform.net') return true;
+    return false;
+}
+
 function initOnboarding(hasDeepLink) {
-    if (hasDeepLink) {
+    if (hasDeepLink || !isAndroidAppEnv()) {
         notifyNativeOnboardingDone();
         closeOnboardingOverlay();
         return;
@@ -581,6 +587,12 @@ function setSelectedVehicleClass(cls, persist = true) {
         if (infoBtn && infoBtn.classList) {
             if (key === selectedVehicleClass) infoBtn.classList.add('active');
             else infoBtn.classList.remove('active');
+        }
+        const webChipId = classMeta.infoId.replace('info-class-', 'web-class-');
+        const webChip = document.getElementById(webChipId);
+        if (webChip && webChip.classList) {
+            if (key === selectedVehicleClass) webChip.classList.add('active');
+            else webChip.classList.remove('active');
         }
     });
 

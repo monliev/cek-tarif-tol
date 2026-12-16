@@ -16,9 +16,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         rel="stylesheet">
+    <script>
+        if (location.hostname === 'appassets.androidplatform.net' || typeof window.Android !== 'undefined') {
+            document.documentElement.classList.add('is-android-app');
+        }
+    </script>
 </head>
 
-<body>
+<body class="has-web-portal">
     <!-- Cold-Start Branded Splash Overlay -->
     <div id="splash-screen" class="splash-screen" aria-hidden="true">
         <div class="splash-inner">
@@ -143,6 +148,52 @@
         </div>
     </div>
 
+    <!-- Web Portal Sticky Navigation (Hidden automatically inside Android WebView App) -->
+    <header class="web-portal-only web-navbar" aria-label="Navigasi situs TarifTol.id">
+        <div class="web-navbar-inner">
+            <a href="index.html" class="web-brand" aria-label="Beranda TarifTol.id">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="web-brand-copy">
+                    <strong>TarifTol<span class="dot">.</span>id</strong>
+                    <small>Portal Tarif &amp; Panduan Tol Indonesia</small>
+                </span>
+            </a>
+
+            <nav class="web-nav-links" aria-label="Menu utama web">
+                <a href="index.html" class="web-nav-item active" aria-current="page">Kalkulator</a>
+                <a href="rute/index.html" class="web-nav-item">Rute Populer</a>
+                <a href="ruas/index.html" class="web-nav-item">Ruas Tol</a>
+                <a href="panduan/index.html" class="web-nav-item">Panduan Tol</a>
+                <a href="panduan/rest-area-spklu.html" class="web-nav-item">Rest Area &amp; SPKLU</a>
+                <a href="tentang.html" class="web-nav-item">Tentang</a>
+            </nav>
+
+            <div class="web-nav-ctas">
+                <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" class="web-cta-aff" target="_blank" rel="sponsored noopener noreferrer">Beli e-Money</a>
+                <a href="panduan/darurat-derek-tol.html" class="web-cta-emergency">Darurat 14080</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Web Portal Hero Banner -->
+    <section class="web-portal-only web-hero" aria-label="Pengantar kalkulator tarif tol">
+        <div class="web-hero-inner">
+            <span class="web-hero-kicker">PORTAL TARIF TOL INDONESIA 2026</span>
+            <h1 class="web-hero-title">Cek Tarif Tol Lintas Ruas &amp; Panduan Pengendara</h1>
+            <p class="web-hero-lead">Hitung total tarif tol antar gerbang secara otomatis (Golongan I sampai V), lengkap dengan jarak tempuh kilometer, estimasi BBM, titik Rest Area &amp; SPKLU EV, serta nomor darurat resmi 14080.</p>
+            <div class="web-hero-stats">
+                <span class="web-stat-pill">186 Gerbang Aktif</span>
+                <span class="web-stat-pill">70 Profil Ruas Tol</span>
+                <span class="web-stat-pill">67 Rute Populer</span>
+                <span class="web-stat-pill">Sumber Resmi BPJT</span>
+            </div>
+        </div>
+    </section>
+
     <div class="app-container">
         <header class="app-header">
             <div class="header-brand">
@@ -162,7 +213,19 @@
             </div>
         </header>
 
+        <div class="web-workspace">
         <main class="main-stack">
+            <!-- Web-only compact vehicle class bar above calculator -->
+            <div class="web-portal-only web-calc-bar" role="group" aria-label="Pilih golongan kendaraan">
+                <span class="web-calc-bar-label">Golongan:</span>
+                <div class="web-class-chips">
+                    <button type="button" id="web-class-1" class="web-class-chip active" onclick="setSelectedVehicleClass('Gol I', true)">Gol I</button>
+                    <button type="button" id="web-class-2" class="web-class-chip" onclick="setSelectedVehicleClass('Gol II', true)">Gol II</button>
+                    <button type="button" id="web-class-3" class="web-class-chip" onclick="setSelectedVehicleClass('Gol III', true)">Gol III</button>
+                    <button type="button" id="web-class-4" class="web-class-chip" onclick="setSelectedVehicleClass('Gol IV', true)">Gol IV</button>
+                    <button type="button" id="web-class-5" class="web-class-chip" onclick="setSelectedVehicleClass('Gol V', true)">Gol V</button>
+                </div>
+            </div>
             <!-- TAB 1: HITUNG -->
             <section id="tab-panel-calc" class="tab-panel" aria-label="Kalkulator tarif tol">
                 <div id="seasonal-banner" class="seasonal-banner hidden" role="status"></div>
@@ -292,7 +355,8 @@
                 <div id="empty-state" class="empty-state">
                     <p class="empty-prompt">Pilih gerbang asal dan tujuan di atas, atau coba rute cepat berikut:</p>
                     <div id="quick-routes-list" class="quick-routes-list"></div>
-                    <button type="button" class="link-pill-btn" onclick="switchTab('routes')">Lihat semua rute populer &rarr;</button>
+                    <button type="button" class="link-pill-btn android-only-btn" onclick="switchTab('routes')">Lihat semua rute populer &rarr;</button>
+                    <a href="rute/index.html" class="link-pill-btn web-portal-only">Lihat semua 67 rute populer &rarr;</a>
                 </div>
 
                 <div id="recent-routes" class="recent-routes hidden"></div>
@@ -424,7 +488,176 @@
                 </div>
             </section>
         </main>
+
+        <!-- Web Portal Right Sidebar (Desktop 2-Column) -->
+        <aside class="web-portal-only web-sidebar" aria-label="Panduan cepat dan bantuan darurat">
+            <div class="web-side-card">
+                <div class="web-side-kicker">PANDUAN WAJIB PENGENDARA</div>
+                <h2 class="web-side-title">Siap Melintas di Jalan Tol</h2>
+                <div class="web-side-links">
+                    <a href="panduan/pertama-kali-masuk-tol.html" class="web-side-link">
+                        <strong>Pertama Kali Masuk Tol</strong>
+                        <span>Cara tap e-Toll, rambu lajur, ETLE 80/100 km/jam &amp; hindari denda 2x.</span>
+                    </a>
+                    <a href="panduan/darurat-derek-tol.html" class="web-side-link">
+                        <strong>Info Darurat &amp; Derek Gratis 14080</strong>
+                        <span>Kontak operator tol &amp; cara bedakan derek resmi vs derek liar.</span>
+                    </a>
+                    <a href="panduan/rest-area-spklu.html" class="web-side-link">
+                        <strong>Tipe Rest Area (A, B, C) &amp; SPKLU EV</strong>
+                        <span>Arti Jalur A vs Jalur B serta lokasi SPBU &amp; SPKLU mobil listrik.</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="web-side-card web-side-emergency">
+                <div class="web-side-kicker" style="color:#991B1B;">DARURAT TOL 24 JAM</div>
+                <h2 class="web-side-title" style="color:#7F1D1D;">Mogok atau Ban Pecah?</h2>
+                <p class="web-side-desc">Derek resmi operator tol <strong>GRATIS</strong> hingga gerbang tol keluar terdekat. Catat patok KM Anda.</p>
+                <a href="tel:14080" class="emergency-call-btn">Hubungi Jasa Marga 14080</a>
+                <a href="panduan/darurat-derek-tol.html" class="web-side-more" style="color:#991B1B;">Lihat semua kontak operator &rarr;</a>
+            </div>
+
+            <div class="web-side-card">
+                <div class="web-side-kicker">DIREKTORI LENGKAP</div>
+                <h2 class="web-side-title">Jelajahi Rute &amp; Ruas</h2>
+                <div class="web-dir-btns">
+                    <a href="rute/index.html" class="web-dir-btn"><span>67 Rute Populer</span><strong>Buka &rarr;</strong></a>
+                    <a href="ruas/index.html" class="web-dir-btn"><span>70 Profil Ruas Tol</span><strong>Buka &rarr;</strong></a>
+                </div>
+            </div>
+        </aside>
+        </div>
+
+        <!-- Full-Width Web Portal Content Hub (SEO + Shopee Affiliate + Golongan BPJT) -->
+        <section class="web-portal-only web-hub" aria-label="Direktori rute, ruas, dan perlengkapan perjalanan">
+            <div class="web-hub-head">
+                <h2>Direktori Tarif Tol Indonesia</h2>
+                <p>Akses langsung rincian tarif Golongan I sampai V, jarak kilometer, skema jalur, dan Rest Area untuk rute dan ruas favorit.</p>
+            </div>
+            <div class="web-hub-grid">
+                <div class="web-hub-col">
+                    <h3>Rute Populer Trans Jawa &amp; Jabar</h3>
+                    <ul>
+                        <li><a href="rute/jakarta-bandung.html">Tarif Tol Jakarta ke Bandung (Pasteur)</a></li>
+                        <li><a href="rute/jakarta-semarang.html">Tarif Tol Jakarta ke Semarang</a></li>
+                        <li><a href="rute/jakarta-yogyakarta.html">Tarif Tol Jakarta ke Yogyakarta (Prambanan)</a></li>
+                        <li><a href="rute/jakarta-surabaya.html">Tarif Tol Jakarta ke Surabaya (Warugunung)</a></li>
+                        <li><a href="rute/jakarta-malang.html">Tarif Tol Jakarta ke Malang</a></li>
+                        <li><a href="rute/bandung-yogyakarta.html">Tarif Tol Bandung ke Yogyakarta</a></li>
+                    </ul>
+                    <a href="rute/index.html" class="web-side-more">Lihat semua 67 rute &rarr;</a>
+                </div>
+
+                <div class="web-hub-col">
+                    <h3>Sumatera, Kalimantan, Sulawesi &amp; Bali</h3>
+                    <ul>
+                        <li><a href="rute/bakauheni-palembang.html">Tarif Tol Bakauheni ke Palembang</a></li>
+                        <li><a href="rute/bakauheni-terbanggi-besar.html">Tarif Tol Bakauheni ke Terbanggi Besar</a></li>
+                        <li><a href="rute/pekanbaru-dumai.html">Tarif Tol Pekanbaru ke Dumai</a></li>
+                        <li><a href="rute/medan-tebing-tinggi.html">Tarif Tol Medan ke Tebing Tinggi</a></li>
+                        <li><a href="rute/balikpapan-samarinda.html">Tarif Tol Balikpapan ke Samarinda</a></li>
+                        <li><a href="rute/manado-bitung.html">Tarif Tol Manado ke Bitung</a></li>
+                    </ul>
+                    <a href="rute/bali-mandara.html" class="web-side-more">Lihat juga Tol Bali Mandara &rarr;</a>
+                </div>
+
+                <div class="web-hub-col">
+                    <h3>Profil Ruas Tol Utama</h3>
+                    <ul>
+                        <li><a href="ruas/jakarta-cikampek-terintegrasi-mbz.html">Tol Jakarta - Cikampek (MBZ)</a></li>
+                        <li><a href="ruas/cikampek-palimanan-cipali.html">Tol Cikampek - Palimanan (Cipali)</a></li>
+                        <li><a href="ruas/cikampek-purwakarta-padalarang-cipularang.html">Tol Cipularang</a></li>
+                        <li><a href="ruas/padalarang-cileunyi-padaleunyi.html">Tol Padalarang - Cileunyi (Padaleunyi)</a></li>
+                        <li><a href="ruas/semarang-solo.html">Tol Semarang - Solo</a></li>
+                        <li><a href="ruas/bakauheni-terbanggi-besar.html">Tol Bakauheni - Terbanggi Besar</a></li>
+                    </ul>
+                    <a href="ruas/index.html" class="web-side-more">Lihat semua 70 ruas &rarr;</a>
+                </div>
+            </div>
+
+            <div class="web-aff-section">
+                <div class="web-aff-head">
+                    <div>
+                        <h2>Perlengkapan Wajib Sebelum Masuk Tol</h2>
+                        <p>Rekomendasi perlengkapan perjalanan praktis agar transaksi gerbang tol dan kondisi darurat lebih aman.</p>
+                    </div>
+                    <span class="web-aff-pill">Rekomendasi Shopee</span>
+                </div>
+                <div class="web-aff-grid">
+                    <article class="web-aff-card">
+                        <div>
+                            <span class="web-aff-badge">Wajib Masuk Tol</span>
+                            <h3>Kartu e-Money / Flazz Cadangan</h3>
+                            <p>Siapkan kartu cadangan agar tidak panik jika kartu utama gagal terbaca di gardu tol.</p>
+                        </div>
+                        <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+                    </article>
+                    <article class="web-aff-card">
+                        <div>
+                            <span class="web-aff-badge">Praktis di Gerbang</span>
+                            <h3>Tongkat e-Toll (Tongtol)</h3>
+                            <p>Tap kartu lebih mudah dari posisi duduk tanpa mepet gardu tol.</p>
+                        </div>
+                        <a href="https://shopee.co.id/search?keyword=tongkat+etoll+tongtol" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+                    </article>
+                    <article class="web-aff-card">
+                        <div>
+                            <span class="web-aff-badge">Fokus Berkendara</span>
+                            <h3>Phone Holder Dashboard Mobil</h3>
+                            <p>Pantau petunjuk exit tol dan batas kecepatan ETLE dengan aman.</p>
+                        </div>
+                        <a href="https://shopee.co.id/search?keyword=phone+holder+mobil+dashboard" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+                    </article>
+                    <article class="web-aff-card">
+                        <div>
+                            <span class="web-aff-badge">Siaga Darurat</span>
+                            <h3>Pompa Ban Portable + Repair Kit</h3>
+                            <p>Pertolongan cepat saat tekanan ban turun di perjalanan jauh atau rest area.</p>
+                        </div>
+                        <a href="https://shopee.co.id/search?keyword=pompa+ban+mobil+portable+elektrik" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+                    </article>
+                </div>
+                <p class="web-aff-note">Sebagian tautan perlengkapan di atas merupakan tautan afiliasi Shopee. Kami dapat memperoleh komisi kecil tanpa biaya tambahan bagi Anda.</p>
+            </div>
+
+            <div class="web-gol-card">
+                <h2>Panduan Singkat Golongan Kendaraan BPJT</h2>
+                <div class="web-gol-grid">
+                    <div class="web-gol-item"><strong>Golongan I</strong><span>Sedan, Jip, Pick Up / Truk Kecil, Minibus, dan Bus</span></div>
+                    <div class="web-gol-item"><strong>Golongan II</strong><span>Truk dengan 2 (dua) gandar</span></div>
+                    <div class="web-gol-item"><strong>Golongan III</strong><span>Truk dengan 3 (tiga) gandar</span></div>
+                    <div class="web-gol-item"><strong>Golongan IV</strong><span>Truk dengan 4 (empat) gandar</span></div>
+                    <div class="web-gol-item"><strong>Golongan V</strong><span>Truk dengan 5 (lima) gandar atau lebih</span></div>
+                </div>
+            </div>
+        </section>
     </div>
+
+    <!-- Full-Width Web Portal Footer (Hidden inside Android App) -->
+    <footer class="web-portal-only web-footer">
+        <div class="web-footer-inner">
+            <div class="web-footer-brand">
+                <strong>TarifTol<span class="dot">.</span>id</strong>
+                <p>Kalkulator tarif tol lintas ruas dan panduan pengendara independen Indonesia. Data tarif bersumber dari publikasi resmi <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer">BPJT Kementerian PU</a>. Bukan situs resmi BPJT atau operator jalan tol.</p>
+            </div>
+            <div class="web-footer-col">
+                <h4>Jelajahi</h4>
+                <a href="index.html">Kalkulator Tarif Tol</a>
+                <a href="rute/index.html">Daftar 67 Rute Populer</a>
+                <a href="ruas/index.html">Direktori 70 Ruas Tol</a>
+                <a href="panduan/index.html">Panduan Pengendara Tol</a>
+                <a href="panduan/rest-area-spklu.html">Rest Area &amp; SPKLU EV</a>
+            </div>
+            <div class="web-footer-col">
+                <h4>Bantuan &amp; Legal</h4>
+                <a href="panduan/darurat-derek-tol.html">Darurat &amp; Derek 14080</a>
+                <a href="tentang.html">Tentang TarifTol.id</a>
+                <a href="kontak.html">Kontak &amp; Koreksi Tarif</a>
+                <a href="privacy.html">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
 
     <!-- Docked 3-Tab Bottom Navigation Bar -->
     <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi utama">

@@ -328,7 +328,8 @@ function renderRouteSvg(route, result, network) {
 
 function sharedSeoCss() {
     return `
-        body { padding-bottom: 36px; }
+        body { padding: 14px 16px 36px; background: #F8FAFC; }
+        .app-container { max-width: 920px; }
         .seo-brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; }
         .seo-card { background: #F4F6F8; border: 1px solid #E2E8F0; border-radius: 24px; padding: 20px 18px; color: #0F172A; }
         .seo-breadcrumb { font-size: 12px; color: #475569; margin-bottom: 12px; font-weight: 600; }
