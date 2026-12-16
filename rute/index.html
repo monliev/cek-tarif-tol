@@ -50,31 +50,101 @@
         .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
         .seo-related span.price { color: #0842A0; font-weight: 800; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
         .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
+        
+        .seo-top-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .seo-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .seo-top-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .seo-btn-affiliate { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
+        .seo-btn-affiliate:hover { background: #9A3412; }
+        .seo-btn-emergency { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
+        .seo-btn-emergency:hover { background: #991B1B; }
+        .seo-nav-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+        .seo-nav-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #F4F6F8; border: 1px solid #E2E8F0; color: #0F172A; text-decoration: none; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+        .seo-nav-link:hover { background: #E8F0FE; border-color: #0B57D0; color: #0842A0; }
+        .seo-nav-link.active { background: #0B57D0; border-color: #0B57D0; color: #FFFFFF; }
+        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 11px; border-radius: 9999px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0842A0; text-decoration: none; font-size: 12px; font-weight: 700; }
+        .seo-jump-pill:hover { background: #E8F0FE; border-color: #0B57D0; }
+        .seo-callout { border-radius: 16px; padding: 14px 15px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.6; }
+        .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; }
+        .seo-callout.tip { background: #ECFDF5; border: 1px solid #A7F3D0; color: #14532D; }
+        .seo-callout.info { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; }
+        .seo-callout strong.callout-title { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+        .seo-emergency-hero { display: flex; flex-direction: column; gap: 10px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: 18px; padding: 16px; margin: 12px 0 18px; }
+        .seo-emergency-num { font-size: 28px; font-weight: 800; color: #991B1B; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; }
+        .seo-call-btn:hover { background: #991B1B; }
+        .seo-aff-box { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 15px; margin: 18px 0; }
+        .seo-aff-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .seo-aff-title { font-size: 15px; font-weight: 800; color: #0F172A; margin: 0; }
+        .seo-aff-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; padding: 3px 8px; border-radius: 9999px; }
+        .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 520px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
+        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px; }
+        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10px; font-weight: 800; color: #0842A0; background: #E8F0FE; padding: 2px 8px; border-radius: 9999px; }
+        .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #0F172A; line-height: 1.35; }
+        .seo-aff-desc { font-size: 12px; color: #475569; line-height: 1.5; margin: 0; }
+        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+        .seo-aff-link:hover { background: #9A3412; }
+        .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #475569; line-height: 1.5; }
+        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 18px; }
+        .seo-guide-card { display: block; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; text-decoration: none; color: #0F172A; }
+        .seo-guide-card:hover { background: #E8F0FE; border-color: #0B57D0; }
+        .seo-guide-card strong { display: block; font-size: 15px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
+        .seo-guide-card span { display: block; font-size: 13px; color: #475569; line-height: 1.5; }
+        .seo-badge-row { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+        .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #E8F0FE; color: #0842A0; }
+        .seo-mini-badge.ev { background: #ECFDF5; color: #065F46; }
+        .seo-mini-badge.warn { background: #FEF3C7; color: #92400E; }
+    
     </style>
 </head>
 <body>
     <div class="app-container">
-        <header class="app-header">
-            <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
-                    </svg>
-                </span>
-                <span class="brand-text">
-                    <strong>TarifTol<span class="dot">.</span>id</strong>
-                </span>
-            </a>
-            <span class="subtitle">Direktori Rute</span>
+        
+        <header class="seo-top-header">
+            <div class="seo-top-row">
+                <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <strong>TarifTol<span class="dot">.</span>id</strong>
+                    </span>
+                </a>
+                <div class="seo-top-actions">
+                    <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" class="seo-btn-affiliate" target="_blank" rel="sponsored noopener noreferrer" aria-label="Beli kartu e-Money / e-Toll di Shopee">Beli e-Money</a>
+                    <a href="../panduan/darurat-derek-tol.html" class="seo-btn-emergency">Darurat 14080</a>
+                </div>
+            </div>
+            <nav class="seo-nav-bar" aria-label="Navigasi situs TarifTol.id">
+                <a href="../index.html" class="seo-nav-link">Kalkulator</a><a href="../rute/index.html" class="seo-nav-link active" aria-current="page">Rute Populer</a><a href="../ruas/index.html" class="seo-nav-link">Ruas Tol</a><a href="../panduan/index.html" class="seo-nav-link">Panduan Tol</a><a href="../panduan/rest-area-spklu.html" class="seo-nav-link">Rest Area &amp; SPKLU</a><a href="../tentang.html" class="seo-nav-link">Tentang</a>
+            </nav>
         </header>
 
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; Rute Populer
             </nav>
-            <h1 class="seo-title">Daftar Tarif Tol Rute Populer (40 Rute)</h1>
-            <p class="seo-lead">Pilih rute perjalanan di bawah untuk membuka tabel lengkap Golongan I sampai V, skema jalur tol, rincian biaya per ruas, estimasi jarak tempuh kilometer, serta simulasi biaya BBM perjalanan Anda.</p>
+            <h1 class="seo-title">Daftar Tarif Tol Rute Populer (67 Rute)</h1>
+            <p class="seo-lead">Pilih rute perjalanan di bawah untuk membuka tabel lengkap Golongan I sampai V, skema jalur tol, rincian biaya per ruas, estimasi jarak tempuh kilometer, titik Rest Area &amp; SPKLU EV, serta simulasi biaya BBM perjalanan Anda.</p>
             <a class="seo-cta" href="../index.html">Buka Kalkulator Semua Gerbang</a>
+            <div class="seo-guide-grid">
+                <a href="../panduan/pertama-kali-masuk-tol.html" class="seo-guide-card">
+                    <strong>Panduan Pertama Kali Masuk Tol</strong>
+                    <span>Cara tap e-Toll, rambu lajur, batas kecepatan ETLE 80/100 km/jam &amp; hindari denda 2x.</span>
+                </a>
+                <a href="../panduan/darurat-derek-tol.html" class="seo-guide-card">
+                    <strong>Info Darurat &amp; Derek Gratis Resmi (14080)</strong>
+                    <span>Kontak Call Center operator tol &amp; cara membedakan derek resmi vs derek liar.</span>
+                </a>
+                <a href="../panduan/rest-area-spklu.html" class="seo-guide-card">
+                    <strong>Panduan Tipe Rest Area (A, B, C) &amp; SPKLU EV</strong>
+                    <span>Fasilitas tiap tipe TIP, arah Jalur A/B, dan daftar titik pengisian mobil listrik.</span>
+                </a>
+            </div>
             <div class="seo-prose-box">
                 <p><strong>Panduan cepat golongan BPJT:</strong> Golongan I mencakup mobil sedan, jip, pikap, minibus pribadi, dan bus. Golongan II dan III untuk truk angkutan 2 hingga 3 gandar, sedangkan Golongan IV dan V diperuntukkan bagi truk berat 4 dan 5 gandar atau lebih.</p>
             </div>
@@ -100,6 +170,18 @@
             <a href="merak-bandung.html">
                 <span>Merak ke Bandung (Pasteur) (~365,9 km)</span>
                 <span class="price">Rp 153.000</span>
+            </a>
+            <a href="jakarta-purwakarta.html">
+                <span>Jakarta ke Purwakarta (Sadang) (~95 km)</span>
+                <span class="price">Rp 35.000</span>
+            </a>
+            <a href="jakarta-kertajati.html">
+                <span>Jakarta ke Bandara Kertajati (Cipali) (~236,1 km)</span>
+                <span class="price">Rp 122.000</span>
+            </a>
+            <a href="bandung-cirebon.html">
+                <span>Bandung (Pasteur) ke Cirebon (Palimanan) (~285,6 km)</span>
+                <span class="price">Rp 180.500</span>
             </a></div>
             <h2 class="seo-section-title">Trans Jawa</h2>
             <div class="seo-related">
@@ -190,6 +272,22 @@
             <a href="bandung-surabaya.html">
                 <span>Bandung (Pasteur) ke Surabaya (Warugunung) (~1.162,9 km)</span>
                 <span class="price">Rp 951.000</span>
+            </a>
+            <a href="bandung-semarang.html">
+                <span>Bandung (Pasteur) ke Semarang (~667,6 km)</span>
+                <span class="price">Rp 489.000</span>
+            </a>
+            <a href="jakarta-nganjuk.html">
+                <span>Jakarta ke Nganjuk (~1.014 km)</span>
+                <span class="price">Rp 803.000</span>
+            </a>
+            <a href="jakarta-pasuruan.html">
+                <span>Jakarta ke Pasuruan (~1.248,7 km)</span>
+                <span class="price">Rp 978.000</span>
+            </a>
+            <a href="semarang-madiun.html">
+                <span>Semarang (Banyumanik) ke Madiun (~290,5 km)</span>
+                <span class="price">Rp 279.000</span>
             </a></div>
             <h2 class="seo-section-title">Jawa Tengah / DIY</h2>
             <div class="seo-related">
@@ -204,6 +302,14 @@
             <a href="bandung-yogyakarta.html">
                 <span>Bandung (Pasteur) ke Yogyakarta (Prambanan) (~890,6 km)</span>
                 <span class="price">Rp 644.000</span>
+            </a>
+            <a href="semarang-demak.html">
+                <span>Semarang (Sayung) ke Demak (~17,3 km)</span>
+                <span class="price">Rp 19.000</span>
+            </a>
+            <a href="solo-yogyakarta.html">
+                <span>Solo (Kartasura) ke Yogyakarta (Prambanan) (~51,9 km)</span>
+                <span class="price">Rp 57.000</span>
             </a></div>
             <h2 class="seo-section-title">Jawa Timur</h2>
             <div class="seo-related">
@@ -214,6 +320,14 @@
             <a href="surabaya-malang.html">
                 <span>Surabaya (Waru) ke Malang (~112,5 km)</span>
                 <span class="price">Rp 72.000</span>
+            </a>
+            <a href="surabaya-bandara-juanda.html">
+                <span>Surabaya (Waru) ke Bandara Juanda (~12,6 km)</span>
+                <span class="price">Rp 9.500</span>
+            </a>
+            <a href="surabaya-pasuruan.html">
+                <span>Surabaya (Waru) ke Pasuruan (~97,2 km)</span>
+                <span class="price">Rp 48.500</span>
             </a></div>
             <h2 class="seo-section-title">Jabodetabek</h2>
             <div class="seo-related">
@@ -224,6 +338,32 @@
             <a href="jakarta-bandara-soetta.html">
                 <span>Jakarta (Cawang) ke Bandara Soekarno-Hatta (~31,5 km)</span>
                 <span class="price">Rp 19.500</span>
+            </a>
+            <a href="jakarta-karawang.html">
+                <span>Jakarta ke Karawang Barat (~56,9 km)</span>
+                <span class="price">Rp 16.500</span>
+            </a>
+            <a href="cibitung-cilincing.html">
+                <span>Cibitung ke Cilincing (Pelabuhan Priok) (~58,9 km)</span>
+                <span class="price">Rp 34.000</span>
+            </a>
+            <a href="depok-antasari.html">
+                <span>Antasari ke Sawangan (Tol Desari) (~16,1 km)</span>
+                <span class="price">Rp 13.500</span>
+            </a>
+            <a href="pondok-aren-serpong.html">
+                <span>Pondok Aren ke Serpong (BSD) (~10,4 km)</span>
+                <span class="price">Rp 9.500</span>
+            </a></div>
+            <h2 class="seo-section-title">Banten</h2>
+            <div class="seo-related">
+            <a href="jakarta-serang.html">
+                <span>Jakarta (Tomang) ke Serang Timur (~125,5 km)</span>
+                <span class="price">Rp 43.500</span>
+            </a>
+            <a href="jakarta-rangkasbitung.html">
+                <span>Jakarta (Tomang) ke Rangkasbitung (~142,8 km)</span>
+                <span class="price">Rp 74.500</span>
             </a></div>
             <h2 class="seo-section-title">Trans Sumatera</h2>
             <div class="seo-related">
@@ -231,13 +371,49 @@
                 <span>Bakauheni ke Palembang (~399,1 km)</span>
                 <span class="price">Rp 495.000</span>
             </a>
+            <a href="bakauheni-terbanggi-besar.html">
+                <span>Bakauheni ke Terbanggi Besar (Lampung) (~147,2 km)</span>
+                <span class="price">Rp 189.500</span>
+            </a>
+            <a href="bakauheni-kayu-agung.html">
+                <span>Bakauheni ke Kayu Agung (Sumsel) (~345,1 km)</span>
+                <span class="price">Rp 445.000</span>
+            </a>
+            <a href="palembang-indralaya.html">
+                <span>Palembang ke Indralaya (Palindra) (~34,3 km)</span>
+                <span class="price">Rp 27.000</span>
+            </a>
             <a href="medan-tebing-tinggi.html">
                 <span>Medan (Belawan) ke Tebing Tinggi (~99,4 km)</span>
                 <span class="price">Rp 69.000</span>
             </a>
+            <a href="medan-binjai.html">
+                <span>Medan (Tanjung Mulia) ke Binjai (~25,2 km)</span>
+                <span class="price">Rp 26.500</span>
+            </a>
+            <a href="binjai-stabat.html">
+                <span>Binjai ke Stabat (Langsa Seksi 1) (~21,3 km)</span>
+                <span class="price">Rp 15.000</span>
+            </a>
+            <a href="indrapura-kisaran.html">
+                <span>Indrapura ke Kisaran (Sumut) (~54,9 km)</span>
+                <span class="price">Rp 64.000</span>
+            </a>
             <a href="pekanbaru-dumai.html">
                 <span>Pekanbaru ke Dumai (~151,4 km)</span>
                 <span class="price">Rp 171.500</span>
+            </a>
+            <a href="pekanbaru-bangkinang.html">
+                <span>Pekanbaru ke Bangkinang (Riau) (~66,6 km)</span>
+                <span class="price">Rp 33.500</span>
+            </a>
+            <a href="bengkulu-taba-penanjung.html">
+                <span>Bengkulu ke Taba Penanjung (~30,6 km)</span>
+                <span class="price">Rp 22.000</span>
+            </a>
+            <a href="sigli-banda-aceh.html">
+                <span>Sigli (Seulimeum) ke Banda Aceh (Blang Bintang) (~42,7 km)</span>
+                <span class="price">Rp 42.500</span>
             </a></div>
             <h2 class="seo-section-title">Bali</h2>
             <div class="seo-related">
@@ -250,6 +426,10 @@
             <a href="makassar-bandara-hasanuddin.html">
                 <span>Makassar ke Bandara Sultan Hasanuddin (Mandai) (~23,1 km)</span>
                 <span class="price">Rp 22.000</span>
+            </a>
+            <a href="manado-bitung.html">
+                <span>Manado ke Bitung (Sulawesi Utara) (~45,7 km)</span>
+                <span class="price">Rp 49.000</span>
             </a></div>
             <h2 class="seo-section-title">Kalimantan</h2>
             <div class="seo-related">
@@ -262,10 +442,20 @@
             </p>
         </main>
 
+        
         <footer class="app-footer">
             <div class="footer-content">
+                <p class="disclaimer">
+                    Sumber tarif resmi: <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer">bpjt.pu.go.id</a>.<br>
+                    Layanan independen, bukan situs resmi BPJT atau operator jalan tol.
+                </p>
                 <div class="legal-links">
-                    <a href="../index.html">Beranda</a> &bull;
+                    <a href="../index.html">Kalkulator</a> &bull;
+                    <a href="../rute/index.html">Semua Rute</a> &bull;
+                    <a href="../ruas/index.html">Direktori Ruas</a> &bull;
+                    <a href="../panduan/index.html">Panduan</a> &bull;
+                    <a href="../tentang.html">Tentang</a> &bull;
+                    <a href="../kontak.html">Kontak</a> &bull;
                     <a href="../privacy.html">Kebijakan Privasi</a>
                 </div>
             </div>

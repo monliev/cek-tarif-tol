@@ -588,6 +588,7 @@ function setSelectedVehicleClass(cls, persist = true) {
         updatePriceUI(lastResult.totalRates);
         renderDiscountEstimate(lastResult.totalRates);
         renderBreakdown(lastResult.breakdown);
+        renderTripMetricsAndTools(lastResult);
     }
     renderQuickRoutes();
     renderRoutesDirectory();
@@ -846,6 +847,7 @@ function setTripMode(mode, persist = false) {
         updatePriceUI(lastResult.totalRates);
         renderDiscountEstimate(lastResult.totalRates);
         renderBreakdown(lastResult.breakdown);
+        renderTripMetricsAndTools(lastResult);
     }
 }
 
@@ -1379,14 +1381,19 @@ function formatShareText() {
     const modeLabel = mult === 2 ? ' (Pulang-Pergi 2×)' : '';
     const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
 
+    const kmLine = lastResult.totalKm > 0
+        ? `Estimasi jarak: ~${formatKmNumber(lastResult.totalKm * mult)} km (${typeof TollGraph !== 'undefined' && TollGraph.formatDurationRange ? TollGraph.formatDurationRange(lastResult.totalKm * mult) : lastResult.durationText})`
+        : '';
+
     if (clsKey === 'Gol I') {
         return [
             `Tarif Tol ${selectedOrigin} → ${selectedDestination}${modeLabel}`,
             `Gol I: Rp ${formatIDR(r['Gol I'] * mult)}`,
             `Gol II/III: Rp ${formatIDR(r['Gol II'] * mult)}`,
             `Gol IV/V: Rp ${formatIDR(r['Gol IV'] * mult)}`,
+            kmLine,
             'Cek di TarifTol.id'
-        ].join('\n');
+        ].filter(Boolean).join('\n');
     }
 
     return [
@@ -1395,8 +1402,9 @@ function formatShareText() {
         `Gol I: Rp ${formatIDR(r['Gol I'] * mult)}`,
         `Gol II/III: Rp ${formatIDR(r['Gol II'] * mult)}`,
         `Gol IV/V: Rp ${formatIDR(r['Gol IV'] * mult)}`,
+        kmLine,
         'Cek di TarifTol.id'
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 }
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -1643,6 +1651,7 @@ function calculateAndShowRate(options = {}) {
         updatePriceUI(result.totalRates);
         renderDiscountEstimate(result.totalRates);
         renderBreakdown(result.breakdown);
+        renderTripMetricsAndTools(result);
         showResult();
 
         if (!options.silent) {
@@ -1701,9 +1710,11 @@ function renderBreakdown(breakdown) {
         if (item.from && item.to) {
             const gatesEl = document.createElement('div');
             gatesEl.className = 'breakdown-gates';
-            gatesEl.textContent = item.from === item.to
+            const baseGateText = item.from === item.to
                 ? `${item.from} (Sistem Terbuka)`
                 : `${item.from} → ${item.to}`;
+            const kmSuffix = item.km > 0 ? ` • ~${formatKmNumber(item.km * mult)} km` : '';
+            gatesEl.textContent = baseGateText + kmSuffix;
             textWrap.appendChild(gatesEl);
         }
         left.appendChild(textWrap);
@@ -1749,6 +1760,109 @@ function updatePriceUI(rates) {
             heroPriceAltEl.textContent = formatIDR(rates[clsKey] * mult);
             if (heroPriceAltEl.classList) heroPriceAltEl.classList.remove('hidden');
         }
+    }
+}
+
+function formatKmNumber(km) {
+    if (!Number.isFinite(km) || km <= 0) return '0';
+    return Number(km.toFixed(1)).toLocaleString('id-ID');
+}
+
+function renderTripMetricsAndTools(result) {
+    const metricsEl = document.getElementById('hero-trip-metrics');
+    const toolsBox = document.getElementById('trip-tools-box');
+    const bbmBox = document.getElementById('bbm-estimate-box');
+    const mult = getTripMultiplier();
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+
+    if (!result) {
+        if (metricsEl && metricsEl.classList) metricsEl.classList.add('hidden');
+        if (toolsBox && toolsBox.classList) toolsBox.classList.add('hidden');
+        return;
+    }
+
+    const effectiveKm = result.totalKm > 0 ? Math.round(result.totalKm * mult * 10) / 10 : 0;
+    const duration = effectiveKm > 0 && typeof TollGraph !== 'undefined' && TollGraph.formatDurationRange
+        ? TollGraph.formatDurationRange(effectiveKm)
+        : (result.durationText || '');
+
+    if (metricsEl) {
+        if (effectiveKm > 0) {
+            metricsEl.textContent = `~${formatKmNumber(effectiveKm)} km • ${duration}`;
+            if (metricsEl.classList) metricsEl.classList.remove('hidden');
+        } else {
+            metricsEl.textContent = `${result.breakdown.length} ruas • ${duration}`;
+            if (metricsEl.classList) metricsEl.classList.remove('hidden');
+        }
+    }
+
+    if (toolsBox && toolsBox.classList) {
+        toolsBox.classList.remove('hidden');
+    }
+
+    if (bbmBox) {
+        const tollCost = result.totalRates[clsKey] * mult;
+        const liters = effectiveKm > 0 ? Math.max(1, Math.round((effectiveKm / 12) * 10) / 10) : 0;
+        const fuel90 = Math.round((liters * 10000) / 1000) * 1000;
+        const fuel92 = Math.round((liters * 13000) / 1000) * 1000;
+        const totalEst = tollCost + fuel90;
+
+        bbmBox.innerHTML = '';
+        const appendBbmRow = (label, value, isTotal = false) => {
+            const row = document.createElement('div');
+            row.className = isTotal ? 'bbm-row total' : 'bbm-row';
+            const span = document.createElement('span');
+            span.textContent = label;
+            const strong = document.createElement('strong');
+            strong.textContent = value;
+            row.appendChild(span);
+            row.appendChild(strong);
+            bbmBox.appendChild(row);
+        };
+
+        if (effectiveKm > 0) {
+            appendBbmRow(`Estimasi BBM (~${formatKmNumber(liters)} L, 1:12 km/L)`, `RON 90: Rp ${formatIDR(fuel90)}`);
+            appendBbmRow('Alternatif RON 92 (Rp 13.000/L)', `Rp ${formatIDR(fuel92)}`);
+            appendBbmRow(`Total Tol (${clsKey}) + BBM RON 90`, `Rp ${formatIDR(totalEst)}`, true);
+        } else {
+            appendBbmRow(`Total Tarif Tol (${clsKey})`, `Rp ${formatIDR(tollCost)}`, true);
+        }
+    }
+
+    evaluateEtollBalance();
+}
+
+function evaluateEtollBalance() {
+    const inputEl = document.getElementById('etoll-balance-input');
+    const statusEl = document.getElementById('etoll-balance-status');
+    if (!statusEl || !lastResult) return;
+
+    const mult = getTripMultiplier();
+    const clsKey = VEHICLE_CLASSES[selectedVehicleClass] ? selectedVehicleClass : 'Gol I';
+    const required = lastResult.totalRates[clsKey] * mult;
+    const rawVal = inputEl ? String(inputEl.value || '').replace(/[^0-9]/g, '') : '';
+
+    if (statusEl.classList) {
+        statusEl.classList.remove('ok');
+        statusEl.classList.remove('short');
+    }
+
+    if (!rawVal) {
+        const recommended = Math.ceil((required + 50000) / 10000) * 10000;
+        statusEl.textContent = `Tarif ${clsKey}: Rp ${formatIDR(required)}. Disarankan saldo aman minimal Rp ${formatIDR(recommended)}.`;
+        return;
+    }
+
+    const balance = Number(rawVal);
+    const diff = balance - required;
+    if (diff >= 0) {
+        if (statusEl.classList) statusEl.classList.add('ok');
+        statusEl.textContent = `Saldo Cukup! Sisa estimasi setelah transaksi: Rp ${formatIDR(diff)}.`;
+    } else {
+        const shortage = Math.abs(diff);
+        const topupMin = Math.ceil((shortage + 20000) / 10000) * 10000;
+        if (statusEl.classList) statusEl.classList.add('short');
+        statusEl.textContent = `Saldo Kurang Rp ${formatIDR(shortage)}. Disarankan top-up minimal Rp ${formatIDR(topupMin)} sebelum masuk tol.`;
     }
 }
 

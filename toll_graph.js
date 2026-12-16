@@ -51,6 +51,31 @@
         return a < b ? `${a}||${b}` : `${b}||${a}`;
     }
 
+    function haversineKm(a, b) {
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const R = 6371;
+        const dLat = toRad(b.lat - a.lat);
+        const dLng = toRad(b.lng - a.lng);
+        const sLat = Math.sin(dLat / 2);
+        const sLng = Math.sin(dLng / 2);
+        const h = sLat * sLat + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sLng * sLng;
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+
+    function formatDurationRange(totalKm) {
+        if (!Number.isFinite(totalKm) || totalKm <= 0) return '15–25 mnt';
+        const minMinutes = Math.max(10, Math.round((totalKm / 85) * 60 / 5) * 5);
+        const maxMinutes = Math.max(minMinutes + 10, Math.round((totalKm / 65) * 60 / 5) * 5);
+        const fmt = (mins) => {
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            if (h === 0) return `${m} mnt`;
+            if (m === 0) return `${h} jam`;
+            return `${h}j ${m}m`;
+        };
+        return `${fmt(minMinutes)} – ${fmt(maxMinutes)}`;
+    }
+
     class PriorityQueue {
         constructor() {
             this.items = [];
@@ -89,6 +114,9 @@
             this.metadata = {};
             this.seasonalBanner = null;
             this.gateAliases = {};
+            this.corridorKm = new Map();
+            this.p2pKm = new Map();
+            this.gateCoords = {};
         }
 
         registerGate(name, { region = '', segment = '', hidden = false } = {}) {
@@ -128,6 +156,9 @@
             graph.seasonalBanner = network.seasonalBanner ? { ...network.seasonalBanner } : null;
             graph.gateAliases = (network.gateAliases && typeof network.gateAliases === 'object')
                 ? { ...network.gateAliases }
+                : {};
+            graph.gateCoords = (network.gateCoords && typeof network.gateCoords === 'object')
+                ? { ...network.gateCoords }
                 : {};
 
             const openSegments = Array.isArray(network.openSegments) ? network.openSegments : [];
@@ -185,8 +216,15 @@
                     }
                 }
 
+                const stopKm = new Map();
                 for (const stop of stops) {
                     graph.registerGate(stop.gate, { region: cor.region, segment: cor.name, hidden: false });
+                    if (typeof stop.km === 'number' && Number.isFinite(stop.km)) {
+                        stopKm.set(stop.gate, stop.km);
+                    }
+                }
+                if (stopKm.size > 0) {
+                    graph.corridorKm.set(cor.name, stopKm);
                 }
 
                 for (let i = 0; i < stops.length - 1; i++) {
@@ -212,6 +250,9 @@
                 validateRates(seg.rates, seg.name, false);
                 graph.registerGate(seg.from, { region: seg.region, segment: seg.name, hidden: false });
                 graph.registerGate(seg.to, { region: seg.region, segment: seg.name, hidden: false });
+                if (typeof seg.km === 'number' && seg.km > 0) {
+                    graph.p2pKm.set(seg.name, seg.km);
+                }
                 graph.addUndirectedEdge(seg.from, seg.to, { ...seg.rates }, {
                     segment: seg.name,
                     region: seg.region,
@@ -261,6 +302,24 @@
             return list;
         }
 
+        resolveSegmentKm(entry) {
+            if (!entry) return 0;
+            if (this.corridorKm.has(entry.segment) && entry.from && entry.to) {
+                const stops = this.corridorKm.get(entry.segment);
+                if (stops.has(entry.from) && stops.has(entry.to)) {
+                    const diff = Math.abs(stops.get(entry.to) - stops.get(entry.from));
+                    if (diff > 0) return Math.round(diff * 10) / 10;
+                }
+            }
+            if (this.p2pKm.has(entry.segment)) {
+                return Math.round(this.p2pKm.get(entry.segment) * 10) / 10;
+            }
+            if (entry.from && entry.to && entry.from !== entry.to && this.gateCoords[entry.from] && this.gateCoords[entry.to]) {
+                return Math.max(1.0, Math.round(haversineKm(this.gateCoords[entry.from], this.gateCoords[entry.to]) * 1.15 * 10) / 10);
+            }
+            return 0;
+        }
+
         getShortestPath(start, end) {
             const startMeta = this.gateMeta.get(start);
             const endMeta = this.gateMeta.get(end);
@@ -275,11 +334,14 @@
                     return {
                         path: [start, start],
                         totalRates: display,
+                        totalKm: 0,
+                        durationText: formatDurationRange(0),
                         breakdown: [{
                             segment: self.segment,
                             region: self.region,
                             from: start,
                             to: start,
+                            km: 0,
                             rates: { ...display }
                         }]
                     };
@@ -403,9 +465,22 @@
                 });
             }
 
+            let totalKm = 0;
+            for (const entry of breakdown) {
+                const segKm = this.resolveSegmentKm(entry);
+                entry.km = segKm;
+                totalKm += segKm;
+            }
+            totalKm = Math.round(totalKm * 10) / 10;
+            if (totalKm <= 0 && start !== end && this.gateCoords[start] && this.gateCoords[end]) {
+                totalKm = Math.max(5.0, Math.round(haversineKm(this.gateCoords[start], this.gateCoords[end]) * 1.18 * 10) / 10);
+            }
+
             return {
                 path,
                 totalRates: toDisplayRates(totalInternal),
+                totalKm,
+                durationText: formatDurationRange(totalKm),
                 breakdown
             };
         }
@@ -461,12 +536,15 @@
         }
     }
 
+    TollGraph.formatDurationRange = formatDurationRange;
+
     const exported = {
         TollGraph,
         PriorityQueue,
         RATE_KEYS,
         DISPLAY_KEY_MAP,
-        validateRates
+        validateRates,
+        formatDurationRange
     };
 
     if (typeof module !== 'undefined' && module.exports) {

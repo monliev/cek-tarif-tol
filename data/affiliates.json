@@ -1,0 +1,83 @@
+{
+  "_note": "Ganti setiap field 'url' dengan link Shopee Affiliate asli Anda (mis. https://s.shopee.co.id/xxxxx) lalu jalankan npm run build:seo. Semua link dirender dengan rel='sponsored noopener noreferrer' hanya di sisi Web SEO (tidak masuk APK Android).",
+  "disclosure": "Sebagian tautan perlengkapan perjalanan di halaman web ini merupakan tautan afiliasi Shopee. Kami dapat memperoleh komisi kecil tanpa biaya tambahan bagi Anda.",
+  "headerCta": {
+    "label": "Beli e-Money",
+    "url": "https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll",
+    "ariaLabel": "Beli kartu e-Money / e-Toll di Shopee"
+  },
+  "products": [
+    {
+      "id": "kartu-emoney",
+      "category": ["etoll", "roadtrip"],
+      "badge": "Wajib Masuk Tol",
+      "name": "Kartu e-Money / Flazz / Brizzi Cadangan",
+      "desc": "Siapkan kartu cadangan agar tidak panik bila kartu utama gagal terbaca di gerbang tol.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll"
+    },
+    {
+      "id": "tongkat-etoll",
+      "category": ["etoll", "roadtrip"],
+      "badge": "Praktis di Gerbang",
+      "name": "Tongkat e-Toll (Tongtol) Teleskopik",
+      "desc": "Memudahkan tap kartu dari posisi duduk tanpa harus keluar mobil atau mepet gardu.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=tongkat+etoll+tongtol"
+    },
+    {
+      "id": "car-charger-fast",
+      "category": ["roadtrip", "ev_restarea"],
+      "badge": "Perjalanan Jauh",
+      "name": "Car Charger Fast Charging USB-C PD",
+      "desc": "Jaga baterai HP tetap penuh untuk navigasi peta dan cek saldo e-Toll via NFC.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=car+charger+fast+charging+mobil"
+    },
+    {
+      "id": "phone-holder-mobil",
+      "category": ["etoll", "roadtrip"],
+      "badge": "Fokus Berkendara",
+      "name": "Phone Holder Dashboard / Kaca Mobil",
+      "desc": "Lihat petunjuk exit tol dan batas kecepatan ETLE dengan aman tanpa memegang ponsel.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=phone+holder+mobil+dashboard"
+    },
+    {
+      "id": "pompa-ban-portable",
+      "category": ["emergency", "roadtrip"],
+      "badge": "Siaga Darurat",
+      "name": "Pompa Ban Portable + Tyre Repair Kit",
+      "desc": "Solusi cepat saat tekanan ban turun di rest area atau darurat sebelum derek resmi tiba.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=pompa+ban+mobil+portable+elektrik"
+    },
+    {
+      "id": "jumper-aki-darurat",
+      "category": ["emergency"],
+      "badge": "Siaga Mogok",
+      "name": "Jump Starter Aki Mobil Portable + Senter",
+      "desc": "Menghidupkan mesin saat aki tekor di rest area dilengkapi lampu darurat LED.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=jump+starter+aki+mobil+portable"
+    },
+    {
+      "id": "segitiga-pengaman",
+      "category": ["emergency"],
+      "badge": "Wajib Bahu Jalan",
+      "name": "Segitiga Pengaman Reflektif + Rompi",
+      "desc": "Pasang 30–50 meter di belakang mobil saat berhenti darurat agar terlihat pengendara lain.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=segitiga+pengaman+mobil+reflektif"
+    },
+    {
+      "id": "bantal-leher-cooler",
+      "category": ["ev_restarea"],
+      "badge": "Nyaman Istirahat",
+      "name": "Bantal Leher Mobil & Aksesoris Istirahat",
+      "desc": "Istirahat lebih berkualitas saat menunggu pengisian daya SPKLU atau jeda tiap 2–3 jam.",
+      "cta": "Cek di Shopee",
+      "url": "https://shopee.co.id/search?keyword=bantal+leher+mobil+memory+foam"
+    }
+  ]
+}

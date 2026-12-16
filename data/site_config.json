@@ -1,0 +1,11 @@
+{
+  "siteUrl": "https://monliev.github.io/cek-tarif-tol",
+  "brandName": "TarifTol.id",
+  "tagline": "Kalkulator Tarif Tol & Panduan Pengendara Indonesia",
+  "contactEmail": "monliev@icloud.com",
+  "bpjtUrl": "https://bpjt.pu.go.id/info-tarif-dan-golongan/",
+  "repoUrl": "https://github.com/monliev/cek-tarif-tol",
+  "emergencyPhone": "14080",
+  "adsensePublisherId": "",
+  "_customDomainNote": "Saat domain kustom siap (mis. https://tariftol.id), ubah nilai siteUrl di sini (tanpa trailing slash) lalu jalankan npm run build:seo."
+}

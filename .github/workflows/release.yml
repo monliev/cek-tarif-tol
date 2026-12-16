@@ -19,6 +19,8 @@ on:
 jobs:
   verify-and-build-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,7 +34,7 @@ jobs:
         run: |
           npm run sync
           npm run build:seo
-          git diff --exit-code data/tariff_data.js app/src/main/assets rute sitemap.xml robots.txt
+          git diff --exit-code data/tariff_data.js app/src/main/assets rute ruas panduan tentang.html kontak.html sitemap.xml robots.txt
 
       - name: Run all automated test suites
         run: npm test
@@ -50,14 +52,14 @@ jobs:
           ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
         run: |
           missing=0
-          for var in KEYSTORE_BASE64 SIGNING_STORE_PASSWORD SIGNING_KEY_ALIAS SIGNING_KEY_PASSWORD ADMOB_APP_ID ADMOB_BANNER_ID ADMOB_INTERSTITIAL_ID; do
+          for var in KEYSTORE_BASE64 SIGNING_STORE_PASSWORD SIGNING_KEY_ALIAS SIGNING_KEY_PASSWORD ADMOB_APP_ID ADMOB_BANNER_ID ADMOB_INTERSTITIAL_ID ADMOB_APP_OPEN_ID ADMOB_REWARDED_ID; do
             if [ -z "${!var}" ]; then
               echo "::error::Missing required GitHub Secret: $var"
               missing=1
             fi
           done
           if [ "$missing" -ne 0 ]; then
-            echo "Set all 7 secrets in GitHub Settings -> Secrets and variables -> Actions."
+            echo "Set all 9 secrets in GitHub Settings -> Secrets and variables -> Actions."
             exit 1
           fi
 

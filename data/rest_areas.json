@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "lastUpdated": "2026-12-16",
+    "sourceNote": "Kompilasi panduan tipe TIP (Tempat Istirahat dan Pelayanan) BPJT, Jasa Marga, Astra Tol, Hutama Karya, dan sebaran titik SPKLU PLN."
+  },
+  "types": [
+    {
+      "code": "Tipe A",
+      "name": "Rest Area Tipe A (Fasilitas Lengkap)",
+      "minArea": "Minimal 6 hektar (lebar minimal 150 m)",
+      "facilities": [
+        "SPBU (Bahan Bakar Minyak) & banyak titik sudah dilengkapi SPKLU kendaraan listrik (EV)",
+        "ATM Center, minimarket, pujasera / restoran, dan ruang terbuka hijau",
+        "Toilet gratis dalam jumlah besar, masjid/musala, klinik kesehatan, bengkel siaga, dan parkir kendaraan kecil hingga truk besar"
+      ]
+    },
+    {
+      "code": "Tipe B",
+      "name": "Rest Area Tipe B (Fasilitas Menengah)",
+      "minArea": "Minimal 3 hektar (lebar minimal 100 m)",
+      "facilities": [
+        "Toilet gratis, musala, minimarket, warung/restoran, ATM, dan area parkir cukup luas",
+        "Umumnya tidak memiliki SPBU permanen (namun beberapa titik strategis dilengkapi SPKLU atau SPBU modular saat musim mudik)"
+      ]
+    },
+    {
+      "code": "Tipe C",
+      "name": "Rest Area Tipe C (Fungsional / Temporer)",
+      "minArea": "Minimal 2.500 m2",
+      "facilities": [
+        "Hanya beroperasi pada masa libur panjang, mudik Lebaran, dan Natal/Tahun Baru",
+        "Fasilitas esensial: toilet, musala, kios makanan ringan, dan area parkir sementara"
+      ]
+    }
+  ],
+  "directions": {
+    "A": "Jalur A = Arah menjauh dari Jakarta / menuju ke Timur (Jawa) atau ke arah luar kota utama (contoh: Jakarta -> Cikampek -> Surabaya).",
+    "B": "Jalur B = Arah kembali menuju Jakarta / arah balik ke Barat (contoh: Surabaya -> Semarang -> Jakarta)."
+  },
+  "corridors": [
+    {
+      "corridor": "Jakarta - Cikampek (Japek)",
+      "region": "Trans Jawa",
+      "matchSegments": ["Jakarta - Cikampek"],
+      "spots": [
+        { "km": "KM 19A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Arah Cikampek, fasilitas lengkap & SPKLU" },
+        { "km": "KM 39A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Arah Cikampek, SPBU & SPKLU" },
+        { "km": "KM 57A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Rest area favorit sebelum pertemuan MBZ/Cipali, SPKLU ultra-fast" },
+        { "km": "KM 6B", "dir": "B", "type": "B", "spbu": false, "spklu": true, "note": "Arah Jakarta, akses cepat menuju Dalam Kota" },
+        { "km": "KM 42B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Arah Jakarta, SPBU & SPKLU" },
+        { "km": "KM 62B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Arah Jakarta setelah Cipali/Cipularang, SPBU & SPKLU" }
+      ]
+    },
+    {
+      "corridor": "Cipularang & Padaleunyi (Jakarta - Bandung)",
+      "region": "Jawa Barat",
+      "matchSegments": ["Cipularang", "Padaleunyi", "Cisumdawu"],
+      "spots": [
+        { "km": "KM 72A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Arah Bandung, SPBU & SPKLU" },
+        { "km": "KM 88A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Arah Bandung, Masjid Al-Safar, SPBU & SPKLU" },
+        { "km": "KM 147A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Padaleunyi arah Cileunyi, SPBU & SPKLU" },
+        { "km": "KM 72B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Arah Jakarta, SPBU & SPKLU" },
+        { "km": "KM 88B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Arah Jakarta, kuliner luas, SPBU & SPKLU" },
+        { "km": "KM 97B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Arah Jakarta, area istirahat luas, SPBU & SPKLU" },
+        { "km": "KM 125B", "dir": "B", "type": "A", "spbu": true, "spklu": false, "note": "Padaleunyi arah Jakarta, SPBU" },
+        { "km": "KM 149B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Padaleunyi arah Pasteur/Jakarta, SPKLU" }
+      ]
+    },
+    {
+      "corridor": "Cikampek - Palimanan (Cipali) & Palikanci",
+      "region": "Trans Jawa",
+      "matchSegments": ["Cipali", "Palikanci"],
+      "spots": [
+        { "km": "KM 86A", "dir": "A", "type": "B", "spbu": false, "spklu": true, "note": "Arah Cirebon, musala, kuliner & SPKLU" },
+        { "km": "KM 102A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Arah Cirebon, SPBU & SPKLU" },
+        { "km": "KM 166A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Arah Cirebon/Jateng, SPBU & SPKLU" },
+        { "km": "KM 207A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Palikanci arah Timur, SPBU & SPKLU" },
+        { "km": "KM 101B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Arah Jakarta, SPBU & SPKLU" },
+        { "km": "KM 164B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Arah Jakarta, SPBU & SPKLU" },
+        { "km": "KM 208B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Palikanci arah Jakarta, SPBU & SPKLU" }
+      ]
+    },
+    {
+      "corridor": "Pejagan - Pemalang - Batang - Semarang",
+      "region": "Trans Jawa",
+      "matchSegments": ["Pejagan", "Pemalang", "Batang", "Semarang"],
+      "spots": [
+        { "km": "KM 260B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Heritage Banjaratma (eks pabrik gula), arah Jakarta" },
+        { "km": "KM 275A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Pejagan-Pemalang arah Semarang, SPBU & SPKLU" },
+        { "km": "KM 319B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Pemalang-Batang arah Jakarta, SPBU & SPKLU" },
+        { "km": "KM 379A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Batang-Semarang arah Semarang, SPBU & SPKLU" },
+        { "km": "KM 389B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Batang-Semarang arah Jakarta, SPBU & SPKLU" }
+      ]
+    },
+    {
+      "corridor": "Semarang - Solo - Ngawi - Kertosono - Surabaya",
+      "region": "Trans Jawa",
+      "matchSegments": ["Semarang - Solo", "Solo - Ngawi", "Ngawi - Kertosono", "Kertosono - Mojokerto", "Surabaya - Mojokerto", "Solo - Yogyakarta"],
+      "spots": [
+        { "km": "KM 429A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Semarang-Solo arah Solo, pemandangan Gunung Ungaran & SPKLU" },
+        { "km": "KM 456A / 456B", "dir": "A/B", "type": "A", "spbu": false, "spklu": true, "note": "Resta Pendopo 456 (terhubung skybridge), arah Solo & Semarang" },
+        { "km": "KM 519A / 519B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Solo-Ngawi, SPBU & SPKLU di kedua jalur" },
+        { "km": "KM 575A / 575B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Solo-Ngawi, bangunan ikonik, SPBU & SPKLU" },
+        { "km": "KM 626A / 626B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Ngawi-Kertosono, SPBU & SPKLU" },
+        { "km": "KM 725A / 726B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Surabaya-Mojokerto, gerbang masuk/keluar Surabaya, SPKLU" }
+      ]
+    },
+    {
+      "corridor": "Surabaya - Gempol - Malang - Probolinggo",
+      "region": "Jawa Timur",
+      "matchSegments": ["Surabaya - Gempol", "Gempol - Pandaan", "Pandaan - Malang", "Gempol - Pasuruan", "Pasuruan - Probolinggo"],
+      "spots": [
+        { "km": "KM 754A / 753B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Surabaya-Gempol, SPBU & SPKLU" },
+        { "km": "KM 66A / 66B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Pandaan-Malang, pemandangan pegunungan & SPKLU" },
+        { "km": "KM 792A / 792B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Gempol-Pasuruan, SPBU & SPKLU" },
+        { "km": "KM 819A / 833B", "dir": "A/B", "type": "B", "spbu": false, "spklu": false, "note": "Pasuruan-Probolinggo, tempat istirahat & kuliner" }
+      ]
+    },
+    {
+      "corridor": "Jagorawi & Jakarta - Tangerang - Merak",
+      "region": "Jabodetabek",
+      "matchSegments": ["Jagorawi", "Jakarta - Tangerang", "Tangerang - Merak"],
+      "spots": [
+        { "km": "KM 10A / KM 35A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Jagorawi arah Bogor/Ciawi, SPBU & SPKLU" },
+        { "km": "KM 21B / KM 38B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Jagorawi arah Jakarta, SPBU & SPKLU" },
+        { "km": "KM 13.5A / KM 14B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Jakarta-Tangerang, SPBU & SPKLU" },
+        { "km": "KM 43A / KM 68A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Tangerang-Merak arah Pelabuhan Merak, SPBU & SPKLU" },
+        { "km": "KM 68B / KM 45B", "dir": "B", "type": "A", "spbu": true, "spklu": true, "note": "Tangerang-Merak arah Jakarta, SPBU & SPKLU" }
+      ]
+    },
+    {
+      "corridor": "Trans Sumatera (Bakauheni - Palembang, Pekanbaru - Dumai, Medan - Tebing Tinggi)",
+      "region": "Trans Sumatera",
+      "matchSegments": ["Bakauheni", "Terbanggi Besar", "Kayu Agung", "Palembang", "Pekanbaru", "Medan", "Belawan"],
+      "spots": [
+        { "km": "KM 20A / 20B & KM 87A / 87B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Bakauheni-Terbanggi Besar (Bakter), SPBU & SPKLU" },
+        { "km": "KM 163A / 172B & KM 215B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Terbanggi Besar-Pematang Panggang-Kayu Agung (Terpeka), SPBU & SPKLU" },
+        { "km": "KM 277A / 311A", "dir": "A", "type": "A", "spbu": true, "spklu": true, "note": "Terpeka arah Palembang, SPBU & SPKLU" },
+        { "km": "KM 45A / 65B & KM 82A / 82B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Pekanbaru-Dumai (Permai), SPBU & SPKLU" },
+        { "km": "KM 65A / 65B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Medan-Kualanamu-Tebing Tinggi (MKTT), SPBU & SPKLU" }
+      ]
+    },
+    {
+      "corridor": "Kalimantan (Balikpapan - Samarinda)",
+      "region": "Kalimantan",
+      "matchSegments": ["Balikpapan - Samarinda"],
+      "spots": [
+        { "km": "KM 36A / KM 36B", "dir": "A/B", "type": "A", "spbu": true, "spklu": true, "note": "Tol Balsam, SPBU, musala, pujasera & SPKLU" }
+      ]
+    }
+  ]
+}

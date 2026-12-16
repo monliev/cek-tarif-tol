@@ -3,13 +3,41 @@
 const fs = require('fs');
 const path = require('path');
 const { TollGraph } = require('../toll_graph.js');
+const {
+    extraWebSeoCss,
+    renderWebHeader,
+    renderWebFooter,
+    renderAffiliateBlock,
+    renderCorridorRestAreas,
+    renderPanduanIndex,
+    renderGuidePertamaKali,
+    renderGuideDaruratDerek,
+    renderGuideRestArea,
+    renderTentangPage,
+    renderKontakPage
+} = require('./seo-guides.js');
+const {
+    collectAllSegments,
+    buildSegmentConnections,
+    renderRuasDetailPage,
+    renderRuasDirectoryPage
+} = require('./seo-ruas.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const NETWORK_PATH = path.join(ROOT, 'data', 'toll_network.json');
+const SITE_CONFIG_PATH = path.join(ROOT, 'data', 'site_config.json');
+const REST_AREAS_PATH = path.join(ROOT, 'data', 'rest_areas.json');
+const AFFILIATES_PATH = path.join(ROOT, 'data', 'affiliates.json');
 const RUTE_DIR = path.join(ROOT, 'rute');
+const RUAS_DIR = path.join(ROOT, 'ruas');
+const PANDUAN_DIR = path.join(ROOT, 'panduan');
 const SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
 const ROBOTS_PATH = path.join(ROOT, 'robots.txt');
-const BASE_URL = 'https://monliev.github.io/cek-tarif-tol';
+
+const SITE_CONFIG = JSON.parse(fs.readFileSync(SITE_CONFIG_PATH, 'utf8'));
+const REST_AREAS = JSON.parse(fs.readFileSync(REST_AREAS_PATH, 'utf8'));
+const AFFILIATES = JSON.parse(fs.readFileSync(AFFILIATES_PATH, 'utf8'));
+const BASE_URL = (process.env.SITE_URL || SITE_CONFIG.siteUrl || 'https://monliev.github.io/cek-tarif-tol').replace(/\/+$/, '');
 
 const CURATED_ROUTES = [
     { slug: 'jakarta-bandung', title: 'Jakarta ke Bandung (Pasteur)', origin: 'Jakarta IC', destination: 'Pasteur', region: 'Jawa Barat' },
@@ -46,11 +74,38 @@ const CURATED_ROUTES = [
     { slug: 'surabaya-malang', title: 'Surabaya (Waru) ke Malang', origin: 'Waru', destination: 'Malang', region: 'Jawa Timur' },
     { slug: 'jakarta-bogor', title: 'Jakarta (Cawang) ke Bogor', origin: 'Cawang', destination: 'Bogor', region: 'Jabodetabek' },
     { slug: 'jakarta-bandara-soetta', title: 'Jakarta (Cawang) ke Bandara Soekarno-Hatta', origin: 'Cawang', destination: 'Bandara Soekarno-Hatta', region: 'Jabodetabek' },
+    { slug: 'jakarta-karawang', title: 'Jakarta ke Karawang Barat', origin: 'Jakarta IC', destination: 'Karawang Barat', region: 'Jabodetabek' },
+    { slug: 'jakarta-serang', title: 'Jakarta (Tomang) ke Serang Timur', origin: 'Tomang', destination: 'Serang Timur', region: 'Banten' },
+    { slug: 'jakarta-rangkasbitung', title: 'Jakarta (Tomang) ke Rangkasbitung', origin: 'Tomang', destination: 'SS Rangkasbitung', region: 'Banten' },
+    { slug: 'cibitung-cilincing', title: 'Cibitung ke Cilincing (Pelabuhan Priok)', origin: 'Cibitung', destination: 'Cilincing', region: 'Jabodetabek' },
+    { slug: 'depok-antasari', title: 'Antasari ke Sawangan (Tol Desari)', origin: 'Antasari', destination: 'Sawangan', region: 'Jabodetabek' },
+    { slug: 'pondok-aren-serpong', title: 'Pondok Aren ke Serpong (BSD)', origin: 'Pondok Aren', destination: 'Serpong', region: 'Jabodetabek' },
+    { slug: 'jakarta-purwakarta', title: 'Jakarta ke Purwakarta (Sadang)', origin: 'Jakarta IC', destination: 'Sadang', region: 'Jawa Barat' },
+    { slug: 'jakarta-kertajati', title: 'Jakarta ke Bandara Kertajati (Cipali)', origin: 'Jakarta IC', destination: 'Kertajati', region: 'Jawa Barat' },
+    { slug: 'bandung-cirebon', title: 'Bandung (Pasteur) ke Cirebon (Palimanan)', origin: 'Pasteur', destination: 'Palimanan', region: 'Jawa Barat' },
+    { slug: 'bandung-semarang', title: 'Bandung (Pasteur) ke Semarang', origin: 'Pasteur', destination: 'Semarang/Kalikangkung', region: 'Trans Jawa' },
+    { slug: 'jakarta-nganjuk', title: 'Jakarta ke Nganjuk', origin: 'Jakarta IC', destination: 'IC Nganjuk', region: 'Trans Jawa' },
+    { slug: 'jakarta-pasuruan', title: 'Jakarta ke Pasuruan', origin: 'Jakarta IC', destination: 'Pasuruan', region: 'Trans Jawa' },
+    { slug: 'semarang-demak', title: 'Semarang (Sayung) ke Demak', origin: 'Sayung', destination: 'Demak', region: 'Jawa Tengah / DIY' },
+    { slug: 'semarang-madiun', title: 'Semarang (Banyumanik) ke Madiun', origin: 'Banyumanik', destination: 'IC Madiun', region: 'Trans Jawa' },
+    { slug: 'solo-yogyakarta', title: 'Solo (Kartasura) ke Yogyakarta (Prambanan)', origin: 'Kartasura', destination: 'Prambanan', region: 'Jawa Tengah / DIY' },
+    { slug: 'surabaya-bandara-juanda', title: 'Surabaya (Waru) ke Bandara Juanda', origin: 'SS Waru', destination: 'Bandara Juanda', region: 'Jawa Timur' },
+    { slug: 'surabaya-pasuruan', title: 'Surabaya (Waru) ke Pasuruan', origin: 'Waru', destination: 'Pasuruan', region: 'Jawa Timur' },
     { slug: 'bakauheni-palembang', title: 'Bakauheni ke Palembang', origin: 'Bakauheni Selatan', destination: 'Palembang', region: 'Trans Sumatera' },
+    { slug: 'bakauheni-terbanggi-besar', title: 'Bakauheni ke Terbanggi Besar (Lampung)', origin: 'Bakauheni Selatan', destination: 'Terbanggi Besar', region: 'Trans Sumatera' },
+    { slug: 'bakauheni-kayu-agung', title: 'Bakauheni ke Kayu Agung (Sumsel)', origin: 'Bakauheni Selatan', destination: 'Kayu Agung', region: 'Trans Sumatera' },
+    { slug: 'palembang-indralaya', title: 'Palembang ke Indralaya (Palindra)', origin: 'Palembang', destination: 'Indralaya', region: 'Trans Sumatera' },
     { slug: 'medan-tebing-tinggi', title: 'Medan (Belawan) ke Tebing Tinggi', origin: 'Belawan', destination: 'Tebing Tinggi', region: 'Trans Sumatera' },
+    { slug: 'medan-binjai', title: 'Medan (Tanjung Mulia) ke Binjai', origin: 'Tanjung Mulia', destination: 'Binjai', region: 'Trans Sumatera' },
+    { slug: 'binjai-stabat', title: 'Binjai ke Stabat (Langsa Seksi 1)', origin: 'Binjai', destination: 'Stabat', region: 'Trans Sumatera' },
+    { slug: 'indrapura-kisaran', title: 'Indrapura ke Kisaran (Sumut)', origin: 'Indrapura', destination: 'Kisaran', region: 'Trans Sumatera' },
     { slug: 'pekanbaru-dumai', title: 'Pekanbaru ke Dumai', origin: 'Pekanbaru', destination: 'Dumai', region: 'Trans Sumatera' },
+    { slug: 'pekanbaru-bangkinang', title: 'Pekanbaru ke Bangkinang (Riau)', origin: 'Pekanbaru', destination: 'Bangkinang', region: 'Trans Sumatera' },
+    { slug: 'bengkulu-taba-penanjung', title: 'Bengkulu ke Taba Penanjung', origin: 'Bengkulu', destination: 'Taba Penanjung', region: 'Trans Sumatera' },
+    { slug: 'sigli-banda-aceh', title: 'Sigli (Seulimeum) ke Banda Aceh (Blang Bintang)', origin: 'Seulimeum', destination: 'Blang Bintang', region: 'Trans Sumatera' },
     { slug: 'bali-mandara', title: 'Tol Bali Mandara (Nusa Dua - Benoa)', origin: 'Nusa Dua', destination: 'Benoa', region: 'Bali' },
     { slug: 'makassar-bandara-hasanuddin', title: 'Makassar ke Bandara Sultan Hasanuddin (Mandai)', origin: 'Ujung Pandang (Makassar Kota)', destination: 'Mandai', region: 'Sulawesi' },
+    { slug: 'manado-bitung', title: 'Manado ke Bitung (Sulawesi Utara)', origin: 'Manado', destination: 'Bitung', region: 'Sulawesi' },
     { slug: 'balikpapan-samarinda', title: 'Balikpapan ke Samarinda', origin: 'Manggar', destination: 'Simpang Jembatan Mahkota 2', region: 'Kalimantan' }
 ];
 
@@ -311,6 +366,7 @@ function sharedSeoCss() {
         .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
         .seo-related span.price { color: #0842A0; font-weight: 800; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
         .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
+        ${extraWebSeoCss()}
     `;
 }
 
@@ -352,7 +408,7 @@ function buildFaqItems(route, result, metrics) {
     ];
 }
 
-function renderRoutePage(route, result, allComputed, network) {
+function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
     const metadata = network.metadata;
     const metrics = computeRouteMetrics(route, result, network);
     const r = result.totalRates;
@@ -405,10 +461,14 @@ function renderRoutePage(route, result, allComputed, network) {
             ? (item.from === item.to ? `${item.from} (Sistem Terbuka)` : `${item.from} -> ${item.to}`)
             : item.region;
         const kmText = segKm > 0 ? ` • ~${formatKm(segKm)} km` : '';
+        const ruasSlug = segmentSlugMap && segmentSlugMap.get(item.segment);
+        const segLabelHtml = ruasSlug
+            ? `<a href="../ruas/${escapeHtml(ruasSlug)}.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">${escapeHtml(item.segment)}</a>`
+            : escapeHtml(item.segment);
         return `
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">${escapeHtml(item.segment)}</div>
+                <div class="breakdown-segment">${segLabelHtml}</div>
                 <div class="breakdown-gates">${escapeHtml(gateText)}${escapeHtml(kmText)}</div>
             </div>
             <div class="breakdown-price">Rp ${formatIDR(item.rates['Gol I'])}</div>
@@ -429,6 +489,9 @@ function renderRoutePage(route, result, allComputed, network) {
 
     const svgSchematic = renderRouteSvg(route, result, network);
     const gateSequence = result.path.map(escapeHtml).join(' &rarr; ');
+    const segmentNames = result.breakdown.map((b) => b.segment);
+    const restAreasHtml = renderCorridorRestAreas(REST_AREAS, segmentNames, '../');
+    const affiliateHtml = renderAffiliateBlock(AFFILIATES, 'roadtrip', 'Perlengkapan Perjalanan Tol untuk Rute Ini', 4);
 
     return `<!DOCTYPE html>
 <html lang="id">
@@ -453,19 +516,7 @@ function renderRoutePage(route, result, allComputed, network) {
 </head>
 <body>
     <div class="app-container">
-        <header class="app-header">
-            <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
-                    </svg>
-                </span>
-                <span class="brand-text">
-                    <strong>TarifTol<span class="dot">.</span>id</strong>
-                </span>
-            </a>
-            <span class="subtitle">Panduan Rute &amp; Ongkos Jalan</span>
-        </header>
+        ${renderWebHeader('../', 'rute', AFFILIATES, SITE_CONFIG)}
 
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
@@ -476,6 +527,15 @@ function renderRoutePage(route, result, allComputed, network) {
             <p class="seo-lead">
                 Estimasi total tarif tol dari gerbang <strong>${escapeHtml(route.origin)}</strong> menuju <strong>${escapeHtml(route.destination)}</strong> untuk kendaraan pribadi Golongan I adalah <strong>Rp ${gol1}</strong> sekali jalan atau <strong>Rp ${gol1PP}</strong> pulang-pergi (PP). Perjalanan tol ini melewati <strong>${result.breakdown.length} ruas</strong> dengan estimasi jarak tempuh ${metrics.totalKm > 0 ? `sekitar <strong>${formatKm(metrics.totalKm)} km</strong>` : 'antar gerbang tol'} dan waktu tempuh normal <strong>${escapeHtml(metrics.durationText)}</strong>.
             </p>
+
+            <nav class="seo-jump-links" aria-label="Navigasi cepat halaman rute">
+                <a class="seo-jump-pill" href="#tarif-golongan">Tarif Gol I–V</a>
+                <a class="seo-jump-pill" href="#rincian-ruas">Rincian Ruas</a>
+                <a class="seo-jump-pill" href="#simulasi-bbm">Simulasi BBM</a>
+                ${restAreasHtml ? '<a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
+                <a class="seo-jump-pill" href="#perlengkapan">Perlengkapan</a>
+                <a class="seo-jump-pill" href="#faq">FAQ</a>
+            </nav>
 
             <section class="seo-facts" aria-label="Ringkasan perjalanan tol">
                 <div class="seo-fact">
@@ -505,7 +565,7 @@ function renderRoutePage(route, result, allComputed, network) {
                 </div>
             </section>` : ''}
 
-            <h2 class="seo-section-title">Daftar Tarif Resmi Golongan I sampai V</h2>
+            <h2 id="tarif-golongan" class="seo-section-title">Daftar Tarif Resmi Golongan I sampai V</h2>
             <div class="seo-table-wrap">
                 <table class="seo-table">
                     <thead>
@@ -520,12 +580,12 @@ function renderRoutePage(route, result, allComputed, network) {
                 </table>
             </div>
 
-            <div class="route-breakdown" style="background:#FFFFFF; margin-top: 0;">
+            <div id="rincian-ruas" class="route-breakdown" style="background:#FFFFFF; margin-top: 0;">
                 <div class="breakdown-title">Rincian Per Ruas (${result.breakdown.length} ruas • Gol I)</div>
                 ${breakdownHtml}
             </div>
 
-            <h2 class="seo-section-title">Simulasi Ongkos Jalan (Tol + Estimasi BBM)</h2>
+            <h2 id="simulasi-bbm" class="seo-section-title">Simulasi Ongkos Jalan (Tol + Estimasi BBM)</h2>
             <div class="seo-table-wrap">
                 <table class="seo-table">
                     <thead>
@@ -566,16 +626,20 @@ function renderRoutePage(route, result, allComputed, network) {
                     Sebelum masuk ke gerbang tol <strong>${escapeHtml(route.origin)}</strong>, pastikan saldo uang elektronik Anda mencukupi minimal <strong>Rp ${formatIDR(metrics.recommendedBalance)}</strong> untuk satu kali perjalanan. Kartu yang diterima di seluruh gerbang tol Indonesia meliputi Mandiri e-Money, BCA Flazz, BRI Brizzi, dan BNI TapCash.
                 </p>
                 <ul>
-                    <li><strong>Gunakan satu kartu yang sama:</strong> Pada ruas sistem transaksi tertutup atau terintegrasi antar-operator, jangan menukar kartu di tengah perjalanan karena gerbang keluar membaca rekaman gerbang masuk Anda.</li>
+                    <li><strong>Gunakan satu kartu yang sama:</strong> Pada ruas sistem transaksi tertutup atau terintegrasi antar-operator, jangan menukar kartu di tengah perjalanan karena gerbang keluar membaca rekaman gerbang masuk Anda (<a href="../panduan/pertama-kali-masuk-tol.html" style="color:#0B57D0;font-weight:700;">baca panduan pemula &amp; aturan denda 2x</a>).</li>
                     <li><strong>Hindari denda saldo kurang:</strong> Kehabisan saldo di gardu tol keluar dapat memperlambat antrean dan pada ruas tertutup berisiko dikenakan tarif terjauh sesuai ketentuan operator jalan tol.</li>
-                    <li><strong>Pantau diskon mudik atau libur nasional:</strong> Pada periode puncak arus mudik Lebaran maupun libur Natal dan Tahun Baru, operator jalan tol sering memberlakukan diskon tarif 10% hingga 20% pada tanggal tertentu sesuai ketetapan BPJT.</li>
+                    <li><strong>Simpan nomor darurat 14080:</strong> Jika mengalami mogok atau ban pecah di perjalanan, gunakan layanan <a href="../panduan/darurat-derek-tol.html" style="color:#0B57D0;font-weight:700;">derek gratis resmi operator tol</a> dan waspadai derek liar.</li>
                 </ul>
             </div>
+
+            ${restAreasHtml}
 
             <a class="seo-cta" href="${escapeHtml(calcLink)}">Buka Rute Ini di Kalkulator Interaktif</a>
             <a class="seo-cta-secondary" href="${escapeHtml(calcPPLink)}">Hitung Mode Pulang-Pergi (2x)</a>
 
-            <h2 class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
+            ${affiliateHtml}
+
+            <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
             <section class="seo-faq-list" aria-label="Pertanyaan yang sering diajukan">
                 ${faqHtml}
             </section>
@@ -590,19 +654,7 @@ function renderRoutePage(route, result, allComputed, network) {
             </div>
         </main>
 
-        <footer class="app-footer">
-            <div class="footer-content">
-                <p class="disclaimer">
-                    Data dari <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank">bpjt.pu.go.id</a>.<br>
-                    Aplikasi independen, bukan resmi BPJT/Operator.
-                </p>
-                <div class="legal-links">
-                    <a href="../index.html">Beranda</a> &bull;
-                    <a href="index.html">Semua Rute</a> &bull;
-                    <a href="../privacy.html">Kebijakan Privasi</a>
-                </div>
-            </div>
-        </footer>
+        ${renderWebFooter('../', SITE_CONFIG)}
     </div>
 </body>
 </html>
@@ -650,27 +702,29 @@ function renderDirectoryPage(allComputed, network) {
 </head>
 <body>
     <div class="app-container">
-        <header class="app-header">
-            <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
-                    </svg>
-                </span>
-                <span class="brand-text">
-                    <strong>TarifTol<span class="dot">.</span>id</strong>
-                </span>
-            </a>
-            <span class="subtitle">Direktori Rute</span>
-        </header>
+        ${renderWebHeader('../', 'rute', AFFILIATES, SITE_CONFIG)}
 
         <main class="seo-card">
             <nav class="seo-breadcrumb" aria-label="Breadcrumb">
                 <a href="../index.html">Kalkulator</a> &rsaquo; Rute Populer
             </nav>
             <h1 class="seo-title">Daftar Tarif Tol Rute Populer (${allComputed.length} Rute)</h1>
-            <p class="seo-lead">Pilih rute perjalanan di bawah untuk membuka tabel lengkap Golongan I sampai V, skema jalur tol, rincian biaya per ruas, estimasi jarak tempuh kilometer, serta simulasi biaya BBM perjalanan Anda.</p>
+            <p class="seo-lead">Pilih rute perjalanan di bawah untuk membuka tabel lengkap Golongan I sampai V, skema jalur tol, rincian biaya per ruas, estimasi jarak tempuh kilometer, titik Rest Area &amp; SPKLU EV, serta simulasi biaya BBM perjalanan Anda.</p>
             <a class="seo-cta" href="../index.html">Buka Kalkulator Semua Gerbang</a>
+            <div class="seo-guide-grid">
+                <a href="../panduan/pertama-kali-masuk-tol.html" class="seo-guide-card">
+                    <strong>Panduan Pertama Kali Masuk Tol</strong>
+                    <span>Cara tap e-Toll, rambu lajur, batas kecepatan ETLE 80/100 km/jam &amp; hindari denda 2x.</span>
+                </a>
+                <a href="../panduan/darurat-derek-tol.html" class="seo-guide-card">
+                    <strong>Info Darurat &amp; Derek Gratis Resmi (14080)</strong>
+                    <span>Kontak Call Center operator tol &amp; cara membedakan derek resmi vs derek liar.</span>
+                </a>
+                <a href="../panduan/rest-area-spklu.html" class="seo-guide-card">
+                    <strong>Panduan Tipe Rest Area (A, B, C) &amp; SPKLU EV</strong>
+                    <span>Fasilitas tiap tipe TIP, arah Jalur A/B, dan daftar titik pengisian mobil listrik.</span>
+                </a>
+            </div>
             <div class="seo-prose-box">
                 <p><strong>Panduan cepat golongan BPJT:</strong> Golongan I mencakup mobil sedan, jip, pikap, minibus pribadi, dan bus. Golongan II dan III untuk truk angkutan 2 hingga 3 gandar, sedangkan Golongan IV dan V diperuntukkan bagi truk berat 4 dan 5 gandar atau lebih.</p>
             </div>
@@ -680,29 +734,33 @@ function renderDirectoryPage(allComputed, network) {
             </p>
         </main>
 
-        <footer class="app-footer">
-            <div class="footer-content">
-                <div class="legal-links">
-                    <a href="../index.html">Beranda</a> &bull;
-                    <a href="../privacy.html">Kebijakan Privasi</a>
-                </div>
-            </div>
-        </footer>
+        ${renderWebFooter('../', SITE_CONFIG)}
     </div>
 </body>
 </html>
 `;
 }
 
-function renderSitemap(allComputed, metadata) {
+function renderSitemap(allComputed, allSegments, metadata) {
     const lastmod = metadata.lastUpdated || '2026-03-01';
     const urls = [
         { loc: `${BASE_URL}/`, priority: '1.0' },
         { loc: `${BASE_URL}/rute/`, priority: '0.9' },
+        { loc: `${BASE_URL}/ruas/`, priority: '0.9' },
+        { loc: `${BASE_URL}/panduan/`, priority: '0.9' },
+        { loc: `${BASE_URL}/panduan/pertama-kali-masuk-tol.html`, priority: '0.9' },
+        { loc: `${BASE_URL}/panduan/darurat-derek-tol.html`, priority: '0.9' },
+        { loc: `${BASE_URL}/panduan/rest-area-spklu.html`, priority: '0.9' },
+        { loc: `${BASE_URL}/tentang.html`, priority: '0.5' },
+        { loc: `${BASE_URL}/kontak.html`, priority: '0.5' },
         { loc: `${BASE_URL}/privacy.html`, priority: '0.3' },
         ...allComputed.map((item) => ({
             loc: `${BASE_URL}/rute/${item.route.slug}.html`,
             priority: '0.8'
+        })),
+        ...allSegments.map((seg) => ({
+            loc: `${BASE_URL}/ruas/${seg.slug}.html`,
+            priority: '0.7'
         }))
     ];
 
@@ -723,6 +781,10 @@ function main() {
         return { route, result };
     });
 
+    const allSegments = collectAllSegments(network);
+    const segmentSlugMap = new Map(allSegments.map((s) => [s.name, s.slug]));
+    const segmentConnections = buildSegmentConnections(allSegments, network);
+
     fs.mkdirSync(RUTE_DIR, { recursive: true });
     for (const entry of fs.readdirSync(RUTE_DIR)) {
         if (entry.endsWith('.html')) {
@@ -731,15 +793,52 @@ function main() {
     }
 
     for (const item of allComputed) {
-        const html = renderRoutePage(item.route, item.result, allComputed, network);
+        const html = renderRoutePage(item.route, item.result, allComputed, network, segmentSlugMap);
         fs.writeFileSync(path.join(RUTE_DIR, `${item.route.slug}.html`), html, 'utf8');
     }
 
     fs.writeFileSync(path.join(RUTE_DIR, 'index.html'), renderDirectoryPage(allComputed, network), 'utf8');
-    fs.writeFileSync(SITEMAP_PATH, renderSitemap(allComputed, network.metadata), 'utf8');
+
+    // Generate static guide pages (panduan/), ruas directory (ruas/), and trust pages (tentang.html, kontak.html)
+    const sharedCss = sharedSeoCss();
+    const commonCtx = {
+        baseUrl: BASE_URL,
+        sharedCss,
+        siteConfig: SITE_CONFIG,
+        affiliates: AFFILIATES,
+        restAreasData: REST_AREAS,
+        metadata: network.metadata,
+        routeCount: allComputed.length
+    };
+
+    fs.mkdirSync(RUAS_DIR, { recursive: true });
+    for (const entry of fs.readdirSync(RUAS_DIR)) {
+        if (entry.endsWith('.html')) {
+            fs.unlinkSync(path.join(RUAS_DIR, entry));
+        }
+    }
+    for (const seg of allSegments) {
+        const connected = segmentConnections.get(seg.slug) || [];
+        const matchingRoutes = allComputed.filter((item) =>
+            item.result.breakdown.some((b) => b.segment === seg.name)
+        );
+        const ruasHtml = renderRuasDetailPage(seg, connected, matchingRoutes, commonCtx);
+        fs.writeFileSync(path.join(RUAS_DIR, `${seg.slug}.html`), ruasHtml, 'utf8');
+    }
+    fs.writeFileSync(path.join(RUAS_DIR, 'index.html'), renderRuasDirectoryPage(allSegments, commonCtx), 'utf8');
+
+    fs.mkdirSync(PANDUAN_DIR, { recursive: true });
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'index.html'), renderPanduanIndex(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'pertama-kali-masuk-tol.html'), renderGuidePertamaKali(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'darurat-derek-tol.html'), renderGuideDaruratDerek(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'rest-area-spklu.html'), renderGuideRestArea(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(ROOT, 'tentang.html'), renderTentangPage(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(ROOT, 'kontak.html'), renderKontakPage(commonCtx), 'utf8');
+
+    fs.writeFileSync(SITEMAP_PATH, renderSitemap(allComputed, allSegments, network.metadata), 'utf8');
     fs.writeFileSync(ROBOTS_PATH, `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\n`, 'utf8');
 
-    console.log(`SEO generation complete: ${allComputed.length} route pages + rute/index.html + sitemap.xml + robots.txt`);
+    console.log(`SEO generation complete: ${allComputed.length} route pages + ${allSegments.length} ruas pages + 4 panduan pages + tentang/kontak + sitemap.xml + robots.txt`);
 }
 
 main();

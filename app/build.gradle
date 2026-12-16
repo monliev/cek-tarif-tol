@@ -43,12 +43,18 @@ def hasProdAdmob = Boolean.valueOf(
     !prodAdmobAppId.isEmpty() &&
     !prodAdmobBannerId.isEmpty() &&
     !prodAdmobInterstitialId.isEmpty() &&
+    !prodAdmobAppOpenId.isEmpty() &&
+    !prodAdmobRewardedId.isEmpty() &&
     prodAdmobAppId != testAdmobAppId &&
     prodAdmobBannerId != testAdmobBannerId &&
     prodAdmobInterstitialId != testAdmobInterstitialId &&
+    prodAdmobAppOpenId != testAdmobAppOpenId &&
+    prodAdmobRewardedId != testAdmobRewardedId &&
     !prodAdmobAppId.contains("XXXX") &&
     !prodAdmobBannerId.contains("XXXX") &&
-    !prodAdmobInterstitialId.contains("XXXX")
+    !prodAdmobInterstitialId.contains("XXXX") &&
+    !prodAdmobAppOpenId.contains("XXXX") &&
+    !prodAdmobRewardedId.contains("XXXX")
 )
 
 android {
@@ -121,7 +127,7 @@ gradle.taskGraph.whenReady { taskGraph ->
     if (buildingRelease && !hasProdAdmob) {
         throw new GradleException(
             "Release build blocked: production AdMob IDs are not configured. " +
-            "Set admob.properties (see admob.properties.example) or ADMOB_APP_ID / ADMOB_BANNER_ID / ADMOB_INTERSTITIAL_ID env vars."
+            "Set admob.properties (see admob.properties.example) or all 5 env vars: ADMOB_APP_ID, ADMOB_BANNER_ID, ADMOB_INTERSTITIAL_ID, ADMOB_APP_OPEN_ID, ADMOB_REWARDED_ID."
         )
     }
 }

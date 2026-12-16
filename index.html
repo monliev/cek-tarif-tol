@@ -232,6 +232,7 @@
                             </div>
 
                             <div id="hero-vehicle-desc" class="desc">Sedan, Jip, Pick Up, Minibus, Bus</div>
+                            <div id="hero-trip-metrics" class="hero-trip-metrics hidden"></div>
                         </div>
 
                         <div class="other-classes-grid" aria-label="Tarif golongan kendaraan lainnya">
@@ -259,6 +260,21 @@
                     </div>
 
                     <div id="route-breakdown" class="route-breakdown hidden"></div>
+
+                    <details id="trip-tools-box" class="trip-tools-box hidden">
+                        <summary class="trip-tools-summary">
+                            <span>Cek Saldo e-Toll &amp; Estimasi BBM</span>
+                            <span class="trip-tools-chevron" aria-hidden="true">&#9662;</span>
+                        </summary>
+                        <div class="trip-tools-body">
+                            <div class="etoll-check-block">
+                                <label for="etoll-balance-input" class="etoll-label">Saldo e-Toll Anda saat ini (Rp)</label>
+                                <input type="number" id="etoll-balance-input" class="etoll-input" inputmode="numeric" min="0" step="1000" placeholder="Contoh: 150000" oninput="evaluateEtollBalance()">
+                                <div id="etoll-balance-status" class="etoll-status">Masukkan saldo untuk cek kecukupan kartu e-Toll.</div>
+                            </div>
+                            <div id="bbm-estimate-box" class="bbm-estimate-box"></div>
+                        </div>
+                    </details>
 
                     <button type="button" onclick="triggerShare()" class="share-btn">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -333,6 +349,34 @@
                     </div>
                 </div>
 
+                <div id="emergency-info-card" class="info-card emergency-card">
+                    <div class="emergency-card-head">
+                        <span class="emergency-badge">Darurat Tol Offline</span>
+                        <span class="emergency-free-note">Derek resmi GRATIS ke exit terdekat</span>
+                    </div>
+                    <div class="info-card-title">Bantuan &amp; Derek Resmi Jalan Tol</div>
+                    <p class="emergency-desc">Mogok, ban pecah, atau darurat di jalan tol? Hubungi Call Center resmi dan sebutkan nama ruas serta patok KM.</p>
+                    <a href="tel:14080" id="emergency-call-14080" class="emergency-call-btn">Hubungi Jasa Marga 14080</a>
+                    <div class="emergency-list">
+                        <div class="emergency-row">
+                            <span>Hutama Karya (Trans Sumatera)</span>
+                            <a href="tel:02129200073">021-2920-0073</a>
+                        </div>
+                        <div class="emergency-row">
+                            <span>Astra Tol Cipali</span>
+                            <a href="tel:02607600600">0260-7600-600</a>
+                        </div>
+                        <div class="emergency-row">
+                            <span>Polisi / Kecelakaan</span>
+                            <a href="tel:110">110</a>
+                        </div>
+                        <div class="emergency-row">
+                            <span>Ambulans / Medis</span>
+                            <a href="tel:119">119</a>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="info-card">
                     <div class="info-card-title">Panduan Golongan Kendaraan BPJT</div>
                     <div class="gol-guide-list">
@@ -373,6 +417,7 @@
                     <div class="legal-links">
                         <a href="mailto:monliev@icloud.com">Kontak</a> &bull;
                         <a href="privacy.html">Kebijakan Privasi</a> &bull;
+                        <a href="https://monliev.github.io/cek-tarif-tol/panduan/" target="_blank" rel="noopener noreferrer">Panduan Tol</a> &bull;
                         <a href="https://monliev.github.io/cek-tarif-tol/rute/" target="_blank" rel="noopener noreferrer">Direktori Web</a> &bull;
                         <a href="https://github.com/monliev/cek-tarif-tol" target="_blank" rel="noopener noreferrer">Source Code</a>
                     </div>

@@ -1,0 +1,30 @@
+name: BPJT Tariff Watch
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  watch-bpjt:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run BPJT update check
+        run: |
+          node scripts/check-bpjt-updates.js | tee bpjt-report.txt
+          {
+            echo "### BPJT Weekly Tariff Watch"
+            echo '```'
+            cat bpjt-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

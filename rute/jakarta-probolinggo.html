@@ -54,24 +54,80 @@
         .seo-related a:hover { background: #E8F0FE; border-color: #0B57D0; }
         .seo-related span.price { color: #0842A0; font-weight: 800; white-space: nowrap; margin-left: 8px; font-variant-numeric: tabular-nums; }
         .seo-region-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; background: #E8F0FE; color: #0842A0; padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px; }
+        
+        .seo-top-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .seo-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .seo-top-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .seo-btn-affiliate { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
+        .seo-btn-affiliate:hover { background: #9A3412; }
+        .seo-btn-emergency { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; }
+        .seo-btn-emergency:hover { background: #991B1B; }
+        .seo-nav-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+        .seo-nav-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 9999px; background: #F4F6F8; border: 1px solid #E2E8F0; color: #0F172A; text-decoration: none; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+        .seo-nav-link:hover { background: #E8F0FE; border-color: #0B57D0; color: #0842A0; }
+        .seo-nav-link.active { background: #0B57D0; border-color: #0B57D0; color: #FFFFFF; }
+        .seo-jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+        .seo-jump-pill { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 11px; border-radius: 9999px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0842A0; text-decoration: none; font-size: 12px; font-weight: 700; }
+        .seo-jump-pill:hover { background: #E8F0FE; border-color: #0B57D0; }
+        .seo-callout { border-radius: 16px; padding: 14px 15px; margin: 14px 0 18px; font-size: 13.5px; line-height: 1.6; }
+        .seo-callout.warn { background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; }
+        .seo-callout.tip { background: #ECFDF5; border: 1px solid #A7F3D0; color: #14532D; }
+        .seo-callout.info { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; }
+        .seo-callout strong.callout-title { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+        .seo-emergency-hero { display: flex; flex-direction: column; gap: 10px; background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: 18px; padding: 16px; margin: 12px 0 18px; }
+        .seo-emergency-num { font-size: 28px; font-weight: 800; color: #991B1B; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .seo-call-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border-radius: 9999px; background: #B91C1C; color: #FFFFFF !important; text-decoration: none; font-size: 14px; font-weight: 800; }
+        .seo-call-btn:hover { background: #991B1B; }
+        .seo-aff-box { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 15px; margin: 18px 0; }
+        .seo-aff-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .seo-aff-title { font-size: 15px; font-weight: 800; color: #0F172A; margin: 0; }
+        .seo-aff-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; padding: 3px 8px; border-radius: 9999px; }
+        .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 520px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
+        .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px; }
+        .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 10px; font-weight: 800; color: #0842A0; background: #E8F0FE; padding: 2px 8px; border-radius: 9999px; }
+        .seo-aff-name { font-size: 13.5px; font-weight: 800; color: #0F172A; line-height: 1.35; }
+        .seo-aff-desc { font-size: 12px; color: #475569; line-height: 1.5; margin: 0; }
+        .seo-aff-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 12px; border-radius: 9999px; background: #C2410C; color: #FFFFFF !important; text-decoration: none; font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+        .seo-aff-link:hover { background: #9A3412; }
+        .seo-aff-disclosure { margin: 10px 0 0; font-size: 11px; color: #475569; line-height: 1.5; }
+        .seo-guide-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 18px; }
+        .seo-guide-card { display: block; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 15px; text-decoration: none; color: #0F172A; }
+        .seo-guide-card:hover { background: #E8F0FE; border-color: #0B57D0; }
+        .seo-guide-card strong { display: block; font-size: 15px; font-weight: 800; color: #0842A0; margin-bottom: 4px; }
+        .seo-guide-card span { display: block; font-size: 13px; color: #475569; line-height: 1.5; }
+        .seo-badge-row { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+        .seo-mini-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #E8F0FE; color: #0842A0; }
+        .seo-mini-badge.ev { background: #ECFDF5; color: #065F46; }
+        .seo-mini-badge.warn { background: #FEF3C7; color: #92400E; }
+    
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Berapa tarif tol Jakarta IC ke Probolinggo Timur untuk Golongan I?","acceptedAnswer":{"@type":"Answer","text":"Total tarif tol dari gerbang Jakarta IC menuju Probolinggo Timur untuk kendaraan Golongan I (sedan, jip, pikap, minibus, dan bus) adalah Rp 1.037.500 sekali jalan, atau Rp 2.075.000 untuk perjalanan pulang-pergi (PP)."}},{"@type":"Question","name":"Berapa jarak tempuh dan estimasi waktu perjalanan tol Jakarta IC ke Probolinggo Timur?","acceptedAnswer":{"@type":"Answer","text":"Sekitar 1.297,3 km melalui jalur tol dengan estimasi waktu tempuh normal 15 jam 15 menit s.d. 20 jam pada kecepatan rata-rata 65 hingga 85 km/jam."}},{"@type":"Question","name":"Berapa ruas tol yang dilewati dari Jakarta IC ke Probolinggo Timur?","acceptedAnswer":{"@type":"Answer","text":"Perjalanan ini melintasi 16 ruas tol yang terakumulasi otomatis: Jakarta - Cikampek (Terintegrasi MBZ) (~84,1 km): Rp 27.000, Cikampek - Palimanan (Cipali) (~190,1 km): Rp 132.000, Palimanan - Kanci (Palikanci) (~26 km): Rp 13.500, Kanci - Pejagan (~65,7 km): Rp 31.500, Pejagan - Pemalang (~123,5 km): Rp 66.000, Pemalang - Batang (~61,2 km): Rp 53.000, Batang - Semarang (~105,6 km): Rp 144.500, Semarang Seksi A, B, C (~15,7 km): Rp 6.000, Semarang - Solo (~155,4 km): Rp 92.000, Solo - Ngawi (~109,2 km): Rp 163.500, Ngawi - Kertosono (~106,6 km): Rp 102.000, Kertosono - Mojokerto (~59,4 km): Rp 55.000, Surabaya - Mojokerto (~49 km): Rp 43.500, Surabaya - Gempol (~45,4 km): Rp 19.500, Gempol - Pasuruan (~68,6 km): Rp 48.500, Pasuruan - Probolinggo (~31,8 km): Rp 40.000."}},{"@type":"Question","name":"Berapa tarif tol Jakarta IC ke Probolinggo Timur untuk kendaraan niaga dan truk (Golongan II sampai V)?","acceptedAnswer":{"@type":"Answer","text":"Untuk kendaraan angkutan barang dan truk 2 sampai 3 gandar (Golongan II dan III), tarif sekali jalan adalah Rp 1.595.500. Sedangkan truk besar 4 dan 5 gandar (Golongan IV dan V) dikenakan tarif Rp 2.111.000."}},{"@type":"Question","name":"Berapa saldo e-Toll yang disarankan sebelum masuk gerbang Jakarta IC?","acceptedAnswer":{"@type":"Answer","text":"Disarankan menyiapkan saldo minimal Rp 1.250.000 pada kartu Mandiri e-Money, BCA Flazz, BRI Brizzi, atau BNI TapCash agar transaksi di gerbang keluar berjalan lancar dan tidak terkena denda saldo kurang."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://monliev.github.io/cek-tarif-tol/"},{"@type":"ListItem","position":2,"name":"Rute Populer","item":"https://monliev.github.io/cek-tarif-tol/rute/"},{"@type":"ListItem","position":3,"name":"Jakarta ke Probolinggo","item":"https://monliev.github.io/cek-tarif-tol/rute/jakarta-probolinggo.html"}]}</script>
 </head>
 <body>
     <div class="app-container">
-        <header class="app-header">
-            <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
-                    </svg>
-                </span>
-                <span class="brand-text">
-                    <strong>TarifTol<span class="dot">.</span>id</strong>
-                </span>
-            </a>
-            <span class="subtitle">Panduan Rute &amp; Ongkos Jalan</span>
+        
+        <header class="seo-top-header">
+            <div class="seo-top-row">
+                <a href="../index.html" class="seo-brand-link" aria-label="Buka kalkulator TarifTol.id">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 20L9 4M18 20L15 4M12 6V9M12 12V15M12 18V20" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <strong>TarifTol<span class="dot">.</span>id</strong>
+                    </span>
+                </a>
+                <div class="seo-top-actions">
+                    <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" class="seo-btn-affiliate" target="_blank" rel="sponsored noopener noreferrer" aria-label="Beli kartu e-Money / e-Toll di Shopee">Beli e-Money</a>
+                    <a href="../panduan/darurat-derek-tol.html" class="seo-btn-emergency">Darurat 14080</a>
+                </div>
+            </div>
+            <nav class="seo-nav-bar" aria-label="Navigasi situs TarifTol.id">
+                <a href="../index.html" class="seo-nav-link">Kalkulator</a><a href="../rute/index.html" class="seo-nav-link active" aria-current="page">Rute Populer</a><a href="../ruas/index.html" class="seo-nav-link">Ruas Tol</a><a href="../panduan/index.html" class="seo-nav-link">Panduan Tol</a><a href="../panduan/rest-area-spklu.html" class="seo-nav-link">Rest Area &amp; SPKLU</a><a href="../tentang.html" class="seo-nav-link">Tentang</a>
+            </nav>
         </header>
 
         <main class="seo-card">
@@ -83,6 +139,15 @@
             <p class="seo-lead">
                 Estimasi total tarif tol dari gerbang <strong>Jakarta IC</strong> menuju <strong>Probolinggo Timur</strong> untuk kendaraan pribadi Golongan I adalah <strong>Rp 1.037.500</strong> sekali jalan atau <strong>Rp 2.075.000</strong> pulang-pergi (PP). Perjalanan tol ini melewati <strong>16 ruas</strong> dengan estimasi jarak tempuh sekitar <strong>1.297,3 km</strong> dan waktu tempuh normal <strong>15 jam 15 menit s.d. 20 jam</strong>.
             </p>
+
+            <nav class="seo-jump-links" aria-label="Navigasi cepat halaman rute">
+                <a class="seo-jump-pill" href="#tarif-golongan">Tarif Gol I–V</a>
+                <a class="seo-jump-pill" href="#rincian-ruas">Rincian Ruas</a>
+                <a class="seo-jump-pill" href="#simulasi-bbm">Simulasi BBM</a>
+                <a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>
+                <a class="seo-jump-pill" href="#perlengkapan">Perlengkapan</a>
+                <a class="seo-jump-pill" href="#faq">FAQ</a>
+            </nav>
 
             <section class="seo-facts" aria-label="Ringkasan perjalanan tol">
                 <div class="seo-fact">
@@ -128,7 +193,7 @@
                 </div>
             </section>
 
-            <h2 class="seo-section-title">Daftar Tarif Resmi Golongan I sampai V</h2>
+            <h2 id="tarif-golongan" class="seo-section-title">Daftar Tarif Resmi Golongan I sampai V</h2>
             <div class="seo-table-wrap">
                 <table class="seo-table">
                     <thead>
@@ -168,124 +233,124 @@
                 </table>
             </div>
 
-            <div class="route-breakdown" style="background:#FFFFFF; margin-top: 0;">
+            <div id="rincian-ruas" class="route-breakdown" style="background:#FFFFFF; margin-top: 0;">
                 <div class="breakdown-title">Rincian Per Ruas (16 ruas • Gol I)</div>
                 
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Jakarta - Cikampek (Terintegrasi MBZ)</div>
+                <div class="breakdown-segment"><a href="../ruas/jakarta-cikampek-terintegrasi-mbz.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Jakarta - Cikampek (Terintegrasi MBZ)</a></div>
                 <div class="breakdown-gates">Jakarta IC -&gt; Cikampek • ~84,1 km</div>
             </div>
             <div class="breakdown-price">Rp 27.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Cikampek - Palimanan (Cipali)</div>
+                <div class="breakdown-segment"><a href="../ruas/cikampek-palimanan-cipali.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Cikampek - Palimanan (Cipali)</a></div>
                 <div class="breakdown-gates">Cikampek Utama -&gt; Palimanan • ~190,1 km</div>
             </div>
             <div class="breakdown-price">Rp 132.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Palimanan - Kanci (Palikanci)</div>
+                <div class="breakdown-segment"><a href="../ruas/palimanan-kanci-palikanci.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Palimanan - Kanci (Palikanci)</a></div>
                 <div class="breakdown-gates">Palimanan -&gt; Kanci • ~26 km</div>
             </div>
             <div class="breakdown-price">Rp 13.500</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Kanci - Pejagan</div>
+                <div class="breakdown-segment"><a href="../ruas/kanci-pejagan.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Kanci - Pejagan</a></div>
                 <div class="breakdown-gates">Kanci -&gt; Pejagan • ~65,7 km</div>
             </div>
             <div class="breakdown-price">Rp 31.500</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Pejagan - Pemalang</div>
+                <div class="breakdown-segment"><a href="../ruas/pejagan-pemalang.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Pejagan - Pemalang</a></div>
                 <div class="breakdown-gates">Pejagan -&gt; Pemalang • ~123,5 km</div>
             </div>
             <div class="breakdown-price">Rp 66.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Pemalang - Batang</div>
+                <div class="breakdown-segment"><a href="../ruas/pemalang-batang.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Pemalang - Batang</a></div>
                 <div class="breakdown-gates">Pemalang -&gt; Batang/Pasekaran • ~61,2 km</div>
             </div>
             <div class="breakdown-price">Rp 53.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Batang - Semarang</div>
+                <div class="breakdown-segment"><a href="../ruas/batang-semarang.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Batang - Semarang</a></div>
                 <div class="breakdown-gates">Batang/Pasekaran -&gt; Semarang/Kalikangkung • ~105,6 km</div>
             </div>
             <div class="breakdown-price">Rp 144.500</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Semarang Seksi A, B, C</div>
+                <div class="breakdown-segment"><a href="../ruas/semarang-seksi-a-b-c.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Semarang Seksi A, B, C</a></div>
                 <div class="breakdown-gates">Kalikangkung -&gt; Banyumanik • ~15,7 km</div>
             </div>
             <div class="breakdown-price">Rp 6.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Semarang - Solo</div>
+                <div class="breakdown-segment"><a href="../ruas/semarang-solo.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Semarang - Solo</a></div>
                 <div class="breakdown-gates">Banyumanik -&gt; Kartasura • ~155,4 km</div>
             </div>
             <div class="breakdown-price">Rp 92.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Solo - Ngawi</div>
+                <div class="breakdown-segment"><a href="../ruas/solo-ngawi.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Solo - Ngawi</a></div>
                 <div class="breakdown-gates">Kartasura -&gt; Ngawi (Klitik) • ~109,2 km</div>
             </div>
             <div class="breakdown-price">Rp 163.500</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Ngawi - Kertosono</div>
+                <div class="breakdown-segment"><a href="../ruas/ngawi-kertosono.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Ngawi - Kertosono</a></div>
                 <div class="breakdown-gates">Ngawi -&gt; Kertosono • ~106,6 km</div>
             </div>
             <div class="breakdown-price">Rp 102.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Kertosono - Mojokerto</div>
+                <div class="breakdown-segment"><a href="../ruas/kertosono-mojokerto.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Kertosono - Mojokerto</a></div>
                 <div class="breakdown-gates">Bandar -&gt; Mojokerto • ~59,4 km</div>
             </div>
             <div class="breakdown-price">Rp 55.000</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Surabaya - Mojokerto</div>
+                <div class="breakdown-segment"><a href="../ruas/surabaya-mojokerto.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Surabaya - Mojokerto</a></div>
                 <div class="breakdown-gates">Mojokerto -&gt; Warugunung • ~49 km</div>
             </div>
             <div class="breakdown-price">Rp 43.500</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Surabaya - Gempol</div>
+                <div class="breakdown-segment"><a href="../ruas/surabaya-gempol.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Surabaya - Gempol</a></div>
                 <div class="breakdown-gates">Waru -&gt; Gempol • ~45,4 km</div>
             </div>
             <div class="breakdown-price">Rp 19.500</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Gempol - Pasuruan</div>
+                <div class="breakdown-segment"><a href="../ruas/gempol-pasuruan.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Gempol - Pasuruan</a></div>
                 <div class="breakdown-gates">Gempol -&gt; Grati • ~68,6 km</div>
             </div>
             <div class="breakdown-price">Rp 48.500</div>
         </div>
         <div class="breakdown-row">
             <div>
-                <div class="breakdown-segment">Pasuruan - Probolinggo</div>
+                <div class="breakdown-segment"><a href="../ruas/pasuruan-probolinggo.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Pasuruan - Probolinggo</a></div>
                 <div class="breakdown-gates">Grati -&gt; Probolinggo Timur • ~31,8 km</div>
             </div>
             <div class="breakdown-price">Rp 40.000</div>
         </div>
             </div>
 
-            <h2 class="seo-section-title">Simulasi Ongkos Jalan (Tol + Estimasi BBM)</h2>
+            <h2 id="simulasi-bbm" class="seo-section-title">Simulasi Ongkos Jalan (Tol + Estimasi BBM)</h2>
             <div class="seo-table-wrap">
                 <table class="seo-table">
                     <thead>
@@ -326,16 +391,123 @@
                     Sebelum masuk ke gerbang tol <strong>Jakarta IC</strong>, pastikan saldo uang elektronik Anda mencukupi minimal <strong>Rp 1.250.000</strong> untuk satu kali perjalanan. Kartu yang diterima di seluruh gerbang tol Indonesia meliputi Mandiri e-Money, BCA Flazz, BRI Brizzi, dan BNI TapCash.
                 </p>
                 <ul>
-                    <li><strong>Gunakan satu kartu yang sama:</strong> Pada ruas sistem transaksi tertutup atau terintegrasi antar-operator, jangan menukar kartu di tengah perjalanan karena gerbang keluar membaca rekaman gerbang masuk Anda.</li>
+                    <li><strong>Gunakan satu kartu yang sama:</strong> Pada ruas sistem transaksi tertutup atau terintegrasi antar-operator, jangan menukar kartu di tengah perjalanan karena gerbang keluar membaca rekaman gerbang masuk Anda (<a href="../panduan/pertama-kali-masuk-tol.html" style="color:#0B57D0;font-weight:700;">baca panduan pemula &amp; aturan denda 2x</a>).</li>
                     <li><strong>Hindari denda saldo kurang:</strong> Kehabisan saldo di gardu tol keluar dapat memperlambat antrean dan pada ruas tertutup berisiko dikenakan tarif terjauh sesuai ketentuan operator jalan tol.</li>
-                    <li><strong>Pantau diskon mudik atau libur nasional:</strong> Pada periode puncak arus mudik Lebaran maupun libur Natal dan Tahun Baru, operator jalan tol sering memberlakukan diskon tarif 10% hingga 20% pada tanggal tertentu sesuai ketetapan BPJT.</li>
+                    <li><strong>Simpan nomor darurat 14080:</strong> Jika mengalami mogok atau ban pecah di perjalanan, gunakan layanan <a href="../panduan/darurat-derek-tol.html" style="color:#0B57D0;font-weight:700;">derek gratis resmi operator tol</a> dan waspadai derek liar.</li>
                 </ul>
             </div>
+
+            
+        <section id="rest-area" aria-label="Rest Area dan SPKLU di sepanjang rute">
+            <h2 class="seo-section-title">Rest Area &amp; SPKLU EV Sepanjang Koridor Ini</h2>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Lokasi KM</th>
+                            <th>Tipe &amp; Fasilitas</th>
+                            <th>Catatan Arah</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            <tr>
+                <td><strong>KM 19A</strong><span class="seo-subdesc">Jakarta - Cikampek (Japek)</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Arah Cikampek, fasilitas lengkap &amp; SPKLU</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 39A</strong><span class="seo-subdesc">Jakarta - Cikampek (Japek)</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Arah Cikampek, SPBU &amp; SPKLU</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 57A</strong><span class="seo-subdesc">Jakarta - Cikampek (Japek)</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Rest area favorit sebelum pertemuan MBZ/Cipali, SPKLU ultra-fast</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 86A</strong><span class="seo-subdesc">Cikampek - Palimanan (Cipali) &amp; Palikanci</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe B</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Arah Cirebon, musala, kuliner &amp; SPKLU</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 102A</strong><span class="seo-subdesc">Cikampek - Palimanan (Cipali) &amp; Palikanci</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Arah Cirebon, SPBU &amp; SPKLU</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 166A</strong><span class="seo-subdesc">Cikampek - Palimanan (Cipali) &amp; Palikanci</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Arah Cirebon/Jateng, SPBU &amp; SPKLU</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 260B</strong><span class="seo-subdesc">Pejagan - Pemalang - Batang - Semarang</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Heritage Banjaratma (eks pabrik gula), arah Jakarta</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 275A</strong><span class="seo-subdesc">Pejagan - Pemalang - Batang - Semarang</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Pejagan-Pemalang arah Semarang, SPBU &amp; SPKLU</span></td>
+            </tr>
+            <tr>
+                <td><strong>KM 319B</strong><span class="seo-subdesc">Pejagan - Pemalang - Batang - Semarang</span></td>
+                <td><span class="seo-badge-row"><span class="seo-mini-badge">Tipe A</span><span class="seo-mini-badge warn">SPBU</span><span class="seo-mini-badge ev">SPKLU EV</span></span></td>
+                <td><span class="seo-subdesc" style="margin-top:0;color:#0F172A;">Pemalang-Batang arah Jakarta, SPBU &amp; SPKLU</span></td>
+            </tr></tbody>
+                </table>
+            </div>
+            <p style="font-size:12.5px; color:#475569; margin:-8px 0 14px;">
+                Ingin tahu beda Tipe A/B/C serta kode Jalur A vs B? Baca <a href="../panduan/rest-area-spklu.html" style="color:#0B57D0;font-weight:800;">Panduan Lengkap Rest Area &amp; SPKLU EV &rarr;</a>
+            </p>
+        </section>
 
             <a class="seo-cta" href="../index.html?origin=Jakarta%20IC&amp;destination=Probolinggo%20Timur">Buka Rute Ini di Kalkulator Interaktif</a>
             <a class="seo-cta-secondary" href="../index.html?origin=Jakarta%20IC&amp;destination=Probolinggo%20Timur&amp;trip=pp">Hitung Mode Pulang-Pergi (2x)</a>
 
-            <h2 class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
+            
+        <section id="perlengkapan" class="seo-aff-box" aria-label="Perlengkapan Perjalanan Tol untuk Rute Ini">
+            <div class="seo-aff-header">
+                <h2 class="seo-aff-title">Perlengkapan Perjalanan Tol untuk Rute Ini</h2>
+                <span class="seo-aff-tag">Rekomendasi Shopee</span>
+            </div>
+            <div class="seo-aff-grid">
+        <article class="seo-aff-item">
+            <div>
+                <span class="seo-aff-badge">Wajib Masuk Tol</span>
+                <h3 class="seo-aff-name" style="margin:6px 0 4px;">Kartu e-Money / Flazz / Brizzi Cadangan</h3>
+                <p class="seo-aff-desc">Siapkan kartu cadangan agar tidak panik bila kartu utama gagal terbaca di gerbang tol.</p>
+            </div>
+            <a href="https://shopee.co.id/search?keyword=kartu+emoney+mandiri+etoll" class="seo-aff-link" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+        </article>
+        <article class="seo-aff-item">
+            <div>
+                <span class="seo-aff-badge">Praktis di Gerbang</span>
+                <h3 class="seo-aff-name" style="margin:6px 0 4px;">Tongkat e-Toll (Tongtol) Teleskopik</h3>
+                <p class="seo-aff-desc">Memudahkan tap kartu dari posisi duduk tanpa harus keluar mobil atau mepet gardu.</p>
+            </div>
+            <a href="https://shopee.co.id/search?keyword=tongkat+etoll+tongtol" class="seo-aff-link" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+        </article>
+        <article class="seo-aff-item">
+            <div>
+                <span class="seo-aff-badge">Perjalanan Jauh</span>
+                <h3 class="seo-aff-name" style="margin:6px 0 4px;">Car Charger Fast Charging USB-C PD</h3>
+                <p class="seo-aff-desc">Jaga baterai HP tetap penuh untuk navigasi peta dan cek saldo e-Toll via NFC.</p>
+            </div>
+            <a href="https://shopee.co.id/search?keyword=car+charger+fast+charging+mobil" class="seo-aff-link" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+        </article>
+        <article class="seo-aff-item">
+            <div>
+                <span class="seo-aff-badge">Fokus Berkendara</span>
+                <h3 class="seo-aff-name" style="margin:6px 0 4px;">Phone Holder Dashboard / Kaca Mobil</h3>
+                <p class="seo-aff-desc">Lihat petunjuk exit tol dan batas kecepatan ETLE dengan aman tanpa memegang ponsel.</p>
+            </div>
+            <a href="https://shopee.co.id/search?keyword=phone+holder+mobil+dashboard" class="seo-aff-link" target="_blank" rel="sponsored noopener noreferrer">Cek di Shopee &rarr;</a>
+        </article></div>
+            <p class="seo-aff-disclosure">Sebagian tautan perlengkapan perjalanan di halaman web ini merupakan tautan afiliasi Shopee. Kami dapat memperoleh komisi kecil tanpa biaya tambahan bagi Anda.</p>
+        </section>
+
+            <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
             <section class="seo-faq-list" aria-label="Pertanyaan yang sering diajukan">
                 
         <article class="seo-faq-item">
@@ -390,15 +562,20 @@
             </div>
         </main>
 
+        
         <footer class="app-footer">
             <div class="footer-content">
                 <p class="disclaimer">
-                    Data dari <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank">bpjt.pu.go.id</a>.<br>
-                    Aplikasi independen, bukan resmi BPJT/Operator.
+                    Sumber tarif resmi: <a href="https://bpjt.pu.go.id/info-tarif-dan-golongan/" target="_blank" rel="noopener noreferrer">bpjt.pu.go.id</a>.<br>
+                    Layanan independen, bukan situs resmi BPJT atau operator jalan tol.
                 </p>
                 <div class="legal-links">
-                    <a href="../index.html">Beranda</a> &bull;
-                    <a href="index.html">Semua Rute</a> &bull;
+                    <a href="../index.html">Kalkulator</a> &bull;
+                    <a href="../rute/index.html">Semua Rute</a> &bull;
+                    <a href="../ruas/index.html">Direktori Ruas</a> &bull;
+                    <a href="../panduan/index.html">Panduan</a> &bull;
+                    <a href="../tentang.html">Tentang</a> &bull;
+                    <a href="../kontak.html">Kontak</a> &bull;
                     <a href="../privacy.html">Kebijakan Privasi</a>
                 </div>
             </div>

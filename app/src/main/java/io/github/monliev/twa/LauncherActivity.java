@@ -134,6 +134,7 @@ public class LauncherActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setGeolocationEnabled(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
 
         webView.setWebViewClient(new WebViewClient() {
             @Nullable
@@ -147,11 +148,19 @@ public class LauncherActivity extends Activity {
                 Uri uri = request.getUrl();
                 if (uri == null) return true;
 
-                if (ASSET_HOST.equals(uri.getHost())) {
+                if ("https".equalsIgnoreCase(uri.getScheme()) && ASSET_HOST.equals(uri.getHost())) {
                     return false;
                 }
 
                 String scheme = uri.getScheme();
+                if ("tel".equalsIgnoreCase(scheme)) {
+                    try {
+                        suppressNextAppOpen = true;
+                        startActivity(new Intent(Intent.ACTION_DIAL, uri));
+                    } catch (ActivityNotFoundException ignored) {
+                    }
+                    return true;
+                }
                 if ("mailto".equalsIgnoreCase(scheme)
                         || "http".equalsIgnoreCase(scheme)
                         || "https".equalsIgnoreCase(scheme)) {

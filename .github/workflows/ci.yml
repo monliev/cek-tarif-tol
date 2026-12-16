@@ -7,6 +7,21 @@ on:
     branches: [ main ]
 
 jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository (full history for secret scan)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan repository for leaked secrets (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   test-web-and-data:
     runs-on: ubuntu-latest
     steps:
@@ -24,7 +39,7 @@ jobs:
           npm run build:seo
 
       - name: Verify generated assets are committed and in sync
-        run: git diff --exit-code data/tariff_data.js app/src/main/assets rute sitemap.xml robots.txt
+        run: git diff --exit-code data/tariff_data.js app/src/main/assets rute ruas panduan tentang.html kontak.html sitemap.xml robots.txt
 
       - name: Run all automated test suites
         run: npm test

@@ -120,7 +120,9 @@ test('.github/workflows/release.yml validates secrets, runs npm test, and cleans
         'SIGNING_KEY_PASSWORD',
         'ADMOB_APP_ID',
         'ADMOB_BANNER_ID',
-        'ADMOB_INTERSTITIAL_ID'
+        'ADMOB_INTERSTITIAL_ID',
+        'ADMOB_APP_OPEN_ID',
+        'ADMOB_REWARDED_ID'
     ]) {
         assert.ok(wf.includes(secret), `Missing secret ${secret} in release.yml`);
     }
