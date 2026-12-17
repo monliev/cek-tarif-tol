@@ -201,7 +201,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                         ${matchedOps.map((op) => `
                         <tr>
                             <td><strong>${escapeHtml(op.operator)}</strong><span class="seo-subdesc">${escapeHtml(op.segmentsLabel)}</span></td>
-                            <td class="num"><a href="tel:${escapeHtml(op.tel)}" style="color:#0075DE;font-weight:600;text-decoration:none;">${escapeHtml(op.phone)}</a>${op.altPhone ? `<span class="seo-subdesc">Alt: ${escapeHtml(op.altPhone)}</span>` : ''}</td>
+                            <td class="num"><a href="tel:${escapeHtml(op.tel)}" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:8px;background:#E6F3FE;color:#005BAB;font-size:16px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums;">${escapeHtml(op.phone)}</a>${op.altPhone ? `<span class="seo-subdesc">Alt: ${escapeHtml(op.altPhone)}</span>` : ''}</td>
                         </tr>`).join('')}
                     </tbody>
                 </table>
@@ -240,7 +240,8 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
         : `Rp ${formatIDR(seg.maxGol1)}`;
 
     const pageTitle = `Tarif & Profil Tol ${seg.name} ${year} (Gol I–V) | TarifTol.id`;
-    const metaDesc = `Profil lengkap jalan tol ${seg.name} (${seg.region}): ${seg.systemLabel}${seg.totalKm > 0 ? `, panjang ~${formatKm(seg.totalKm)} km` : ''}, tarif Golongan I ${tariffHeadline}, daftar gerbang, koneksi ruas, dan rest area.`;
+    const ccNote = primaryOp ? `, Call Center ${primaryOp.phone}` : '';
+    const metaDesc = `Profil jalan tol ${seg.name} (${seg.region}): ${seg.systemLabel}${seg.totalKm > 0 ? `, ~${formatKm(seg.totalKm)} km` : ''}, tarif Gol I ${tariffHeadline}, daftar gerbang${ccNote}, dan rest area.`;
 
     const calcLink = seg.originGate && seg.destGate
         ? `../index.html?origin=${encodeURIComponent(seg.originGate)}&destination=${encodeURIComponent(seg.destGate)}`
