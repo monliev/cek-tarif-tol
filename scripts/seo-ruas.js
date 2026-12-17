@@ -4,6 +4,7 @@ const {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    matchCallCenters,
     renderCallCentersSidebarBox,
     renderInteractiveOsmMap,
     renderAffiliateBlock,
@@ -180,6 +181,36 @@ function buildSegmentConnections(segments, network) {
 function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
     const { baseUrl, sharedCss, siteConfig, affiliates, restAreasData, callCentersData, metadata, gateCoords, routeGeometries } = ctx;
     const callCentersHtml = renderCallCentersSidebarBox(callCentersData, [seg.name], '../');
+    const matchedOps = matchCallCenters(callCentersData, [seg.name]);
+    const primaryOp = matchedOps[0];
+    const emergencyBodyHtml = primaryOp
+        ? `
+            <h2 id="darurat-ruas" class="seo-section-title">Call Center &amp; Derek Gratis Resmi Tol ${escapeHtml(seg.name)}</h2>
+            <div class="seo-prose-box">
+                <p>Jika kendaraan mengalami mogok, ban pecah, atau kondisi darurat di ruas <strong>${escapeHtml(seg.name)}</strong>, segera menepi di bahu jalan kiri, nyalakan hazard, catat patok KM terdekat, dan hubungi layanan resmi operator:</p>
+            </div>
+            <div class="seo-table-wrap">
+                <table class="seo-table">
+                    <thead>
+                        <tr>
+                            <th>Operator / BUJT</th>
+                            <th>Nomor Call Center</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${matchedOps.map((op) => `
+                        <tr>
+                            <td><strong>${escapeHtml(op.operator)}</strong><span class="seo-subdesc">${escapeHtml(op.segmentsLabel)}</span></td>
+                            <td class="num"><a href="tel:${escapeHtml(op.tel)}" style="color:#0075DE;font-weight:600;text-decoration:none;">${escapeHtml(op.phone)}</a>${op.altPhone ? `<span class="seo-subdesc">Alt: ${escapeHtml(op.altPhone)}</span>` : ''}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>
+            <div class="seo-callout info">
+                <strong class="callout-title">Derek Resmi Operator Tol GRATIS</strong>
+                Layanan derek resmi BUJT mengantar kendaraan gratis hingga gerbang tol keluar terdekat. Waspadai derek liar; baca <a href="../panduan/darurat-derek-tol.html" style="color:#0075DE;font-weight:600;">panduan darurat &amp; daftar kontak lengkap semua ruas &rarr;</a>.
+            </div>`
+        : '';
     const canonical = `${baseUrl}/ruas/${seg.slug}.html`;
     const year = (metadata.lastUpdated || '2026').slice(0, 4);
 
@@ -329,7 +360,11 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
         {
             q: `Gerbang tol apa saja yang ada di ruas ${seg.name}?`,
             a: `Gerbang utama pada ruas ini meliputi: ${seg.gates.join(', ')}.`
-        }
+        },
+        ...(primaryOp ? [{
+            q: `Berapa nomor call center darurat & derek resmi tol ${seg.name}?`,
+            a: `Untuk bantuan darurat atau derek resmi gratis pada ruas ${seg.name}, hubungi ${primaryOp.operator} di ${primaryOp.phone}${primaryOp.altPhone ? ` (alternatif ${primaryOp.altPhone})` : ''}, atau Call Center Jasa Marga 14080.`
+        }] : [])
     ];
 
     const faqSchema = {
@@ -392,6 +427,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             <nav class="seo-jump-links mobile-toc-only" aria-label="Navigasi bagian ruas">
                 ${ruasMapHtml ? '<a class="seo-jump-pill" href="#peta-ruas">Peta Ruas</a>' : ''}
                 <a class="seo-jump-pill" href="#tarif-ruas">Tarif &amp; Gerbang</a>
+                ${emergencyBodyHtml ? '<a class="seo-jump-pill" href="#darurat-ruas">Call Center &amp; Derek</a>' : ''}
                 ${connectedSegs.length > 0 ? '<a class="seo-jump-pill" href="#koneksi-ruas">Koneksi Ruas</a>' : ''}
                 ${restAreasHtml ? '<a class="seo-jump-pill" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
                 <a class="seo-jump-pill" href="#faq">FAQ</a>
@@ -429,6 +465,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             <a class="seo-cta" href="${escapeHtml(calcLink)}">Hitung Rute Lintas Ruas dari ${escapeHtml(seg.originGate || 'Gerbang Ini')}</a>
 
             ${restAreasHtml}
+            ${emergencyBodyHtml}
             ${connectedHtml}
             ${matchingRoutesHtml}
             ${affiliateHtml}
@@ -456,6 +493,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
                     ${ruasMapHtml ? '<a class="seo-toc-link" href="#peta-ruas">Peta Ruas Tol</a>' : ''}
                     <a class="seo-toc-link" href="#tarif-ruas">Rincian Tarif &amp; Gerbang</a>
                     ${restAreasHtml ? '<a class="seo-toc-link" href="#rest-area">Rest Area &amp; SPKLU</a>' : ''}
+                    ${emergencyBodyHtml ? '<a class="seo-toc-link" href="#darurat-ruas">Call Center &amp; Derek</a>' : ''}
                     ${connectedSegs.length > 0 ? '<a class="seo-toc-link" href="#koneksi-ruas">Koneksi Ruas Terhubung</a>' : ''}
                     <a class="seo-toc-link" href="#perlengkapan">Perlengkapan</a>
                     <a class="seo-toc-link" href="#faq">Pertanyaan Umum (FAQ)</a>

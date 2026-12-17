@@ -17,6 +17,10 @@ const {
     renderGuidePertamaKali,
     renderGuideDaruratDerek,
     renderGuideRestArea,
+    renderGuideSaldoEtoll,
+    renderGuideHabisBbmEv,
+    renderGuideEtleTol,
+    renderGuideMbzOneWay,
     renderTentangPage,
     renderKontakPage
 } = require('./seo-guides.js');
@@ -755,6 +759,10 @@ function renderSitemap(allComputed, allSegments, metadata) {
         { loc: `${BASE_URL}/panduan/pertama-kali-masuk-tol.html`, priority: '0.9' },
         { loc: `${BASE_URL}/panduan/darurat-derek-tol.html`, priority: '0.9' },
         { loc: `${BASE_URL}/panduan/rest-area-spklu.html`, priority: '0.9' },
+        { loc: `${BASE_URL}/panduan/saldo-etoll-kurang.html`, priority: '0.8' },
+        { loc: `${BASE_URL}/panduan/habis-bbm-ev-di-tol.html`, priority: '0.8' },
+        { loc: `${BASE_URL}/panduan/etle-tilang-jalan-tol.html`, priority: '0.8' },
+        { loc: `${BASE_URL}/panduan/tol-layang-mbz-one-way.html`, priority: '0.8' },
         { loc: `${BASE_URL}/tentang.html`, priority: '0.5' },
         { loc: `${BASE_URL}/kontak.html`, priority: '0.5' },
         { loc: `${BASE_URL}/privacy.html`, priority: '0.3' },
@@ -839,13 +847,17 @@ function main() {
     fs.writeFileSync(path.join(PANDUAN_DIR, 'pertama-kali-masuk-tol.html'), renderGuidePertamaKali(commonCtx), 'utf8');
     fs.writeFileSync(path.join(PANDUAN_DIR, 'darurat-derek-tol.html'), renderGuideDaruratDerek(commonCtx), 'utf8');
     fs.writeFileSync(path.join(PANDUAN_DIR, 'rest-area-spklu.html'), renderGuideRestArea(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'saldo-etoll-kurang.html'), renderGuideSaldoEtoll(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'habis-bbm-ev-di-tol.html'), renderGuideHabisBbmEv(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'etle-tilang-jalan-tol.html'), renderGuideEtleTol(commonCtx), 'utf8');
+    fs.writeFileSync(path.join(PANDUAN_DIR, 'tol-layang-mbz-one-way.html'), renderGuideMbzOneWay(commonCtx), 'utf8');
     fs.writeFileSync(path.join(ROOT, 'tentang.html'), renderTentangPage(commonCtx), 'utf8');
     fs.writeFileSync(path.join(ROOT, 'kontak.html'), renderKontakPage(commonCtx), 'utf8');
 
     fs.writeFileSync(SITEMAP_PATH, renderSitemap(allComputed, allSegments, network.metadata), 'utf8');
     fs.writeFileSync(ROBOTS_PATH, `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\n`, 'utf8');
 
-    console.log(`SEO generation complete: ${allComputed.length} route pages + ${allSegments.length} ruas pages + 4 panduan pages + tentang/kontak + sitemap.xml + robots.txt`);
+    console.log(`SEO generation complete: ${allComputed.length} route pages + ${allSegments.length} ruas pages + 8 panduan pages + tentang/kontak + sitemap.xml + robots.txt`);
 }
 
 if (require.main === module) {

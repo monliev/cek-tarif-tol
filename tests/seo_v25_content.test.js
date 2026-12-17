@@ -193,13 +193,23 @@ test('Calculator HTML and app.js support distance metrics, e-Toll balance check,
 });
 
 test('Generated ruas and rute HTML pages contain zero Rp NaN placeholders', () => {
-    for (const dir of ['ruas', 'rute']) {
+    for (const dir of ['ruas', 'rute', 'panduan']) {
         const files = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html'));
         for (const f of files) {
             const html = fs.readFileSync(path.join(ROOT, dir, f), 'utf8');
             assert.ok(!html.includes('Rp NaN') && !html.includes('Rp&nbsp;NaN'), `Found Rp NaN in ${dir}/${f}`);
         }
     }
+    for (const newGuide of [
+        'panduan/saldo-etoll-kurang.html',
+        'panduan/habis-bbm-ev-di-tol.html',
+        'panduan/etle-tilang-jalan-tol.html',
+        'panduan/tol-layang-mbz-one-way.html'
+    ]) {
+        assert.ok(fs.existsSync(path.join(ROOT, newGuide)), `Missing new guide page: ${newGuide}`);
+    }
+    const sampleRuas = fs.readFileSync(path.join(ROOT, 'ruas', 'tangerang-merak.html'), 'utf8');
+    assert.ok(sampleRuas.includes('id="darurat-ruas"'), 'Expected #darurat-ruas section in ruas detail page');
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);

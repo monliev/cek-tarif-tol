@@ -242,8 +242,8 @@ function renderAppPromoCard(prefix) {
         </aside>`;
 }
 
-function renderCallCentersSidebarBox(callCentersData, segmentNames, prefix) {
-    if (!callCentersData || !Array.isArray(callCentersData.operators)) return '';
+function matchCallCenters(callCentersData, segmentNames) {
+    if (!callCentersData || !Array.isArray(callCentersData.operators)) return [];
     const matched = [];
     const seen = new Set();
     for (const op of callCentersData.operators) {
@@ -255,7 +255,12 @@ function renderCallCentersSidebarBox(callCentersData, segmentNames, prefix) {
             matched.push(op);
         }
     }
-    const list = matched.length > 0 ? matched.slice(0, 4) : [callCentersData.operators[0]];
+    return matched.length > 0 ? matched.slice(0, 4) : [callCentersData.operators[0]];
+}
+
+function renderCallCentersSidebarBox(callCentersData, segmentNames, prefix) {
+    const list = matchCallCenters(callCentersData, segmentNames);
+    if (list.length === 0) return '';
     const itemsHtml = list.map((op) => `
         <div class="seo-cc-item">
             <span class="seo-cc-op">${escapeHtml(op.operator)}</span>
@@ -539,6 +544,22 @@ function renderPanduanIndex({ baseUrl, sharedCss, siteConfig, affiliates, metada
             <a href="rest-area-spklu.html" class="seo-guide-card">
                 <strong>3. Panduan Tipe Rest Area (A, B, C) &amp; SPKLU EV</strong>
                 <span>Beda fasilitas Rest Area Tipe A, B, dan C, arti kode Jalur A vs Jalur B, serta daftar titik Rest Area lengkap dengan SPBU dan SPKLU EV.</span>
+            </a>
+            <a href="saldo-etoll-kurang.html" class="seo-guide-card">
+                <strong>4. Solusi Saldo e-Toll Kurang di Gardu Tol</strong>
+                <span>Langkah aman saat saldo kurang di gerbang keluar, cara top-up cepat via NFC HP, dan aturan denda 2x tarif terjauh jika tukar kartu.</span>
+            </a>
+            <a href="habis-bbm-ev-di-tol.html" class="seo-guide-card">
+                <strong>5. Habis BBM atau Baterai EV di Tol (135)</strong>
+                <span>Prosedur menepi aman, layanan Pertamina Delivery Service 135 di jalan tol, serta cara mencari SPKLU dan derek resmi mobil listrik.</span>
+            </a>
+            <a href="etle-tilang-jalan-tol.html" class="seo-guide-card">
+                <strong>6. Panduan Tilang ETLE &amp; Batas Kecepatan</strong>
+                <span>Aturan batas kecepatan 60-100 km/jam, larangan melintas di bahu jalan, kamera WIM truk ODOL, dan cara cek tilang ETLE online.</span>
+            </a>
+            <a href="tol-layang-mbz-one-way.html" class="seo-guide-card">
+                <strong>7. Tol Layang MBZ, One Way &amp; Contraflow</strong>
+                <span>Aturan melintas di Tol Layang MBZ (tanpa rest area di atas), etika lajur contraflow, serta tips persiapan arus mudik dan libur panjang.</span>
             </a>
         </div>
 
@@ -1018,6 +1039,398 @@ function renderGuideRestArea({ baseUrl, sharedCss, siteConfig, affiliates, restA
     });
 }
 
+function renderGuideSaldoEtoll({ baseUrl, sharedCss, siteConfig, affiliates, metadata }) {
+    const canonical = `${baseUrl}/panduan/saldo-etoll-kurang.html`;
+    const faqs = [
+        {
+            q: 'Apa yang harus dilakukan jika saldo e-Toll kurang di gerbang tol keluar?',
+            a: 'Jangan panik dan jangan memundurkan kendaraan. Tekan tombol bantuan di mesin gardu atau panggil petugas tol, lalu lakukan top-up lewat mobile banking (NFC) di HP atau ikuti arahan petugas ke gardu pembayaran/top-up terdekat.'
+        },
+        {
+            q: 'Apakah boleh meminjam kartu e-Toll mobil di belakang jika saldo kurang?',
+            a: 'Tidak boleh pada tol sistem tertutup (seperti Cipali, Cipularang, Trans Jawa, atau Trans Sumatera). Gerbang keluar membaca data gerbang masuk pada kartu yang sama; menukar kartu dapat dianggap pelanggaran dan dikenai denda 2x tarif terjauh.'
+        },
+        {
+            q: 'Apakah saldo e-Toll bisa diisi ulang di Rest Area?',
+            a: 'Bisa. Sebagian besar Rest Area Tipe A dan beberapa Tipe B memiliki minimarket, ATM, atau booth isi ulang uang elektronik (e-Money, Flazz, Brizzi, TapCash).'
+        }
+    ];
+
+    const breadcrumb = makeBreadcrumbSchema(baseUrl, [
+        { name: 'Beranda', path: '/' },
+        { name: 'Panduan', path: '/panduan/' },
+        { name: 'Solusi Saldo e-Toll Kurang', path: '/panduan/saldo-etoll-kurang.html' }
+    ]);
+
+    const mainHtml = `
+        <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Panduan</a> &rsaquo; Solusi Saldo e-Toll Kurang
+        </nav>
+        <span class="seo-region-tag">Pembayaran &amp; Gerbang Tol</span>
+        <h1 class="seo-title">Cara Top Up &amp; Solusi Saldo e-Toll Kurang di Gardu Tol</h1>
+        <p class="seo-lead">
+            Saldo uang elektronik habis tepat saat berada di depan palang gerbang tol keluar bisa membuat panik dan memicu antrean panjang. Ikuti prosedur resmi yang aman berikut agar tidak terkena denda 2x tarif terjauh.
+        </p>
+
+        <h2 class="seo-section-title">1. Langkah Darurat Saat Saldo Kurang di Gardu Keluar</h2>
+        <div class="seo-prose-box">
+            <ol>
+                <li><strong>Jangan mundur atau pindah lajur secara mendadak:</strong> Berbahaya bagi kendaraan di belakang dan memicu kemacetan di gerbang tol.</li>
+                <li><strong>Tekan tombol bantuan (interkom) atau nyalakan lampu hazard:</strong> Petugas gardu akan datang membantu atau mengarahkan pembayaran.</li>
+                <li><strong>Top-up instan lewat HP ber-NFC:</strong> Jika HP Anda mendukung NFC, buka aplikasi mobile banking atau e-commerce, isi saldo, lalu tempelkan kartu e-Money / Flazz / Brizzi / TapCash di belakang bodi HP untuk update saldo sebelum di-tap ulang ke reader gardu.</li>
+                <li><strong>Ikuti arahan petugas ke gardu khusus:</strong> Pada sejumlah gerbang utama, petugas dapat membantu proses top-up tunai atau mengarahkan kendaraan menepi sementara setelah gerbang dibuka manual.</li>
+            </ol>
+        </div>
+
+        <div class="seo-callout warn">
+            <strong class="callout-title">Jangan Pernah Menukar Kartu di Gerbang Keluar</strong>
+            Pada ruas sistem transaksi tertutup (seperti Jakarta-Cikampek, Cipularang, Cipali, Trans Jawa, dan Trans Sumatera), mesin gardu keluar mencocokkan ID kartu dengan lokasi gerbang masuk. Mengganti kartu di tengah jalan atau meminjam kartu pengendara lain berisiko dikenai <strong>denda 2x tarif terjauh</strong>.
+        </div>
+
+        <h2 class="seo-section-title">2. Perbandingan Cara Top Up Uang Elektronik</h2>
+        <div class="seo-table-wrap">
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Kartu</th>
+                        <th>Top Up Cepat di Perjalanan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Mandiri e-Money</strong></td>
+                        <td>Livin' by Mandiri (NFC), ATM Mandiri, Indomaret / Alfamart di Rest Area, e-wallet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BCA Flazz</strong></td>
+                        <td>BCA Mobile / myBCA (NFC), ATM BCA, minimarket di Rest Area Tipe A</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BRI Brizzi</strong></td>
+                        <td>BRImo (NFC), ATM BRI, agen BRILink, minimarket</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BNI TapCash</strong></td>
+                        <td>BNI Mobile / wondr (NFC), ATM BNI, minimarket</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="seo-section-title">3. Tips Mencegah Saldo Kurang Sebelum Masuk Tol</h2>
+        <div class="seo-prose-box">
+            <ul>
+                <li>Hitung total tarif perjalanan lebih dulu lewat <a href="../index.html" style="color:#0075DE;font-weight:600;">Kalkulator TarifTol.id</a> (tersedia fitur Cek Saldo e-Toll langsung di hasil perhitungan).</li>
+                <li>Siapkan saldo cadangan minimal <strong>20% lebih besar</strong> dari tarif resmi untuk berjaga-jaga jika Anda keluar di exit berbeda atau melakukan perjalanan pulang-pergi.</li>
+                <li>Bawa 1 kartu cadangan yang sudah terisi saldo sebagai antisipasi kartu utama rusak/gagal terbaca, tetapi gunakan kartu yang konsisten untuk satu perjalanan penuh.</li>
+            </ul>
+        </div>
+
+        ${renderAffiliateBlock(affiliates, 'etoll', 'Perlengkapan e-Toll & Perjalanan', 4)}
+
+        <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
+        ${renderFaqSection(faqs)}
+
+        <a class="seo-cta" href="../index.html">Cek Total Tarif &amp; Kecukupan Saldo e-Toll</a>
+        <p class="data-version-note">Diperbarui ${escapeHtml(metadata.lastUpdated)} • TarifTol.id</p>
+    `;
+
+    return wrapStaticPage({
+        title: 'Cara Top Up & Solusi Saldo e-Toll Kurang di Gardu Tol | TarifTol.id',
+        desc: 'Panduan lengkap mengatasi saldo e-Toll kurang di gerbang tol keluar tanpa kena denda 2x tarif terjauh, cara top-up NFC HP, dan tips persiapan saldo.',
+        canonical,
+        prefix: '../',
+        activeSection: 'panduan',
+        sharedCss,
+        siteConfig,
+        affiliates,
+        schemas: [breadcrumb, makeFaqSchema(faqs)],
+        mainHtml
+    });
+}
+
+function renderGuideHabisBbmEv({ baseUrl, sharedCss, siteConfig, affiliates, metadata }) {
+    const canonical = `${baseUrl}/panduan/habis-bbm-ev-di-tol.html`;
+    const faqs = [
+        {
+            q: 'Berapa nomor layanan pesan antar BBM darurat Pertamina di jalan tol?',
+            a: 'Hubungi Pertamina Delivery Service di nomor 135. Layanan motoris Pertamina akan mengantarkan BBM (Pertamax / Pertamina Dex) ke lokasi kendaraan Anda selama musim ramai atau melalui koordinasi petugas tol.'
+        },
+        {
+            q: 'Bagaimana jika mobil listrik (EV) kehabisan baterai di tengah jalan tol?',
+            a: 'Segera menepi ke bahu jalan kiri, aktifkan lampu hazard, pasang segitiga pengaman, lalu hubungi Call Center operator tol (14080 untuk Jasa Marga atau nomor BUJT ruas terkait) untuk bantuan derek resmi gratis menuju gerbang keluar terdekat atau rest area yang memiliki SPKLU.'
+        },
+        {
+            q: 'Apakah aman membeli bensin eceran di pinggir tol atau lewat pagar pembatas?',
+            a: 'Sangat tidak disarankan dan melanggar aturan keselamatan jalan tol. Selalu gunakan layanan resmi 135 atau minta bantuan patroli/derek resmi operator tol ke SPBU terdekat.'
+        }
+    ];
+
+    const breadcrumb = makeBreadcrumbSchema(baseUrl, [
+        { name: 'Beranda', path: '/' },
+        { name: 'Panduan', path: '/panduan/' },
+        { name: 'Habis BBM atau Baterai EV di Tol', path: '/panduan/habis-bbm-ev-di-tol.html' }
+    ]);
+
+    const mainHtml = `
+        <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Panduan</a> &rsaquo; Habis BBM / Baterai EV di Tol
+        </nav>
+        <span class="seo-region-tag">Darurat Perjalanan</span>
+        <h1 class="seo-title">Habis BBM atau Baterai EV di Jalan Tol? Ini Prosedur Resmi 135 &amp; Derek</h1>
+        <p class="seo-lead">
+            Kehabisan bahan bakar atau daya baterai mobil listrik (EV) di tengah jalan tol berisiko tinggi menimbulkan tabrakan belakang. Pahami langkah menepi yang aman serta nomor resmi Pertamina 135 dan derek operator tol.
+        </p>
+
+        <div class="seo-emergency-hero">
+            <div>
+                <div style="font-size:12px;font-weight:600;color:#615D59;">PERTAMINA DELIVERY SERVICE / DARURAT TOL</div>
+                <div class="seo-emergency-num">135 &bull; 14080</div>
+                <div style="font-size:13.5px;color:#31302E;">Hubungi <strong>135</strong> untuk BBM darurat, atau <strong>14080</strong> (dan call center BUJT) untuk bantuan derek resmi gratis ke exit/SPBU terdekat.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="tel:135" class="seo-call-btn">Hubungi Pertamina 135</a>
+                <a href="tel:14080" class="seo-cta-secondary" style="width:auto;margin:0;">Call Center Tol 14080</a>
+            </div>
+        </div>
+
+        <h2 class="seo-section-title">1. Prosedur Aman Menepi di Jalan Tol</h2>
+        <div class="seo-prose-box">
+            <ol>
+                <li><strong>Segera arahkan ke bahu jalan sebelah kiri:</strong> Manfaatkan momentum laju mobil sebelum mesin benar-benar mati; jangan berhenti di lajur kanan atau lajur tengah.</li>
+                <li><strong>Nyalakan lampu hazard &amp; pasang segitiga pengaman:</strong> Letakkan segitiga minimal 30-50 meter di belakang mobil agar pengemudi lain sempat mengerem.</li>
+                <li><strong>Penumpang keluar menuju balik pembatas jalan (guardrail):</strong> Jangan menunggu di dalam kabin atau berdiri di belakang mobil pada bahu jalan.</li>
+                <li><strong>Catat patok KM &amp; arah jalur (A atau B):</strong> Lihat pelat hijau kecil di bahu/median jalan (misal KM 102+400 Jalur A) untuk dilaporkan ke petugas.</li>
+            </ol>
+        </div>
+
+        <h2 class="seo-section-title">2. Solusi Khusus Mobil Listrik (EV) di Jalan Tol</h2>
+        <div class="seo-prose-box">
+            <ul>
+                <li><strong>Isi daya sebelum baterai di bawah 20%:</strong> Pada kecepatan tinggi tol (80-100 km/jam), konsumsi baterai EV lebih boros dibanding jalan kota.</li>
+                <li><strong>Gunakan Rest Area Tipe A ber-SPKLU:</strong> Lihat daftar lengkap titik charger di <a href="rest-area-spklu.html" style="color:#0075DE;font-weight:600;">Panduan Rest Area &amp; SPKLU EV</a>.</li>
+                <li><strong>Wajib derek gendong (flatbed) jika baterai habis total:</strong> Mobil listrik berpenggerak motor permanen tidak boleh ditarik dengan roda penggerak menyentuh aspal agar inverter/motor tidak rusak. Pastikan Anda meminta armada resmi operator atau asuransi yang sesuai.</li>
+            </ul>
+        </div>
+
+        <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
+        ${renderFaqSection(faqs)}
+
+        <a class="seo-cta" href="darurat-derek-tol.html">Lihat Daftar Lengkap Call Center Operator Tol</a>
+        <a class="seo-cta-secondary" href="rest-area-spklu.html">Cek Lokasi Rest Area &amp; SPKLU EV</a>
+        <p class="data-version-note">Diperbarui ${escapeHtml(metadata.lastUpdated)} • TarifTol.id</p>
+    `;
+
+    return wrapStaticPage({
+        title: 'Habis BBM atau Baterai EV di Jalan Tol? Prosedur Resmi 135 & Derek 14080 | TarifTol.id',
+        desc: 'Langkah darurat aman jika mobil kehabisan bensin atau baterai EV di tengah jalan tol: hubungi Pertamina 135, derek resmi 14080, dan daftar lokasi SPKLU.',
+        canonical,
+        prefix: '../',
+        activeSection: 'panduan',
+        sharedCss,
+        siteConfig,
+        affiliates,
+        schemas: [breadcrumb, makeFaqSchema(faqs)],
+        mainHtml
+    });
+}
+
+function renderGuideEtleTol({ baseUrl, sharedCss, siteConfig, affiliates, metadata }) {
+    const canonical = `${baseUrl}/panduan/etle-tilang-jalan-tol.html`;
+    const faqs = [
+        {
+            q: 'Berapa batas kecepatan yang terkena tilang kamera ETLE di jalan tol?',
+            a: 'Pada tol antar kota (Trans Jawa, Cipularang, Trans Sumatera), batas aman kecepatan adalah 60 hingga 100 km/jam. Kamera ETLE umumnya memproses pelanggaran overspeed di atas batas maksimal ruas (seperti >100 km/jam atau >120 km/jam sesuai ketentuan masing-masing ruas) dan tol dalam kota >80 km/jam.'
+        },
+        {
+            q: 'Apakah melaju di bahu jalan tol juga kena tilang ETLE?',
+            a: 'Ya. Bahu jalan tol hanya diperuntukkan bagi kendaraan darurat atau kondisi mogok. Kamera ETLE statis maupun mobile sering menindak kendaraan pribadi yang menyalip lewat bahu jalan.'
+        },
+        {
+            q: 'Bagaimana cara mengecek apakah kendaraan terkena tilang ETLE tol?',
+            a: 'Kunjungi situs resmi etle-pmj.info atau konfirmasi-etle.polri.go.id dengan memasukkan nomor pelat kendaraan, nomor rangka, dan nomor mesin sesuai STNK.'
+        }
+    ];
+
+    const breadcrumb = makeBreadcrumbSchema(baseUrl, [
+        { name: 'Beranda', path: '/' },
+        { name: 'Panduan', path: '/panduan/' },
+        { name: 'Panduan Tilang ETLE Jalan Tol', path: '/panduan/etle-tilang-jalan-tol.html' }
+    ]);
+
+    const mainHtml = `
+        <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Panduan</a> &rsaquo; Tilang ETLE Jalan Tol
+        </nav>
+        <span class="seo-region-tag">Aturan &amp; Keselamatan</span>
+        <h1 class="seo-title">Panduan Tilang Elektronik (ETLE) Jalan Tol &amp; Batas Kecepatan</h1>
+        <p class="seo-lead">
+            Kamera ETLE (Electronic Traffic Law Enforcement) dan sensor berat WIM (Weigh In Motion) kini aktif 24 jam di berbagai ruas tol utama Indonesia. Ketahui jenis pelanggaran yang terekam otomatis agar perjalanan bebas tilang.
+        </p>
+
+        <h2 class="seo-section-title">1. Batas Kecepatan Resmi Jalan Tol Indonesia</h2>
+        <div class="seo-table-wrap">
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Kategori Ruas Tol</th>
+                        <th>Minimal</th>
+                        <th>Maksimal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tol Dalam Kota &amp; Lingkar (JORR)</strong></td>
+                        <td>60 km/jam</td>
+                        <td>80 km/jam</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tol Antar Kota (Trans Jawa / Trans Sumatera)</strong></td>
+                        <td>60 km/jam</td>
+                        <td>100 km/jam</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tol Layang MBZ (Jakarta-Cikampek Elevated)</strong></td>
+                        <td>60 km/jam</td>
+                        <td>80 km/jam</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="seo-section-title">2. Pelanggaran yang Dipantau Kamera ETLE &amp; WIM</h2>
+        <div class="seo-prose-box">
+            <ul>
+                <li><strong>Overspeed (melebihi batas kecepatan):</strong> Kamera speedcam otomatis memotret pelat nomor kendaraan di atas batas kecepatan ruas.</li>
+                <li><strong>Menyalip lewat bahu jalan:</strong> Bahu jalan dilarang keras untuk mendahului karena sering ada kendaraan berhenti darurat.</li>
+                <li><strong>Sabuk pengaman &amp; penggunaan HP:</strong> Kamera ETLE di gerbang tol dan jembatan penyeberangan dapat menangkap pengemudi yang tidak memakai sabuk pengaman atau memegang ponsel.</li>
+                <li><strong>Truk ODOL (Over Dimension Over Load):</strong> Sensor WIM menimbang beban gandar kendaraan angkutan barang secara otomatis saat melaju.</li>
+            </ul>
+        </div>
+
+        <h2 class="seo-section-title">3. Cara Cek &amp; Konfirmasi Tilang ETLE</h2>
+        <div class="seo-prose-box">
+            <p>Jika menerima surat konfirmasi ETLE ke alamat STNK atau ingin mengecek status kendaraan secara mandiri:</p>
+            <ol>
+                <li>Buka portal resmi konfirmasi ETLE Korlantas Polri.</li>
+                <li>Masukkan nomor polisi, nomor rangka, dan nomor mesin kendaraan.</li>
+                <li>Lakukan konfirmasi paling lambat sesuai batas hari pada surat pemberitahuan agar STNK tidak terblokir saat perpanjangan pajak tahunan.</li>
+            </ol>
+        </div>
+
+        <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
+        ${renderFaqSection(faqs)}
+
+        <a class="seo-cta" href="pertama-kali-masuk-tol.html">Baca Panduan Lengkap Pemula Masuk Tol</a>
+        <p class="data-version-note">Diperbarui ${escapeHtml(metadata.lastUpdated)} • TarifTol.id</p>
+    `;
+
+    return wrapStaticPage({
+        title: 'Panduan Tilang Elektronik (ETLE) Jalan Tol & Batas Kecepatan 80/100 km/jam | TarifTol.id',
+        desc: 'Aturan kamera ETLE jalan tol Indonesia: batas kecepatan 60-100 km/jam, larangan bahu jalan, sensor truk ODOL, dan cara cek tilang ETLE online.',
+        canonical,
+        prefix: '../',
+        activeSection: 'panduan',
+        sharedCss,
+        siteConfig,
+        affiliates,
+        schemas: [breadcrumb, makeFaqSchema(faqs)],
+        mainHtml
+    });
+}
+
+function renderGuideMbzOneWay({ baseUrl, sharedCss, siteConfig, affiliates, metadata }) {
+    const canonical = `${baseUrl}/panduan/tol-layang-mbz-one-way.html`;
+    const faqs = [
+        {
+            q: 'Apakah di Tol Layang MBZ ada Rest Area atau SPBU?',
+            a: 'Tidak ada. Sepanjang ±38 km Tol Layang MBZ (Cikunir hingga Karawang Barat KM 48) tidak terdapat rest area maupun SPBU. Pastikan kondisi kendaraan prima, BBM/baterai cukup, dan sudah ke toilet sebelum naik ke tol layang.'
+        },
+        {
+            q: 'Apakah tarif Tol Layang MBZ berbeda dengan Tol Jakarta-Cikampek bawah?',
+            a: 'Tidak. Tol Jakarta-Cikampek dan Tol Layang MBZ sudah terintegrasi dalam satu sistem tarif terpadu sehingga biayanya sama.'
+        },
+        {
+            q: 'Apa yang harus diperhatikan saat melintas di lajur Contraflow?',
+            a: 'Nyalakan lampu utama (low beam) di siang hari, jaga kecepatan stabil 60-80 km/jam, dilarang mendahului atau keluar dari barisan pembatas kerucut (traffic cone), dan pastikan saldo e-Toll mencukupi sebelum masuk contraflow.'
+        }
+    ];
+
+    const breadcrumb = makeBreadcrumbSchema(baseUrl, [
+        { name: 'Beranda', path: '/' },
+        { name: 'Panduan', path: '/panduan/' },
+        { name: 'Tol Layang MBZ, One Way & Contraflow', path: '/panduan/tol-layang-mbz-one-way.html' }
+    ]);
+
+    const mainHtml = `
+        <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Kalkulator</a> &rsaquo; <a href="index.html">Panduan</a> &rsaquo; Tol Layang MBZ &amp; One Way
+        </nav>
+        <span class="seo-region-tag">Arus Mudik &amp; Jarak Jauh</span>
+        <h1 class="seo-title">Panduan Tol Layang MBZ, Sistem One Way &amp; Contraflow</h1>
+        <p class="seo-lead">
+            Melintasi Tol Layang Sheikh Mohammed Bin Zayed (MBZ) atau rekayasa lalu lintas One Way dan Contraflow saat libur panjang membutuhkan persiapan berbeda. Simak aturan penting agar perjalanan tetap aman dan lancar.
+        </p>
+
+        <h2 class="seo-section-title">1. Aturan Penting Tol Layang MBZ (Jakarta-Cikampek)</h2>
+        <div class="seo-prose-box">
+            <ul>
+                <li><strong>Khusus kendaraan Golongan I non-bus/non-truk:</strong> Kendaraan besar (Golongan II-V dan bus) wajib lewat jalur bawah.</li>
+                <li><strong>Tidak ada Rest Area &amp; SPBU di atas:</strong> Jarak Cikunir hingga Karawang Barat sekitar 38 km tanpa pintu keluar di tengah.</li>
+                <li><strong>Batas kecepatan maksimal 80 km/jam:</strong> Struktur jalan layang memiliki sambungan ekspansi dan terpaan angin samping yang lebih kuat dibanding jalan tol bawah.</li>
+                <li><strong>Tarif terintegrasi:</strong> Tidak ada biaya tambahan saat memilih jalur atas MBZ maupun jalur bawah Jakarta-Cikampek (cek rincian di halaman <a href="../ruas/jakarta-cikampek-terintegrasi-mbz.html" style="color:#0075DE;font-weight:600;">Tol Jakarta-Cikampek MBZ</a>).</li>
+            </ul>
+        </div>
+
+        <h2 class="seo-section-title">2. Perbedaan Sistem One Way dan Contraflow</h2>
+        <div class="seo-table-wrap">
+            <table class="seo-table">
+                <thead>
+                    <tr>
+                        <th>Rekayasa</th>
+                        <th>Aturan Praktis Pengemudi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>One Way (Satu Arah)</strong></td>
+                        <td>Seluruh lajur di kedua sisi jalan dipakai satu arah (misal arah Timur saat arus mudik). Pengemudi tetap bisa mampir ke Rest Area di sisi kiri maupun sisi kanan jalur arah tujuan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contraflow</strong></td>
+                        <td>Sebagian lajur arah berlawanan dibuka sementara dengan pembatas cone. Pengemudi di lajur contraflow <strong>tidak bisa keluar di exit terdekat atau masuk Rest Area</strong> sampai titik akhir contraflow.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="seo-callout tip">
+            <strong class="callout-title">Checklist Sebelum Masuk Lajur Contraflow</strong>
+            Pastikan BBM/baterai cukup minimal untuk 100 km ke depan, pengemudi tidak mengantuk, lampu utama menyala, dan jangan masuk lajur contraflow jika exit tujuan Anda berada di tengah ruas tersebut.
+        </div>
+
+        <h2 id="faq" class="seo-section-title">Pertanyaan yang Sering Diajukan</h2>
+        ${renderFaqSection(faqs)}
+
+        <a class="seo-cta" href="../rute/jakarta-surabaya.html">Cek Tarif Jakarta - Surabaya &amp; Trans Jawa</a>
+        <a class="seo-cta-secondary" href="../index.html">Buka Kalkulator Tarif Tol</a>
+        <p class="data-version-note">Diperbarui ${escapeHtml(metadata.lastUpdated)} • TarifTol.id</p>
+    `;
+
+    return wrapStaticPage({
+        title: 'Panduan Tol Layang MBZ, Sistem One Way & Contraflow Saat Mudik | TarifTol.id',
+        desc: 'Aturan melintas di Tol Layang MBZ (tanpa rest area, batas 80 km/jam), cara aman masuk lajur One Way dan Contraflow saat mudik dan libur panjang.',
+        canonical,
+        prefix: '../',
+        activeSection: 'panduan',
+        sharedCss,
+        siteConfig,
+        affiliates,
+        schemas: [breadcrumb, makeFaqSchema(faqs)],
+        mainHtml
+    });
+}
+
 function renderTentangPage({ baseUrl, sharedCss, siteConfig, affiliates, metadata, routeCount }) {
     const canonical = `${baseUrl}/tentang.html`;
     const breadcrumb = makeBreadcrumbSchema(baseUrl, [
@@ -1122,6 +1535,7 @@ module.exports = {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    matchCallCenters,
     renderCallCentersSidebarBox,
     renderInteractiveOsmMap,
     renderAffiliateBlock,
@@ -1131,6 +1545,10 @@ module.exports = {
     renderGuidePertamaKali,
     renderGuideDaruratDerek,
     renderGuideRestArea,
+    renderGuideSaldoEtoll,
+    renderGuideHabisBbmEv,
+    renderGuideEtleTol,
+    renderGuideMbzOneWay,
     renderTentangPage,
     renderKontakPage
 };
