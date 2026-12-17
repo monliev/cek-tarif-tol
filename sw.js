@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tariftol-v5';
+const CACHE_NAME = 'tariftol-v6';
 const ASSETS = [
     './',
     './index.html',
@@ -52,7 +52,14 @@ self.addEventListener('fetch', (event) => {
     if (url.origin !== self.location.origin) return;
 
     event.respondWith(
-        caches.match(event.request)
-            .then((cached) => cached || fetch(event.request))
+        fetch(event.request)
+            .then((response) => {
+                if (response && response.ok) {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                }
+                return response;
+            })
+            .catch(() => caches.match(event.request))
     );
 });
