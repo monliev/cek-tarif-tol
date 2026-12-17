@@ -44,6 +44,7 @@ const RUAS_DIR = path.join(ROOT, 'ruas');
 const PANDUAN_DIR = path.join(ROOT, 'panduan');
 const SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
 const ROBOTS_PATH = path.join(ROOT, 'robots.txt');
+const LLMS_PATH = path.join(ROOT, 'llms.txt');
 
 const SITE_CONFIG = JSON.parse(fs.readFileSync(SITE_CONFIG_PATH, 'utf8'));
 const REST_AREAS = JSON.parse(fs.readFileSync(REST_AREAS_PATH, 'utf8'));
@@ -780,6 +781,47 @@ function renderSitemap(allComputed, allSegments, metadata) {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
+function renderLlmsTxt(allComputed, allSegments, metadata) {
+    const topRoutes = allComputed.slice(0, 12)
+        .map((item) => `- [Tarif Tol ${item.route.title}](${BASE_URL}/rute/${item.route.slug}.html): Rp ${formatIDR(item.result.totalRates['Gol I'])} (Gol I)`)
+        .join('\n');
+    const topRuas = allSegments.slice(0, 10)
+        .map((seg) => `- [Tol ${seg.name}](${BASE_URL}/ruas/${seg.slug}.html)`)
+        .join('\n');
+
+    return `# TarifTol.id
+
+> Kalkulator tarif tol lintas ruas Indonesia (Golongan I-V), profil 70 ruas tol, 67 rute populer, titik Rest Area & SPKLU EV, serta direktori Call Center resmi BUJT. Data dikompilasi dari publikasi resmi BPJT Kementerian PU (https://bpjt.pu.go.id/info-tarif-dan-golongan/) per ${metadata.lastUpdated || '2026-03-10'}.
+
+## Halaman Utama
+- [Kalkulator Tarif Tol Interaktif](${BASE_URL}/): Hitung total tarif tol antar 186 gerbang aktif, cek saldo e-Toll, dan estimasi BBM.
+- [Direktori 67 Rute Populer](${BASE_URL}/rute/): Rincian tarif rute antar kota Trans Jawa, Jabodetabek, Sumatera, Bali, Kalimantan, dan Sulawesi.
+- [Direktori 70 Ruas Tol](${BASE_URL}/ruas/): Profil ruas, daftar gerbang, tarif Gol I-V, dan nomor Call Center BUJT masing-masing ruas.
+- [Pusat Panduan Pengendara Tol](${BASE_URL}/panduan/): Panduan pemula, darurat derek 14080, Rest Area/SPKLU, saldo e-Toll, ETLE, dan Tol Layang MBZ.
+
+## Panduan Penting
+- [Pertama Kali Masuk Tol](${BASE_URL}/panduan/pertama-kali-masuk-tol.html)
+- [Info Darurat & Derek Tol Resmi 14080](${BASE_URL}/panduan/darurat-derek-tol.html)
+- [Tipe Rest Area (A, B, C) & SPKLU EV](${BASE_URL}/panduan/rest-area-spklu.html)
+- [Solusi Saldo e-Toll Kurang](${BASE_URL}/panduan/saldo-etoll-kurang.html)
+- [Habis BBM 135 atau Baterai EV di Tol](${BASE_URL}/panduan/habis-bbm-ev-di-tol.html)
+- [Panduan Tilang ETLE & Batas Kecepatan](${BASE_URL}/panduan/etle-tilang-jalan-tol.html)
+- [Panduan Tol Layang MBZ, One Way & Contraflow](${BASE_URL}/panduan/tol-layang-mbz-one-way.html)
+
+## Contoh Rute Populer
+${topRoutes}
+
+## Contoh Profil Ruas Tol
+${topRuas}
+
+## Transparansi & Koreksi
+- [Tentang TarifTol.id](${BASE_URL}/tentang.html)
+- [Kontak & Laporan Koreksi Tarif](${BASE_URL}/kontak.html)
+- [Kebijakan Privasi](${BASE_URL}/privacy.html)
+- [Sitemap XML](${BASE_URL}/sitemap.xml)
+`;
+}
+
 function main() {
     const network = JSON.parse(fs.readFileSync(NETWORK_PATH, 'utf8'));
     const graph = TollGraph.fromNetwork(network);
@@ -855,8 +897,9 @@ function main() {
 
     fs.writeFileSync(SITEMAP_PATH, renderSitemap(allComputed, allSegments, network.metadata), 'utf8');
     fs.writeFileSync(ROBOTS_PATH, `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\n`, 'utf8');
+    fs.writeFileSync(LLMS_PATH, renderLlmsTxt(allComputed, allSegments, network.metadata), 'utf8');
 
-    console.log(`SEO generation complete: ${allComputed.length} route pages + ${allSegments.length} ruas pages + 8 panduan pages + tentang/kontak + sitemap.xml + robots.txt`);
+    console.log(`SEO generation complete: ${allComputed.length} route pages + ${allSegments.length} ruas pages + 8 panduan pages + tentang/kontak + sitemap.xml + robots.txt + llms.txt`);
 }
 
 if (require.main === module) {
