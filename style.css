@@ -2171,7 +2171,7 @@ html:not(.is-android-app) body.has-web-portal .empty-state {
     color: #757575;
 }
 
-@media (max-width: 1140px) and (min-width: 980px) {
+@media (max-width: 1220px) and (min-width: 980px) {
     .web-brand-copy small {
         display: none;
     }
@@ -2195,14 +2195,20 @@ html:not(.is-android-app) body.has-web-portal .empty-state {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
-    padding: 5px 10px;
+    padding: 5px 8px;
     border-radius: 6px;
     color: rgba(0, 0, 0, 0.6);
     text-decoration: none;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
     transition: background 0.15s ease, color 0.15s ease;
+}
+
+@media (min-width: 980px) {
+    .web-nav-links {
+        overflow-x: visible;
+    }
 }
 
 .web-nav-item:hover {
