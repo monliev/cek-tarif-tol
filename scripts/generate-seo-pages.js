@@ -8,6 +8,7 @@ const {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderEditorialNote,
     renderCallCentersSidebarBox,
     renderInteractiveOsmMap,
     renderAffiliateBlock,
@@ -633,9 +634,7 @@ function renderRoutePage(route, result, allComputed, network, segmentSlugMap) {
 
             ${renderAppPromoCard('../')}
 
-            <p class="data-version-note" style="margin-top: 14px;">
-                Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}
-            </p>
+            ${renderEditorialNote('../', metadata, SITE_CONFIG)}
 
             <h2 class="seo-section-title">Rute Tol Populer Lainnya</h2>
             <div class="seo-related">

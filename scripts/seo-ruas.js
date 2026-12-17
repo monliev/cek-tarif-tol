@@ -4,6 +4,7 @@ const {
     renderWebHeader,
     renderWebFooter,
     renderAppPromoCard,
+    renderEditorialNote,
     matchCallCenters,
     renderCallCentersSidebarBox,
     renderInteractiveOsmMap,
@@ -478,7 +479,7 @@ function renderRuasDetailPage(seg, connectedSegs, matchingRoutes, ctx) {
             </div>
 
             ${renderAppPromoCard('../')}
-            <p class="data-version-note" style="margin-top:14px;">Data tarif per ${escapeHtml(metadata.lastUpdated)} • ${escapeHtml(metadata.source)}</p>
+            ${renderEditorialNote('../', metadata, siteConfig)}
         </main>
 
         <aside class="seo-sidebar" aria-label="Navigasi dan call center ruas">
