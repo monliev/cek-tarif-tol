@@ -36,13 +36,39 @@ function downsample(coords, maxPoints = 90) {
     return out;
 }
 
-async function fetchOsrmPolyline(points, timeoutMs = 12000) {
-    if (!Array.isArray(points) || points.length < 2) return null;
-    // Route strictly origin -> destination so OSRM stays on the main toll carriageway
-    // instead of exiting & re-entering intermediate off-highway exit ramps (which caused zig-zag spikes).
-    const waypoints = [points[0], points[points.length - 1]];
+function distKm(aLat, aLng, bLat, bLng) {
+    const R = 6371;
+    const dLat = (bLat - aLat) * Math.PI / 180;
+    const dLng = (bLng - aLng) * Math.PI / 180;
+    const s = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * Math.PI / 180) * Math.cos(bLat * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(s));
+}
+
+function minDistToPoly(lat, lng, poly) {
+    let best = Infinity;
+    for (const [pLat, pLng] of poly) {
+        const d = distKm(lat, lng, pLat, pLng);
+        if (d < best) best = d;
+    }
+    return best;
+}
+
+function maxDeviation(points, poly) {
+    let worst = 0;
+    let worstIdx = -1;
+    for (let i = 1; i < points.length - 1; i++) {
+        const d = minDistToPoly(points[i].lat, points[i].lng, poly);
+        if (d > worst) {
+            worst = d;
+            worstIdx = i;
+        }
+    }
+    return { worst, worstIdx };
+}
+
+async function queryOsrm(waypoints, timeoutMs = 12000) {
     const coordStr = waypoints.map((p) => `${p.lng.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
-    const url = `${OSRM_BASE}/${coordStr}?overview=simplified&geometries=geojson&steps=false`;
+    const url = `${OSRM_BASE}/${coordStr}?overview=simplified&geometries=geojson&steps=false&continue_straight=true`;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -55,12 +81,31 @@ async function fetchOsrmPolyline(points, timeoutMs = 12000) {
         const data = await res.json();
         const coords = data && data.routes && data.routes[0] && data.routes[0].geometry && data.routes[0].geometry.coordinates;
         if (!Array.isArray(coords) || coords.length < 2) return null;
-        return downsample(coords, 85);
+        return downsample(coords, 110);
     } catch {
         return null;
     } finally {
         clearTimeout(timer);
     }
+}
+
+async function fetchOsrmPolyline(points, timeoutMs = 12000) {
+    if (!Array.isArray(points) || points.length < 2) return null;
+    // Start with origin -> destination (zero off-ramp spikes), then iteratively insert only the
+    // farthest deviating corridor gate (max 8 iterations) until polyline hugs the actual toll corridor.
+    const anchorIndices = [0, points.length - 1];
+    let bestPoly = null;
+    for (let iter = 0; iter < 8; iter++) {
+        const wps = anchorIndices.map((idx) => points[idx]);
+        const poly = await queryOsrm(wps, timeoutMs);
+        if (!poly) break;
+        bestPoly = poly;
+        const { worst, worstIdx } = maxDeviation(points, poly);
+        if (worst <= 8 || worstIdx === -1 || anchorIndices.includes(worstIdx)) break;
+        anchorIndices.push(worstIdx);
+        anchorIndices.sort((a, b) => a - b);
+    }
+    return bestPoly;
 }
 
 function resolvePoints(gateNames, gateCoords) {
@@ -89,18 +134,22 @@ async function main() {
 
     const jobs = [];
     for (const route of CURATED_ROUTES) {
-        if (existing.routes[route.slug] && existing.routes[route.slug].length >= 2) continue;
         const result = graph.getShortestPath(route.origin, route.destination);
         if (!result || result.error) continue;
         const pts = resolvePoints(result.path, gateCoords);
-        if (pts.length >= 2) jobs.push({ bucket: 'routes', slug: route.slug, pts });
+        if (pts.length < 2) continue;
+        const cur = existing.routes[route.slug];
+        const needsFix = !cur || cur.length < 2 || maxDeviation(pts, cur).worst > 8;
+        if (needsFix) jobs.push({ bucket: 'routes', slug: route.slug, pts });
     }
 
     const allSegments = collectAllSegments(network);
     for (const seg of allSegments) {
-        if (existing.ruas[seg.slug] && existing.ruas[seg.slug].length >= 2) continue;
         const pts = resolvePoints(seg.gates, gateCoords);
-        if (pts.length >= 2) jobs.push({ bucket: 'ruas', slug: seg.slug, pts });
+        if (pts.length < 2) continue;
+        const cur = existing.ruas[seg.slug];
+        const needsFix = !cur || cur.length < 2 || maxDeviation(pts, cur).worst > 8;
+        if (needsFix) jobs.push({ bucket: 'ruas', slug: seg.slug, pts });
     }
 
     console.log(`Fetching OSRM road geometries for ${jobs.length} routes/ruas...`);
