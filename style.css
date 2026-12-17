@@ -2679,6 +2679,17 @@ html:not(.is-android-app) body.has-web-portal .empty-state {
     padding: 14px;
 }
 
+.web-aff-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 84px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
 .web-aff-badge {
     display: inline-block;
     font-size: 11px;

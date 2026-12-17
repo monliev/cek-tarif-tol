@@ -115,6 +115,8 @@
         .seo-aff-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         @media (min-width: 560px) { .seo-aff-grid { grid-template-columns: repeat(2, 1fr); } }
         .seo-aff-item { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 8px; padding: 14px; }
+        .seo-aff-thumb { display: flex; align-items: center; justify-content: center; height: 84px; background: #F6F5F4; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 6px; margin-bottom: 10px; }
+        .seo-guide-thumb { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 38px; background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 6px; margin-bottom: 10px; }
         .seo-aff-badge { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 500; color: #757575; }
         .seo-aff-name { font-size: 14px; font-weight: 600; color: #000000; line-height: 1.35; }
         .seo-aff-desc { font-size: 13px; color: #615D59; line-height: 1.5; margin: 0; }
@@ -202,30 +204,37 @@
 
         <div class="seo-guide-grid">
             <a href="pertama-kali-masuk-tol.html" class="seo-guide-card">
+                <span class="seo-guide-thumb"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 21L10 3M25 21L22 3M16 5V9M16 12V16M16 19V21" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/><path d="M3 13H29" stroke="#0075DE" stroke-width="1.8" stroke-linecap="round"/></svg></span>
                 <strong>1. Panduan Pertama Kali Masuk Tol</strong>
                 <span>Cara tap e-Toll (terbuka vs tertutup), arti rambu lajur kiri/kanan, batas kecepatan ETLE 80/100 km/jam, dan bahaya salah kartu (denda 2x tarif terjauh).</span>
             </a>
             <a href="darurat-derek-tol.html" class="seo-guide-card">
+                <span class="seo-guide-thumb"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="12" r="9" fill="#E6F3FE" stroke="#0075DE" stroke-width="1.6"/><path d="M16 7V13M16 16.5V17" stroke="#F64932" stroke-width="2" stroke-linecap="round"/></svg></span>
                 <strong>2. Info Darurat &amp; Derek Tol Resmi (14080)</strong>
                 <span>Daftar Call Center Jasa Marga, Hutama Karya, Astra Tol, prosedur aman saat mogok di bahu jalan, serta cara membedakan derek gratis resmi vs derek liar.</span>
             </a>
             <a href="rest-area-spklu.html" class="seo-guide-card">
+                <span class="seo-guide-thumb"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2" fill="#E6F3FE" stroke="#111111" stroke-width="1.6"/><path d="M18 9H22C23.5 9 24.5 10 24.5 11.5V17.5C24.5 18.5 23.5 19.5 22.5 19.5C21.5 19.5 20.5 18.5 20.5 17.5V14H18" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/><path d="M12.5 7.5L10 12H12.5L11 16L14.5 11H12L12.5 7.5Z" fill="#0075DE"/></svg></span>
                 <strong>3. Panduan Tipe Rest Area (A, B, C) &amp; SPKLU EV</strong>
                 <span>Beda fasilitas Rest Area Tipe A, B, dan C, arti kode Jalur A vs Jalur B, serta daftar titik Rest Area lengkap dengan SPBU dan SPKLU EV.</span>
             </a>
             <a href="saldo-etoll-kurang.html" class="seo-guide-card">
+                <span class="seo-guide-thumb"><svg width="34" height="26" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="10" width="44" height="28" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/><rect x="8" y="16" width="44" height="6" fill="#E6F3FE" stroke="#0075DE" stroke-width="1.2"/><rect x="14" y="26" width="10" height="7" rx="1.5" fill="#E6F3FE" stroke="#0075DE" stroke-width="1.4"/><path d="M36 28H46M36 32H43" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/><path d="M54 14C56.5 17 56.5 23 54 26M57.5 11.5C61 16 61 24 57.5 28.5" stroke="#0075DE" stroke-width="1.6" stroke-linecap="round"/></svg></span>
                 <strong>4. Solusi Saldo e-Toll Kurang di Gardu Tol</strong>
                 <span>Langkah aman saat saldo kurang di gerbang keluar, cara top-up cepat via NFC HP, dan aturan denda 2x tarif terjauh jika tukar kartu.</span>
             </a>
             <a href="habis-bbm-ev-di-tol.html" class="seo-guide-card">
+                <span class="seo-guide-thumb"><svg width="34" height="26" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="12" width="24" height="28" rx="3.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/><circle cx="26" cy="22" r="6" fill="#E6F3FE" stroke="#0075DE" stroke-width="1.6"/><path d="M26 22L29.5 19.5" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/><path d="M38 18H46C49 18 50 20 50 23V35C50 37 48 39 46 39H43" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/><path d="M20 33H32" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/></svg></span>
                 <strong>5. Habis BBM atau Baterai EV di Tol (135)</strong>
                 <span>Prosedur menepi aman, layanan Pertamina Delivery Service 135 di jalan tol, serta cara mencari SPKLU dan derek resmi mobil listrik.</span>
             </a>
             <a href="etle-tilang-jalan-tol.html" class="seo-guide-card">
+                <span class="seo-guide-thumb"><svg width="34" height="26" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="21" y="6" width="22" height="30" rx="3.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/><rect x="24" y="10" width="16" height="20" rx="1.5" fill="#E6F3FE"/><path d="M29 24L32 15L35 24L32 22L29 24Z" fill="#0075DE"/><path d="M17 18H21M43 18H47M32 36V42M24 42H40" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/></svg></span>
                 <strong>6. Panduan Tilang ETLE &amp; Batas Kecepatan</strong>
                 <span>Aturan batas kecepatan 60-100 km/jam, larangan melintas di bahu jalan, kamera WIM truk ODOL, dan cara cek tilang ETLE online.</span>
             </a>
             <a href="tol-layang-mbz-one-way.html" class="seo-guide-card">
+                <span class="seo-guide-thumb"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 15H29M8 15V21M24 15V21" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/><path d="M6 10H26" stroke="#0075DE" stroke-width="2" stroke-linecap="round"/></svg></span>
                 <strong>7. Tol Layang MBZ, One Way &amp; Contraflow</strong>
                 <span>Aturan melintas di Tol Layang MBZ (tanpa rest area di atas), etika lajur contraflow, serta tips persiapan arus mudik dan libur panjang.</span>
             </a>
@@ -243,6 +252,7 @@
             <div class="seo-aff-grid">
         <article class="seo-aff-item">
             <div>
+                <div class="seo-aff-thumb"><svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="10" width="44" height="28" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/><rect x="8" y="16" width="44" height="6" fill="#E6F3FE" stroke="#0075DE" stroke-width="1.2"/><rect x="14" y="26" width="10" height="7" rx="1.5" fill="#E6F3FE" stroke="#0075DE" stroke-width="1.4"/><path d="M36 28H46M36 32H43" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/><path d="M54 14C56.5 17 56.5 23 54 26M57.5 11.5C61 16 61 24 57.5 28.5" stroke="#0075DE" stroke-width="1.6" stroke-linecap="round"/></svg></div>
                 <span class="seo-aff-badge">Wajib Masuk Tol</span>
                 <h3 class="seo-aff-name" style="margin:6px 0 4px;">Kartu e-Money / Flazz / Brizzi Cadangan</h3>
                 <p class="seo-aff-desc">Siapkan kartu cadangan agar tidak panik bila kartu utama gagal terbaca di gerbang tol.</p>
@@ -251,6 +261,7 @@
         </article>
         <article class="seo-aff-item">
             <div>
+                <div class="seo-aff-thumb"><svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 40L36 16" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/><path d="M12 40L20 32" stroke="#0075DE" stroke-width="4" stroke-linecap="round"/><rect x="35" y="7" width="18" height="13" rx="2.5" transform="rotate(-12 35 7)" fill="#E6F3FE" stroke="#0075DE" stroke-width="1.8"/><path d="M39 14H48" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/></svg></div>
                 <span class="seo-aff-badge">Praktis di Gerbang</span>
                 <h3 class="seo-aff-name" style="margin:6px 0 4px;">Tongkat e-Toll (Tongtol) Teleskopik</h3>
                 <p class="seo-aff-desc">Memudahkan tap kartu dari posisi duduk tanpa harus keluar mobil atau mepet gardu.</p>
@@ -259,6 +270,7 @@
         </article>
         <article class="seo-aff-item">
             <div>
+                <div class="seo-aff-thumb"><svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="21" y="6" width="22" height="30" rx="3.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/><rect x="24" y="10" width="16" height="20" rx="1.5" fill="#E6F3FE"/><path d="M29 24L32 15L35 24L32 22L29 24Z" fill="#0075DE"/><path d="M17 18H21M43 18H47M32 36V42M24 42H40" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/></svg></div>
                 <span class="seo-aff-badge">Fokus Berkendara</span>
                 <h3 class="seo-aff-name" style="margin:6px 0 4px;">Phone Holder Dashboard / Kaca Mobil</h3>
                 <p class="seo-aff-desc">Lihat petunjuk exit tol dan batas kecepatan ETLE dengan aman tanpa memegang ponsel.</p>
